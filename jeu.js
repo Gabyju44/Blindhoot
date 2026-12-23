@@ -34,10 +34,14 @@ const points=(t,dur)=>Math.round(1000*(1-Math.min(1,Math.max(0,t/dur))/2)); // 1
 const pos=(ps,p)=>1+ps.filter(q=>q.score>p.score).length; // ex æquo au même rang
 const classe=ps=>[...ps].sort((a,b)=>b.score-a.score||a.id-b.id);
 
+/* Le thème de la chanson en cours, quand la partie en mélange plusieurs */
+const themeManche=g=>g.set.themes.length>1&&["ready","play","reveal"].includes(g.phase)&&g.queue[g.round]?THEMES[g.queue[g.round].k].n:"";
+
 /* Ce que voient les téléphones : la bonne réponse n'y est qu'à la révélation */
 function pub(g){
  const c=g.queue[g.round],s={v:g.v,at:Date.now(),phase:g.phase,round:g.round,total:g.queue.length||total(g.set),themes:g.set.themes.map(k=>THEMES[k].n),
   dur:g.set.dur*1000,left:Math.max(0,fin-Date.now()),players:g.players.map(({id,name,av,score,serie})=>({id,name,av,score,serie}))};
+ s.theme=themeManche(g);
  if(["play","reveal"].includes(g.phase)){s.o=c.o;s.voted=Object.keys(g.votes).map(Number)}
  if(g.phase==="reveal"){s.ok=c.ok;s.votes=g.votes;s.detail=c.s[2];s.oeuvre=!c.s[6]}
  return s}
@@ -164,6 +168,8 @@ function quit(msg=""){clearInterval(timer);clearTimeout(timer);salon?.end();salo
 const FORMES=['<path d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.900l-6.400 3.500L7 14.300l-5.300-5 7.200-.9z"/>','<path d="M12 21.500C4 15.500 1.500 12 1.500 8a5.500 5.500 0 0 1 10.500-2.300A5.500 5.500 0 0 1 22.500 8c0 4-2.500 7.500-10.500 13.500z"/>','<path d="M14 1 3.500 14H11l-1.500 9L20.500 9.500H13z"/>','<path d="M20.500 15.500A9.700 9.700 0 0 1 9 2.500a10 10 0 1 0 11.500 13z"/>'];
 const NOMS_FORMES=["Étoile","Cœur","Éclair","Lune"];
 /* Les thèmes joués, en une ligne */
+const annonce=t=>t?`<p class="annonce"><small>Thème de la manche</small><b>${esc(t)}</b></p>`:"";
+const bandeau=(b,manche,tous)=>`<${b} class="theme${manche?" manche":""}">${esc(manche?"Thème : "+manche:listeThemes(tous))}</${b}>`;
 const listeThemes=l=>l.length===Object.keys(THEMES).length?"Tous les thèmes":l.length>4?l.slice(0,3).join(", ")+` et ${l.length-3} autres`:l.join(", ");
 const forme=i=>`<svg class="f" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${FORMES[i]}</svg>`;
 const NOTE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 3.500v11.100A3.800 3.800 0 1 0 11.200 18V8.200l8-1.700v6.100a3.800 3.800 0 1 0 2.200 3.400V1z"/></svg>';
@@ -195,7 +201,7 @@ lobby(){const n=G.players.length,s=G.set,local=/^(localhost|127\.|\[::1)/.test(l
  return `${tete(listeThemes(s.themes.map(k=>THEMES[k].n)))}${alerte()}<div class="salon"><section class="invite"><div class="qr">${qr(url()+"#"+G.code)}</div><p>Scanne, ou va sur <b>${esc(url().replace(/^https?:\/\/|\/$/g,""))}</b> et tape</p><div class="code">${G.code}</div>${local?"<p><b>Adresse de test : les téléphones ne peuvent pas l'ouvrir.</b></p>":""}</section>
  <section class="col"><h2>${n?pl(n,"joueur")+(n>1?" prêts":" prêt"):"On attend les joueurs…"}</h2><div class="gens ${n>9?"serre":""}">${G.players.map(p=>btn("kick",`${av(p)}<b>${esc(p.name)}</b>`,"qui",p.id,`title="Retirer ${esc(p.name)}" aria-label="Retirer ${esc(p.name)}"`)).join("")}</div>
  <div class="bas"><p>${pl(total(s),"chanson")}, ${s.dur} s pour répondre${n?". Clique sur un joueur pour le retirer.":""}</p><div class="ligne">${btn("regler","Changer les réglages")}${btn("start","Lancer la partie","go","",n?"":"disabled")}</div></div></section></div>`},
-ready(){return `${tete(chanson())}<div class="centre">${vinyle("",bloque?"":`<div class="chiffre" id="sec"></div>`)}<h2>${bloque?"Le navigateur a bloqué le son":"Prêts à écouter ?"}</h2>${bloque?btn("son","Lancer la chanson","go"):""}</div>`},
+ready(){return `${tete(chanson())}<div class="centre">${vinyle("",bloque?"":`<div class="chiffre" id="sec"></div>`)}${annonce(themeManche(G))}<h2>${bloque?"Le navigateur a bloqué le son":"Prêts à écouter ?"}</h2>${bloque?btn("son","Lancer la chanson","go"):""}</div>`},
 play(){const c=G.queue[G.round];return `${tete(chanson())}<div class="ecoute">${vinyle("",anneau+'<div class="chiffre" id="sec"></div>',"tourne")}<div class="ont"><h2>${c.s[6]||c.k==="comedie"?"Quelle est cette chanson ?":"D'où vient cette musique ?"}</h2><div class="petits" id="qui"></div>${btn("reveal","Révéler maintenant","mini")}</div><div class="votes" role="status"><p><b id="nb"></b><span id="nbt"></span></p><div class="tube"><i id="plein"></i></div><p><b id="reste"></b><span id="restet"></span></p></div></div>
  <div class="reps">${c.o.map((o,i)=>`<div class="rep r${i}">${forme(i)}<span><b>${esc(o[0])}</b>${o[1]?`<small>${esc(o[1])}</small>`:""}</span></div>`).join("")}</div>`},
 reveal(){const c=G.queue[G.round],vs=Object.values(G.votes),ps=classe(G.players),der=G.round+1>=G.queue.length;
@@ -208,13 +214,13 @@ end(){const ps=classe(G.players);return `${tete("Fin de la partie")}<div class="
  ${ps.length>3?`<ol class="table suite">${ps.slice(3).map(p=>`<li><b>${pos(ps,p)}</b>${av(p)}<span>${esc(p.name)}</span><strong>${nb(p.score)}</strong></li>`).join("")}</ol>`:""}
  <div class="ligne">${btn("regler","Changer les thèmes")}${btn("start","Rejouer","go","",ps.length?"":"disabled")}</div></div>`}};
 const chanson=()=>`Chanson ${G.round+1} sur ${G.queue.length}`;
-const tete=t=>`<header><span class="marque">Blindhoot</span><span class="ou">${esc(t)}</span>${screen==="game"&&G.phase!=="lobby"?`<span class="theme">${esc(listeThemes(G.set.themes.map(k=>THEMES[k].n)))}</span>`:""}<div>${["ready","play","reveal","end"].includes(G.phase)&&screen==="game"?`<span class="rappel">Code ${G.code}</span>`:""}<label class="vol">Volume<input type="range" id="vol" min="0" max="100" value="${Math.round(son.volume*100)}"></label>${btn("fermer",quitte?"Fermer pour tous ?":"Quitter","mini")}</div></header>`;
+const tete=t=>`<header><span class="marque">Blindhoot</span><span class="ou">${esc(t)}</span>${screen==="game"&&G.phase!=="lobby"?bandeau("span",themeManche(G),G.set.themes.map(k=>THEMES[k].n)):""}<div>${["ready","play","reveal","end"].includes(G.phase)&&screen==="game"?`<span class="rappel">Code ${G.code}</span>`:""}<label class="vol">Volume<input type="range" id="vol" min="0" max="100" value="${Math.round(son.volume*100)}"></label>${btn("fermer",quitte?"Fermer pour tous ?":"Quitter","mini")}</div></header>`;
 let quitte=false;
 
 /* ---------- Écrans du téléphone ---------- */
 const mien=()=>S.players.find(p=>p.id===moi),place=()=>pos(S.players,mien());
 const rang=n=>n===1?"1er":n+"e";
-const haut=()=>`<p class="theme">${esc(listeThemes(S.themes))}</p><div class="haut">${av(mien())}<b>${esc(mien().name)}</b><strong>${nb(mien().score)}</strong></div>`;
+const haut=()=>`${bandeau("p",S.theme,S.themes)}<div class="haut">${av(mien())}<b>${esc(mien().name)}</b><strong>${nb(mien().score)}</strong></div>`;
 const T={
 home(){const h=location.hash.slice(1).toUpperCase(),inv=/^[A-Z0-9]{6}$/.test(h);if(inv&&!draft.code)draft.code=h;
  return `<div class="hero"><h1>Blindhoot</h1><p>Écoute la chanson sur l'ordi, réponds ici le plus vite possible.</p>${btn("perso",av(ME,"geant")+"<span>Personnaliser ma peluche</span>","mapeluche")}</div>${alerte()}
@@ -227,7 +233,7 @@ perso(){const[,noms]=PELUCHES.ONGLETS[onglet];
  return `<div class="hero"><h2>Ta peluche</h2>${av(ME,"geant bond")}${btn("hasard","Au hasard","mini")}</div>
  <div class="onglets">${PELUCHES.ONGLETS.map(([n],i)=>btn("onglet",n,i===onglet?"sel":"",i,`aria-pressed="${i===onglet}"`)).join("")}</div>
  <div class="options">${noms.map((n,i)=>{const s=ME.av[onglet]===i,a=[...ME.av];a[onglet]=i;return btn("piece",onglet===1?`<i style="background:${n}"></i>`:av({av:a})+`<small>${esc(n)}</small>`,s?"sel":"",i,`aria-pressed="${s}"${onglet===1?` aria-label="Couleur ${i+1}"`:""}`)}).join("")}</div>${btn("fini","C'est bon","go")}`},
-ready(){return `${haut()}<div class="milieu"><p class="gros">Chanson ${S.round+1} sur ${S.total}</p><div class="chiffre nu" id="sec"></div><h2>Tends l'oreille</h2></div>`},
+ready(){return `${haut()}<div class="milieu"><p class="gros">Chanson ${S.round+1} sur ${S.total}</p><div class="chiffre nu" id="sec"></div>${annonce(S.theme)}<h2>Tends l'oreille</h2></div>`},
 play(){
  if(pend||S.voted.includes(moi)){const m=mon?.r===S.round?mon:null,q=m?m.e/S.dur:1;
   return `${haut()}<div class="jauge"><i id="jauge"></i></div><div class="milieu patiente">${av(mien(),"geant danse")}<h1>${q<.2?"Trop rapide ?":q<.6?"Sûr de toi ?":"Juste à temps !"}</h1><p class="gros">On attend les autres<span class="points3" aria-hidden="true"><i></i><i></i><i></i></span></p>
