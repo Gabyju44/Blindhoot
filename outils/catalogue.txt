@@ -1,0 +1,406 @@
+# Catalogue des chansons. Après une modification, relancer : py outils/construire.py
+#
+# [cle] Nom du thème
+# Thèmes musicaux :  langue | Titre | Artiste
+# Thèmes « œuvre » (dessins animés, films…) :  groupe | Œuvre à deviner | recherche Apple Music | mots obligatoires (séparés par des virgules)
+# Les mauvaises réponses sont tirées en priorité dans la même langue ou le même groupe.
+
+[70] Années 70
+en|Stayin' Alive|Bee Gees
+en|Dancing Queen|ABBA
+en|Hotel California|Eagles
+en|Bohemian Rhapsody|Queen
+en|I Will Survive|Gloria Gaynor
+en|Y.M.C.A.|Village People
+en|September|Earth, Wind & Fire
+en|Le Freak|Chic
+en|Imagine|John Lennon
+en|Rasputin|Boney M.
+en|Heart of Glass|Blondie
+en|Highway to Hell|AC/DC
+en|Hot Stuff|Donna Summer
+en|Superstition|Stevie Wonder
+en|Smoke on the Water|Deep Purple
+en|Go Your Own Way|Fleetwood Mac
+en|Don't Stop 'Til You Get Enough|Michael Jackson
+fr|Alexandrie Alexandra|Claude François
+fr|L'été indien|Joe Dassin
+fr|Laissons entrer le soleil|Julien Clerc
+fr|Le Sud|Nino Ferrer
+fr|Ça plane pour moi|Plastic Bertrand
+fr|J'ai encore rêvé d'elle|Il était une fois
+fr|Gigi l'amoroso|Dalida
+
+[80] Années 80
+en|Billie Jean|Michael Jackson
+en|Take On Me|a-ha
+en|Sweet Dreams|Eurythmics
+en|Wake Me Up Before You Go-Go|Wham!
+en|Girls Just Want to Have Fun|Cyndi Lauper
+en|Like a Prayer|Madonna
+en|Every Breath You Take|The Police
+en|The Final Countdown|Europe
+en|Africa|Toto
+en|I Wanna Dance with Somebody|Whitney Houston
+en|Tainted Love|Soft Cell
+en|Never Gonna Give You Up|Rick Astley
+en|Livin' on a Prayer|Bon Jovi
+en|Don't You Want Me|The Human League
+en|Enola Gay|Orchestral Manoeuvres in the Dark
+en|Self Control|Laura Branigan
+fr|Femme libérée|Cookie Dingler
+fr|Les lacs du Connemara|Michel Sardou
+fr|Il jouait du piano debout|France Gall
+fr|Voyage voyage|Desireless
+fr|Partenaire particulier|Partenaire Particulier
+fr|Les démons de minuit|Images
+fr|L'Aventurier|Indochine
+fr|Nuit de folie|Début de Soirée
+fr|Marcia Baïla|Les Rita Mitsouko
+fr|Ella, elle l'a|France Gall
+fr|En rouge et noir|Jeanne Mas
+fr|Quand la musique est bonne|Jean-Jacques Goldman
+fr|Macumba|Jean-Pierre Mader
+fr|Mourir sur scène|Dalida
+
+[90] Années 90
+en|Wannabe|Spice Girls
+en|Smells Like Teen Spirit|Nirvana
+en|What Is Love|Haddaway
+en|Barbie Girl|Aqua
+en|I Want It That Way|Backstreet Boys
+en|Rhythm Is a Dancer|Snap!
+en|Wonderwall|Oasis
+en|Zombie|The Cranberries
+en|Freed from Desire|Gala
+en|Blue (Da Ba Dee)|Eiffel 65
+en|Believe|Cher
+en|...Baby One More Time|Britney Spears
+en|No Limit|2 Unlimited
+en|Around the World|Daft Punk
+en|Losing My Religion|R.E.M.
+en|Gangsta's Paradise|Coolio
+en|Mr. Vain|Culture Beat
+en|Coco Jamboo|Mr. President
+fr|Tomber la chemise|Zebda
+fr|Désenchantée|Mylène Farmer
+fr|Je danse le Mia|IAM
+fr|Foule sentimentale|Alain Souchon
+fr|Pour que tu m'aimes encore|Céline Dion
+fr|Partir un jour|2Be3
+fr|Alane|Wes
+fr|Bouge de là|MC Solaar
+fr|Belle|Garou
+fr|Savoir aimer|Florent Pagny
+fr|Aïcha|Khaled
+
+[2000] Années 2000
+en|Crazy in Love|Beyoncé
+en|Can't Get You Out of My Head|Kylie Minogue
+en|Seven Nation Army|The White Stripes
+en|Hips Don't Lie|Shakira
+en|In the End|Linkin Park
+en|Umbrella|Rihanna
+en|Toxic|Britney Spears
+en|Bring Me to Life|Evanescence
+en|Poker Face|Lady Gaga
+en|I Gotta Feeling|Black Eyed Peas
+en|Viva la Vida|Coldplay
+en|Mr. Brightside|The Killers
+en|Crazy|Gnarls Barkley
+en|Hey Ya!|OutKast
+en|Lose Yourself|Eminem
+en|Murder on the Dancefloor|Sophie Ellis-Bextor
+en|Dragostea din tei|O-Zone
+en|Rehab|Amy Winehouse
+fr|Moi... Lolita|Alizée
+fr|J'ai demandé à la lune|Indochine
+fr|Ma philosophie|Amel Bent
+fr|Femme like U|K.Maro
+fr|Double je|Christophe Willem
+fr|Respire|Mickey 3D
+fr|Dernière danse|Kyo
+fr|Sous le vent|Garou
+fr|Parce qu'on vient de loin|Corneille
+fr|Confessions nocturnes|Diam's
+
+[2010] Années 2010
+en|Uptown Funk|Mark Ronson
+en|Get Lucky|Daft Punk
+en|Rolling in the Deep|Adele
+en|Happy|Pharrell Williams
+en|Shape of You|Ed Sheeran
+en|Wake Me Up|Avicii
+en|Call Me Maybe|Carly Rae Jepsen
+en|Gangnam Style|PSY
+en|Despacito|Luis Fonsi
+en|Somebody That I Used to Know|Gotye
+en|Believer|Imagine Dragons
+en|Bad Guy|Billie Eilish
+en|Party Rock Anthem|LMFAO
+en|Shake It Off|Taylor Swift
+en|Take Me to Church|Hozier
+en|Can't Stop the Feeling!|Justin Timberlake
+en|Titanium|David Guetta
+fr|Alors on danse|Stromae
+fr|Je veux|Zaz
+fr|Papaoutai|Stromae
+fr|Dernière danse|Indila
+fr|Basique|Orelsan
+fr|Djadja|Aya Nakamura
+fr|Pookie|Aya Nakamura
+fr|Balance ton quoi|Angèle
+fr|Sapés comme jamais|GIMS
+fr|Avenir|Louane
+fr|Christine|Christine and the Queens
+fr|Andalouse|Kendji Girac
+fr|Je m'en vais|Vianney
+fr|La Grenade|Clara Luciani
+
+[2020] Années 2020
+en|Blinding Lights|The Weeknd
+en|As It Was|Harry Styles
+en|Flowers|Miley Cyrus
+en|Levitating|Dua Lipa
+en|Espresso|Sabrina Carpenter
+en|Birds of a Feather|Billie Eilish
+en|Beggin'|Måneskin
+en|Good 4 U|Olivia Rodrigo
+en|Heat Waves|Glass Animals
+en|Beautiful Things|Benson Boone
+en|APT.|ROSÉ
+en|Bad Habits|Ed Sheeran
+en|A Bar Song (Tipsy)|Shaboozey
+fr|L'enfer|Stromae
+fr|Bruxelles je t'aime|Angèle
+fr|L'Odeur de l'essence|Orelsan
+fr|La quête|Orelsan
+fr|Respire encore|Clara Luciani
+fr|Un jour je marierai un ange|Pierre de Maere
+fr|Ceux qu'on était|Pierre Garnier
+fr|Imagine|Carbonne
+fr|Suavemente|Soolking
+fr|Spider|GIMS
+
+[variete] Variété française
+fr|Je te promets|Johnny Hallyday
+fr|Allumer le feu|Johnny Hallyday
+fr|La Bohème|Charles Aznavour
+fr|Non, je ne regrette rien|Édith Piaf
+fr|Résiste|France Gall
+fr|Les Champs-Élysées|Joe Dassin
+fr|Comme d'habitude|Claude François
+fr|Je l'aime à mourir|Francis Cabrel
+fr|Mistral gagnant|Renaud
+fr|Envole-moi|Jean-Jacques Goldman
+fr|L'envie|Johnny Hallyday
+fr|Laissez-moi danser|Dalida
+fr|Le chanteur|Daniel Balavoine
+fr|La groupie du pianiste|Michel Berger
+fr|Aux sombres héros de l'amer|Noir Désir
+fr|Ça (c'est vraiment toi)|Téléphone
+fr|La maladie d'amour|Michel Sardou
+fr|Ne me quitte pas|Jacques Brel
+fr|Capri c'est fini|Hervé Vilard
+fr|Il est cinq heures, Paris s'éveille|Jacques Dutronc
+fr|Poupée de cire, poupée de son|France Gall
+fr|Ma gueule|Johnny Hallyday
+fr|Place des grands hommes|Patrick Bruel
+fr|Chanter pour ceux qui sont loin de chez eux|Lââm
+fr|Emmenez-moi|Charles Aznavour
+fr|La Tribu de Dana|Manau
+
+[rap] Rap français
+fr|Petit frère|IAM
+fr|Demain c'est loin|IAM
+fr|Ma Benz|Suprême NTM
+fr|Caroline|MC Solaar
+fr|Simple et funky|Alliance Ethnik
+fr|La boulette|Diam's
+fr|Désolé|Sexion d'Assaut
+fr|Wati by Night|Sexion d'Assaut
+fr|À l'ammoniaque|PNL
+fr|Tchikita|Jul
+fr|On m'appelle l'ovni|Jul
+fr|Tout oublier|Angèle
+fr|La pluie|Orelsan
+fr|Sur ma route|Black M
+fr|Bella|GIMS
+fr|J'me tire|GIMS
+fr|Zombie|GIMS
+fr|Nouveau western|MC Solaar
+fr|Victime de la mode|MC Solaar
+fr|Né ici|Doc Gynéco
+fr|Cosmo|Soprano
+fr|En feu|Soprano
+fr|Dommage|Bigflo & Oli
+fr|Défaite de famille|Orelsan
+fr|Jour meilleur|Orelsan
+fr|Mme. Pavoshko|Black M
+fr|Wesh alors|Jul
+fr|Oh lala|PNL
+fr|Banlieusards|Kery James
+fr|Gravé dans la roche|Sniper
+fr|Qui est l'exemple ?|Rohff
+fr|Tonton du bled|113
+fr|J'pète les plombs|Disiz
+fr|Jeune demoiselle|Diam's
+fr|DJ|Diam's
+fr|La kiffance|Naps
+fr|Ramenez la coupe à la maison|Vegedream
+
+[anime] Dessins animés
+fr|Goldorak|Goldorak Noam|goldorak,noam
+fr|Pokémon|Pokémon Attrapez-les tous générique|pokemon,attrapez
+fr|Dragon Ball|Dragon Ball Z générique Ariane|dragon ball
+fr|Les Chevaliers du Zodiaque|Les chevaliers du zodiaque Bernard Minet|chevaliers,zodiaque
+fr|Olive et Tom|Olive et Tom générique|olive,tom
+fr|Inspecteur Gadget|Inspecteur Gadget générique|inspecteur gadget
+fr|Les Mystérieuses Cités d'or|Les mystérieuses cités d'or générique|cites d'or
+fr|Capitaine Flam|Capitaine Flam|capitaine flam
+fr|Albator|Albator générique|albator
+fr|Ulysse 31|Ulysse 31|ulysse
+fr|Denver, le dernier dinosaure|Denver le dernier dinosaure|denver
+fr|Nicky Larson|Nicky Larson générique|nicky larson
+fr|Sailor Moon|Sailor Moon générique Bernard Minet|sailor moon
+fr|Tom Sawyer|Tom Sawyer générique Elfie|tom sawyer
+fr|Maya l'abeille|Maya l'abeille générique|joyeuse,maya
+fr|Bouba le petit ourson|Bouba Chantal Goya|bouba
+fr|Les Schtroumpfs|Les Schtroumpfs générique Dorothée|schtroumpf
+fr|Il était une fois… la vie|Il était une fois la vie générique|la vie,etait une fois
+fr|Il était une fois… l'homme|Il était une fois l'homme générique|l'homme,etait une fois
+fr|Jayce et les Conquérants de la lumière|Jayce et les conquérants de la lumière|jayce
+fr|Les Mondes engloutis|Les mondes engloutis générique|mondes engloutis
+fr|Princesse Sarah|Princesse Sarah générique|princesse sarah
+fr|Jeanne et Serge|Jeanne et Serge générique|jeanne,serge
+fr|Code Lyoko|Un monde sans danger Code Lyoko|monde sans danger
+fr|One Piece|We Are One Piece Hiroshi Kitadani|we are
+fr|Oggy et les Cafards|Oggy et les cafards|oggy
+fr|Pat'Patrouille|Pat Patrouille générique|patrouille
+
+[disney] Disney & Pixar
+fr|La Reine des neiges|Libérée délivrée Anaïs Delva|liberee
+fr|Le Roi lion|L'histoire de la vie Le roi lion|histoire de la vie
+fr|Aladdin|Ce rêve bleu Aladdin|reve bleu
+fr|La Belle et la Bête|Histoire éternelle La belle et la bête|histoire eternelle
+fr|La Petite Sirène|Sous l'océan La petite sirène|sous l'ocean
+fr|Le Livre de la jungle|Il en faut peu pour être heureux|il en faut peu
+fr|Pocahontas|L'air du vent Pocahontas|air du vent
+fr|Mulan|Comme un homme Mulan|comme un homme
+fr|Hercule|De zéro en héros Hercule|zero,heros
+fr|Tarzan|Entre deux mondes Phil Collins Tarzan|entre deux mondes
+fr|Toy Story|Je suis ton ami Toy Story Charlélie Couture|je suis ton ami
+fr|Vaiana|Le bleu lumière Cerise Calixte|bleu lumiere
+fr|Encanto|Ne parlons pas de Bruno|bruno
+fr|Coco|Ne m'oublie pas Coco|ne m'oublie pas
+fr|Raiponce|Je veux y croire Raiponce|je veux y croire
+fr|Les Aristochats|Tout le monde veut devenir un cat|cat
+fr|Mary Poppins|Supercalifragilisticexpialidocious Mary Poppins français|supercalifragilis
+fr|Blanche-Neige|Sifflez en travaillant Blanche Neige|siffle
+fr|Peter Pan|Tu t'envoles Peter Pan|envole
+fr|Pinocchio|Quand on prie la bonne étoile|bonne etoile
+fr|Robin des Bois|Robin des bois Disney Quel beau jour vraiment|quel beau jour
+fr|Le Bossu de Notre-Dame|Les cloches de Notre-Dame Bossu|cloches,notre
+fr|La Princesse et la Grenouille|Au bout du rêve La princesse et la grenouille|au bout du reve
+fr|Merlin l'enchanteur|Merlin l'enchanteur Higitus Figitus|higitus
+
+[film] Films
+o|Star Wars|Star Wars Main Title John Williams|star wars,williams
+o|Harry Potter|Hedwig's Theme John Williams|hedwig
+o|Indiana Jones|Raiders March John Williams|raiders
+o|Jurassic Park|Theme from Jurassic Park John Williams|jurassic
+o|Les Dents de la mer|Jaws Main Title John Williams|jaws
+o|Pirates des Caraïbes|He's a Pirate Klaus Badelt|he's a pirate
+o|Le Seigneur des anneaux|Concerning Hobbits Howard Shore|hobbits
+o|Retour vers le futur|Back to the Future Alan Silvestri|=back to the future,outatime
+o|James Bond|James Bond Theme John Barry|james bond theme
+o|Rocky|Gonna Fly Now Bill Conti|gonna fly now
+o|Le Parrain|The Godfather Nino Rota waltz|godfather
+o|Le Bon, la Brute et le Truand|The Good, the Bad and the Ugly Ennio Morricone|bad,ugly,morricone
+o|Inception|Time Hans Zimmer Inception|time,inception
+o|Interstellar|Cornfield Chase Hans Zimmer|cornfield
+o|Gladiator|Now We Are Free Gladiator|now we are free,gerrard
+o|Forrest Gump|Forrest Gump Suite Alan Silvestri|gump
+o|Le Fabuleux Destin d'Amélie Poulain|La valse d'Amélie Yann Tiersen|valse d'amelie
+o|La Panthère rose|The Pink Panther Theme Henry Mancini|pink panther
+o|Intouchables|Una Mattina Ludovico Einaudi|una mattina
+c|Titanic|My Heart Will Go On Céline Dion|my heart will go on,dion
+c|S.O.S. Fantômes|Ghostbusters Ray Parker Jr.|ghostbusters
+c|Dirty Dancing|The Time of My Life Bill Medley|time of my life
+c|Grease|You're the One That I Want John Travolta|one that i want,travolta
+c|Pulp Fiction|Misirlou Dick Dale|misirlou
+c|Bodyguard|I Will Always Love You Whitney Houston|always love you,whitney
+c|La La Land|City of Stars Ryan Gosling|city of stars
+c|Men in Black|Men in Black Will Smith|men in black,smith
+c|Flashdance|Flashdance What a Feeling Irene Cara|feeling,cara
+c|Top Gun|Danger Zone Kenny Loggins|danger zone
+c|The Greatest Showman|This Is Me Keala Settle|this is me
+c|La Boum|Reality Richard Sanderson|reality,sanderson
+c|Les Choristes|Vois sur ton chemin Les choristes|vois sur ton chemin
+c|Rabbi Jacob|Rabbi Jacob Vladimir Cosma|rabbi jacob
+
+
+[serie] Séries
+o|Game of Thrones|Game of Thrones Main Title Ramin Djawadi|game of thrones
+o|Stranger Things|Stranger Things Kyle Dixon Michael Stein|stranger things
+o|X-Files|The X-Files Mark Snow|files
+o|La Casa de papel|My Life Is Going On Cecilia Krull|my life is going on
+o|Friends|I'll Be There for You The Rembrandts|be there for you,rembrandts
+o|Les Simpson|The Simpsons Theme Danny Elfman|simpsons
+o|Breaking Bad|Breaking Bad Main Title Dave Porter|breaking bad
+o|The Walking Dead|The Walking Dead Bear McCreary|walking dead
+o|Peaky Blinders|Red Right Hand Nick Cave|red right hand
+o|Dexter|Dexter Main Title Rolfe Kent|dexter
+o|The Big Bang Theory|Big Bang Theory Theme Barenaked Ladies|big bang theory
+o|Malcolm|Boss of Me They Might Be Giants|boss of me
+o|Le Prince de Bel-Air|Fresh Prince of Bel-Air theme|fresh prince
+o|Mission impossible|Mission Impossible Lalo Schifrin|mission,schifrin
+o|K 2000|Knight Rider theme Stu Phillips|knight rider
+o|L'Agence tous risques|The A-Team theme Mike Post|a-team
+o|MacGyver|MacGyver theme Randy Edelman|macgyver
+o|Magnum|Magnum P.I. theme Mike Post|magnum
+o|Deux Flics à Miami|Miami Vice Theme Jan Hammer|miami vice
+o|Les Experts|Who Are You The Who|who are you,the who
+o|Succession|Succession Main Title Nicholas Britell|succession
+o|Squid Game|Way Back Then Jung Jae-il|way back then
+o|Mercredi|Wednesday Main Titles Danny Elfman|wednesday
+o|The Mandalorian|The Mandalorian Ludwig Göransson|mandalorian
+o|The Last of Us|The Last of Us Gustavo Santaolalla|last of us
+o|Downton Abbey|Downton Abbey John Lunn|downton
+o|Sherlock|The Game Is On Sherlock David Arnold|=game is on,arnold
+o|Alerte à Malibu|I'm Always Here Jimi Jamison|always here
+o|Beverly Hills|Beverly Hills 90210 theme|90210
+o|La Famille Addams|The Addams Family theme Vic Mizzy|addams
+o|Starsky et Hutch|Starsky et Hutch générique|starsky
+o|Lost|Life and Death Lost Michael Giacchino|life and death
+o|Vikings|If I Had a Heart Fever Ray|if i had a heart
+
+[jeu] Jeux vidéo
+o|Super Mario Bros.|Super Mario Bros theme|mario
+o|Tetris|Tetris theme Korobeiniki|tetris
+o|The Legend of Zelda|Legend of Zelda main theme|zelda
+o|Skyrim|Dragonborn Jeremy Soule Skyrim|dragonborn
+o|Minecraft|Sweden C418|sweden,c418
+o|Halo|Halo theme Martin O'Donnell|halo
+o|Assassin's Creed|Ezio's Family Jesper Kyd|ezio
+o|The Witcher 3|The Witcher 3 Geralt of Rivia Marcin Przybylowicz|witcher
+o|Undertale|Megalovania Toby Fox|megalovania
+o|Final Fantasy VII|One-Winged Angel Final Fantasy VII|winged angel
+o|Sonic the Hedgehog|Green Hill Zone Sonic|green hill
+o|Portal|Still Alive Jonathan Coulton|=still alive,coulton
+o|Metal Gear Solid 3|Snake Eater Cynthia Harrell|snake eater
+o|Doom|BFG Division Mick Gordon|bfg division
+o|Street Fighter II|Guile's Theme Street Fighter II|guile
+o|Kingdom Hearts|Dearly Beloved Kingdom Hearts Yoko Shimomura|dearly beloved
+o|League of Legends|Warriors Imagine Dragons League of Legends|warriors
+o|Animal Crossing|Animal Crossing New Horizons theme|animal crossing
+o|Pokémon Rouge et Bleu|Pokemon Red Blue opening theme|pokemon
+o|Mortal Kombat|Mortal Kombat Techno Syndrome|techno syndrome
+o|Red Dead Redemption 2|Unshaken D'Angelo Red Dead Redemption 2|unshaken
+o|Grand Theft Auto: San Andreas|GTA San Andreas theme|san andreas
+o|Clair Obscur : Expedition 33|Clair Obscur Expedition 33 Lumière Lorien Testard|lumiere
+o|Hollow Knight|Hollow Knight Christopher Larkin|hollow knight
+o|Elden Ring|Elden Ring main theme|elden ring
+o|Among Us|Among Us theme|among us
+o|Donkey Kong Country|Aquatic Ambiance|aquatic ambi
+o|God of War|God of War Bear McCreary|god of war

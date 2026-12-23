@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Planche des peluches</title><link rel="stylesheet" href="../style.css">
+<body><div id="g" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:10px"></div><script src="../peluches.js"></script><script>
+/* Toutes les peluches d'un coup d'œil, pour relire un dessin après l'avoir modifié */
+const P=PELUCHES,L=[];for(let i=0;i<12;i++)L.push([i,i,0,0]);for(let i=0;i<12;i++)L.push([i,(i*5+3)%12,i%8,(i+1)%12]);for(let i=1;i<8;i++)L.push([0,9,i,0]);L.push([5,2,3,7]);
+g.innerHTML=L.map(a=>P.dessine(a,{c:"grand"})).join("");document.querySelectorAll(".av").forEach(e=>{e.style.width=e.style.height="140px"});
+</script></body></html>
