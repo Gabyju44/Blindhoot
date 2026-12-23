@@ -16,11 +16,10 @@ const newGame=code=>({code,v:1,at:Date.now(),seq:1,phase:"lobby",players:[],roun
 const dispo=set=>new Set(set.themes.flatMap(k=>THEMES[k].l.map(s=>s[1]+(s[6]?s[2]:"")))).size;
 const total=set=>Math.min(set.n,dispo(set));
 
-/* Trois mauvaises réponses du même thème, en priorité dans la même langue ou le même groupe */
+/* Trois mauvaises réponses qui ressemblent à la bonne : un des jeux de pièges préparés pour cette chanson, tiré au hasard */
 function propositions(k,s){
- const lib=x=>[x[1],x[6]?x[2]:""],vu=new Set([s[1]]),out=[];
- const autres=mix(THEMES[k].l);
- for(const x of[...autres.filter(x=>x[3]===s[3]),...autres.filter(x=>x[3]!==s[3])]){if(out.length===3)break;if(!vu.has(x[1])){vu.add(x[1]);out.push(lib(x))}}
+ const lib=x=>[x[1],x[6]?x[2]:""],vu=new Set([s[1]]),out=[],pieges=mix(s[7]||[]).slice(0,1).flatMap(g=>mix(g).map(x=>x.split("|")));
+ for(const[t,a=""]of[...pieges,...mix(THEMES[k].l.filter(x=>x[3]===s[3])).map(lib),...mix(THEMES[k].l).map(lib)]){if(out.length===3)break;if(!vu.has(t)){vu.add(t);out.push([t,a])}}
  const o=mix([lib(s),...out]);return{o,ok:o.findIndex(x=>x[0]===s[1])}}
 
 /* Tire les chansons en alternant les thèmes ; celles déjà passées sur cet ordi reviennent en dernier */
@@ -197,7 +196,7 @@ lobby(){const n=G.players.length,s=G.set,local=/^(localhost|127\.|\[::1)/.test(l
  <section class="col"><h2>${n?pl(n,"joueur")+(n>1?" prêts":" prêt"):"On attend les joueurs…"}</h2><div class="gens ${n>9?"serre":""}">${G.players.map(p=>btn("kick",`${av(p)}<b>${esc(p.name)}</b>`,"qui",p.id,`title="Retirer ${esc(p.name)}" aria-label="Retirer ${esc(p.name)}"`)).join("")}</div>
  <div class="bas"><p>${pl(total(s),"chanson")}, ${s.dur} s pour répondre${n?". Clique sur un joueur pour le retirer.":""}</p><div class="ligne">${btn("regler","Changer les réglages")}${btn("start","Lancer la partie","go","",n?"":"disabled")}</div></div></section></div>`},
 ready(){return `${tete(chanson())}<div class="centre">${vinyle("",bloque?"":`<div class="chiffre" id="sec"></div>`)}<h2>${bloque?"Le navigateur a bloqué le son":"Prêts à écouter ?"}</h2>${bloque?btn("son","Lancer la chanson","go"):""}</div>`},
-play(){const c=G.queue[G.round];return `${tete(chanson())}<div class="ecoute">${vinyle("",anneau+'<div class="chiffre" id="sec"></div>',"tourne")}<div class="ont"><h2>${c.s[6]?"Quelle est cette chanson ?":"D'où vient cette musique ?"}</h2><div class="petits" id="qui"></div>${btn("reveal","Révéler maintenant","mini")}</div><div class="votes" role="status"><p><b id="nb"></b><span id="nbt"></span></p><div class="tube"><i id="plein"></i></div><p><b id="reste"></b><span id="restet"></span></p></div></div>
+play(){const c=G.queue[G.round];return `${tete(chanson())}<div class="ecoute">${vinyle("",anneau+'<div class="chiffre" id="sec"></div>',"tourne")}<div class="ont"><h2>${c.s[6]||c.k==="comedie"?"Quelle est cette chanson ?":"D'où vient cette musique ?"}</h2><div class="petits" id="qui"></div>${btn("reveal","Révéler maintenant","mini")}</div><div class="votes" role="status"><p><b id="nb"></b><span id="nbt"></span></p><div class="tube"><i id="plein"></i></div><p><b id="reste"></b><span id="restet"></span></p></div></div>
  <div class="reps">${c.o.map((o,i)=>`<div class="rep r${i}">${forme(i)}<span><b>${esc(o[0])}</b>${o[1]?`<small>${esc(o[1])}</small>`:""}</span></div>`).join("")}</div>`},
 reveal(){const c=G.queue[G.round],vs=Object.values(G.votes),ps=classe(G.players),der=G.round+1>=G.queue.length;
  return `${tete(chanson())}<div class="bilan"><section class="col sol">${vinyle(c.s[5])}<div><h2>${esc(c.s[1])}</h2><p class="gros">${esc(c.s[2])}</p></div>

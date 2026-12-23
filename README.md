@@ -25,6 +25,9 @@ Ajouter des lignes dans `outils/catalogue.txt` (le format est expliqué en tête
 Le script retrouve l'extrait de 30 s sur Apple Music et réécrit `chansons.js`.
 Les chansons sans résultat sûr sont listées à la fin et laissées de côté.
 
+Les mauvaises réponses des thèmes musicaux sont calculées (même artiste, même genre, même époque, titre ressemblant).
+Celles des films, séries, jeux, dessins animés et comédies musicales s'écrivent dans `outils/pieges.txt`.
+
 ## Fichiers
 
 - `jeu.js` : règles, écrans de l'ordi et du téléphone

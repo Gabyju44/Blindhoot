@@ -57,8 +57,8 @@ header{display:flex;align-items:center;gap:20px;min-height:48px}header>div{margi
 .accueil h1{font-size:clamp(60px,8vw,112px)}.accueil .col{gap:20px}.accueil button{justify-self:start}
 .reglage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,64px);flex:1}
 .reglage .ligne{justify-content:space-between}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.themes button{display:grid;gap:2px;text-align:left;align-content:center;min-height:88px;padding:12px 18px}.themes b{font:400 23px/1.1 "Lilita One",sans-serif}.themes small{font-weight:400;font-size:15px}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}
+.themes button{display:grid;gap:2px;text-align:left;align-content:center;min-height:64px;padding:8px 14px}.themes b{font:400 19px/1.1 "Lilita One",sans-serif}.themes small{font-weight:400;font-size:14px}.cote{align-self:start;position:sticky;top:16px}
 .cote .go{margin-top:12px}.nombre{display:flex;align-items:center;gap:12px}.nombre output{flex:1;text-align:center;font:400 76px/1 "Lilita One",sans-serif}.nombre button{width:60px;height:60px;font-size:28px;padding:0}
 .puces{display:flex;gap:8px;flex-wrap:wrap}.puces button{flex:1;padding-inline:8px;white-space:nowrap}
 .salon{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:stretch}
