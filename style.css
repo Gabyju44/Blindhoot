@@ -98,8 +98,10 @@ header{display:flex;align-items:center;gap:20px;min-height:48px}header>div{margi
 .geant{width:170px;height:170px}.moyen{width:130px;height:130px}.medaille{width:150px}.nu{position:static;font-size:150px;color:var(--sun)}
 .jauge{height:12px;border-radius:6px;background:var(--deep);overflow:hidden}.jauge i{display:block;height:100%;background:#fff;transform-origin:0 0}
 .choix{flex:1;display:grid;grid-auto-rows:1fr;gap:12px}.choix button{width:100%;padding:12px 20px;font-size:clamp(20px,6vw,26px);overflow-wrap:anywhere}.choix button:active{transform:scale(.97)}
-.choisi{background:var(--c);color:var(--ink);border-radius:24px;padding:20px}.choisi .f{width:76px;height:76px}
-.gagne,.perdu{border-radius:24px;padding:20px}.gagne{background:var(--sun);color:var(--ink)}.perdu{background:var(--deep)}.points{font-size:64px}
+/* Attente après la réponse */
+.patiente{background:var(--deep);border-radius:24px;padding:20px}.danse .corps{animation:danse 1.1s ease-in-out infinite}@keyframes danse{0%,100%{transform:rotate(-7deg)}25%,75%{transform:translateY(-7px)}50%{transform:rotate(7deg)}}
+.points3{display:inline-flex;gap:4px;margin-left:5px}.points3 i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:saute .9s infinite}.points3 i:nth-child(2){animation-delay:.15s}.points3 i:nth-child(3){animation-delay:.3s}@keyframes saute{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+.mienne{background:var(--c);color:var(--ink);border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:14px;text-align:left;line-height:1.2;max-width:100%;overflow-wrap:anywhere}.mienne small{display:block;font-size:14px}.mienne b{font-size:20px}border-radius:24px;padding:20px}.gagne{background:var(--sun);color:var(--ink)}.perdu{background:var(--deep)}.points{font-size:64px}
 .carte{background:#fff;color:var(--ink);border-radius:18px;padding:14px 20px;display:grid;width:100%;line-height:1.25}.carte b{font-size:22px}
 .tel .table{width:100%;text-align:left}
 #scan{border:0;border-radius:24px;padding:16px;background:var(--bg);color:#fff;width:min(420px,calc(100vw - 24px))}#scan::backdrop{background:#02181ccc}#scan h2{margin-bottom:12px}.viseur{position:relative}.viseur::after{content:"";position:absolute;inset:16%;border:4px solid var(--sun);border-radius:22px;pointer-events:none}.scanner{display:flex;align-items:center;justify-content:center;gap:10px}#scan video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#000;display:block}#scan p{margin:12px 0;min-height:2.9em}#scan button{width:100%}

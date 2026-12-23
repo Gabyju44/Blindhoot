@@ -154,9 +154,9 @@ async function join(code){
     screen="game";render()}}});
  clearInterval(timer);timer=setInterval(()=>{if(!S||!moi){if(Date.now()-joinT>14e3)return quit("Aucun salon trouvé avec le code "+code+".");hello()}else if(pend)salon.tx("/in",pend.m)},2000);
  awake()}
-let vibre=-1,perso=false,onglet=0;
+let mon=null,vibre=-1,perso=false,onglet=0;
 function voter(x){if(pend||S.phase!=="play"||S.voted.includes(moi))return;
- pend={r:S.round,x,m:JSON.stringify({t:"vote",r:S.round,x,e:Date.now()-debut,sec:ME.sec})};salon.tx("/in",pend.m);render()}
+ const e=Date.now()-debut;mon={r:S.round,x,e};pend={r:S.round,x,m:JSON.stringify({t:"vote",r:S.round,x,e,sec:ME.sec})};navigator.vibrate?.(30);salon.tx("/in",pend.m);render()}
 
 function quit(msg=""){clearInterval(timer);clearTimeout(timer);salon?.end();salon=null;run++;role=null;G=S=pend=null;moi=0;vibre=-1;draft.code=msg?ME.code||"":"";delete ME.code;save("bl-me",ME);
  if(location.hash&&!msg)history.replaceState(null,"",location.pathname+location.search);screen="home";err=msg;hostUp=true;bar("");render()}
@@ -226,8 +226,10 @@ perso(){const[,noms]=PELUCHES.ONGLETS[onglet];
  <div class="onglets">${PELUCHES.ONGLETS.map(([n],i)=>btn("onglet",n,i===onglet?"sel":"",i,`aria-pressed="${i===onglet}"`)).join("")}</div>
  <div class="options">${noms.map((n,i)=>{const s=ME.av[onglet]===i,a=[...ME.av];a[onglet]=i;return btn("piece",onglet===1?`<i style="background:${n}"></i>`:av({av:a})+`<small>${esc(n)}</small>`,s?"sel":"",i,`aria-pressed="${s}"${onglet===1?` aria-label="Couleur ${i+1}"`:""}`)}).join("")}</div>${btn("fini","C'est bon","go")}`},
 ready(){return `${haut()}<div class="milieu"><p class="gros">Chanson ${S.round+1} sur ${S.total}</p><div class="chiffre nu" id="sec"></div><h2>Tends l'oreille</h2></div>`},
-play(){const x=pend?.x;
- if(pend||S.voted.includes(moi))return `${haut()}<div class="milieu ${x!==undefined?"r"+x+" choisi":""}">${x!==undefined?forme(x):""}<h2>${x!==undefined?esc(S.o[x][0]):"Réponse envoyée"}</h2><p class="gros">Réponse envoyée, on attend les autres.</p></div>`;
+play(){
+ if(pend||S.voted.includes(moi)){const m=mon?.r===S.round?mon:null,q=m?m.e/S.dur:1;
+  return `${haut()}<div class="jauge"><i id="jauge"></i></div><div class="milieu patiente">${av(mien(),"geant danse")}<h1>${q<.2?"Trop rapide ?":q<.6?"Sûr de toi ?":"Juste à temps !"}</h1><p class="gros">On attend les autres<span class="points3" aria-hidden="true"><i></i><i></i><i></i></span></p>
+  ${m?`<div class="mienne r${m.x}">${forme(m.x)}<span><small>Ta réponse</small><b>${esc(S.o[m.x][0])}</b></span></div>`:""}<p id="att" role="status"></p></div>`}
  return `${haut()}<div class="jauge"><i id="jauge"></i></div><div class="choix">${S.o.map((o,i)=>btn("vote",`${forme(i)}<span><b>${esc(o[0])}</b>${o[1]?`<small>${esc(o[1])}</small>`:""}</span>`,"r"+i,i)).join("")}</div>`},
 reveal(){const v=S.votes[moi],g=v?.[2]||0,p=place(),dev=classe(S.players).filter(q=>q.score>mien().score).pop();
  return `${haut()}<div class="milieu ${g?"gagne":"perdu"}">${av(mien(),"moyen "+(g?"bond":""),{regard:g?8:9})}<h1>${g?"Bien joué !":v?"Raté":"Trop tard"}</h1>${g?`<p class="points">+${nb(g)}</p><p class="gros">en ${(v[1]/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})} s${mien().serie>1?`, ${mien().serie} de suite`:""}</p>`:""}
@@ -253,6 +255,7 @@ function render(){
   app.innerHTML=screen==="wait"?attente():E[nom]();if(f)document.querySelector(f)?.focus({preventScroll:true});if(cle!==k||nom===vuAvant)scrollTo(0,nom===vuAvant?y:0)}
  cle=k;vuAvant=nom;
  if(hote&&ph==="play"&&screen==="game"){const n=Object.keys(G.votes).length;$("#nb").textContent=`${n} sur ${G.players.length} ${n>1?"ont":"a"} répondu`;const q=$("#qui");for(const p of G.players)if(G.votes[p.id]&&!q.querySelector(`[data-p="${p.id}"]`))q.insertAdjacentHTML("beforeend",`<span data-p="${p.id}">${av(p)}</span>`)}
+ const att=!hote&&$("#att");if(att){const n=S.voted.length+(S.voted.includes(moi)?0:1),t=n>=S.players.length?"Tout le monde a répondu !":`${n} sur ${S.players.length} ${n>1?"ont":"a"} répondu`;if(att.textContent!==t)att.textContent=t}
  tic()}
 let vuAvant="";
 function tic(){
