@@ -1,0 +1,17 @@
+{
+ "id": "./",
+ "name": "Blind Lord",
+ "short_name": "Blind Lord",
+ "description": "Le blind test entre amis : les chansons passent sur l'ordi, chacun répond sur son téléphone.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0a6a6c",
+ "theme_color": "#0a6a6c",
+ "icons": [
+  {"src": "icones/blind-lord-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icones/blind-lord-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icones/blind-lord-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
