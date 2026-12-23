@@ -1,11 +1,11 @@
-# Blind Lord
+# Blindhoot
 
 Blind test entre amis, construit comme Rank Lord : un site statique, sans serveur ni compte.
 L'ordi de l'owner passe les chansons et arbitre ; les téléphones rejoignent par QR code.
 
 ## Jouer
 
-https://gabyju44.github.io/Blind-Lord/
+https://gabyju44.github.io/Blindhoot/
 
 Ouvrir cette adresse sur un ordi pour créer un salon, puis scanner le QR code avec les téléphones.
 Le site est servi par GitHub Pages depuis la branche `main`.

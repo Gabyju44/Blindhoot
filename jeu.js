@@ -178,7 +178,7 @@ const alerte=()=>err?`<p class="alerte" role="alert">${esc(err)}</p>`:"";
 /* ---------- Écrans de l'ordi ---------- */
 const H={
 home(){const r=load("bl-host"),ok=r&&r.code?.length===6&&Date.now()-r.at<432e5&&r.players;
- return `<div class="accueil"><div>${vinyle("avatars/couronne.webp","","tourne")}</div><div class="col"><h1>Blind Lord</h1><p class="gros">Lance les chansons ici, tes amis répondent sur leur téléphone. Le plus rapide prend la couronne.</p>${alerte()}
+ return `<div class="accueil"><div>${vinyle("avatars/couronne.webp","","tourne")}</div><div class="col"><h1>Blindhoot</h1><p class="gros">Lance les chansons ici, tes amis répondent sur leur téléphone. Le plus rapide prend la couronne.</p>${alerte()}
  ${btn("create","Créer un salon","go")}${ok?btn("rhost",`Reprendre le salon ${esc(r.code)}`):""}
  <p>Pour jouer, scanne le QR code du salon avec ton téléphone.</p></div></div>`},
 setup(){const s=G.set,d=dispo(s),tous=s.themes.length===Object.keys(THEMES).length;
@@ -206,7 +206,7 @@ end(){const ps=classe(G.players);return `${tete("Fin de la partie")}<div class="
  ${ps.length>3?`<ol class="table suite">${ps.slice(3).map(p=>`<li><b>${pos(ps,p)}</b>${av(p)}<span>${esc(p.name)}</span><strong>${nb(p.score)}</strong></li>`).join("")}</ol>`:""}
  <div class="ligne">${btn("regler","Changer les thèmes")}${btn("start","Rejouer","go","",ps.length?"":"disabled")}</div></div>`}};
 const chanson=()=>`Chanson ${G.round+1} sur ${G.queue.length}`;
-const tete=t=>`<header><span class="marque">Blind Lord</span><span class="ou">${esc(t)}</span><div>${["ready","play","reveal","end"].includes(G.phase)&&screen==="game"?`<span class="rappel">Code ${G.code}</span>`:""}<label class="vol">Volume<input type="range" id="vol" min="0" max="100" value="${Math.round(son.volume*100)}"></label>${btn("fermer",quitte?"Fermer pour tous ?":"Quitter","mini")}</div></header>`;
+const tete=t=>`<header><span class="marque">Blindhoot</span><span class="ou">${esc(t)}</span><div>${["ready","play","reveal","end"].includes(G.phase)&&screen==="game"?`<span class="rappel">Code ${G.code}</span>`:""}<label class="vol">Volume<input type="range" id="vol" min="0" max="100" value="${Math.round(son.volume*100)}"></label>${btn("fermer",quitte?"Fermer pour tous ?":"Quitter","mini")}</div></header>`;
 let quitte=false;
 
 /* ---------- Écrans du téléphone ---------- */
@@ -215,7 +215,7 @@ const rang=n=>n===1?"1er":n+"e";
 const haut=()=>`<div class="haut">${av(mien())}<b>${esc(mien().name)}</b><strong>${nb(mien().score)}</strong></div>`;
 const T={
 home(){const h=location.hash.slice(1).toUpperCase(),inv=/^[A-Z0-9]{6}$/.test(h);if(inv&&!draft.code)draft.code=h;
- return `<div class="hero"><h1>Blind Lord</h1><p>Écoute la chanson sur l'ordi, réponds ici le plus vite possible.</p>${btn("perso",av(ME,"geant")+"<span>Personnaliser ma peluche</span>","mapeluche")}</div>${alerte()}
+ return `<div class="hero"><h1>Blindhoot</h1><p>Écoute la chanson sur l'ordi, réponds ici le plus vite possible.</p>${btn("perso",av(ME,"geant")+"<span>Personnaliser ma peluche</span>","mapeluche")}</div>${alerte()}
  <label>Ton prénom<input id="name" value="${esc(draft.name)}" maxlength="16" autocomplete="off" enterkeyhint="done"></label>
  ${btn("scan",VISEUR+"Scanner le QR code","scanner")}
  <label>Code du salon<input id="code" class="gcode" value="${esc(draft.code)}" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label>
@@ -307,7 +307,7 @@ async function scanner(){
    const l=oeil.videoWidth?await lire().catch(()=>[]):[];if(n!==vise)return;
    const m=l.map(x=>x.match(/#([A-Z0-9]{6})$/i)?.[1].toUpperCase()).find(x=>x&&BROKERS[x[0]]);
    if(m){navigator.vibrate?.(60);range();draft.code=m;if(clean(draft.name,16))return join(m);err="Salon trouvé ! Écris ton prénom, puis touche Rejoindre.";render();return $("#name")?.focus()}
-   if(l.length)dit("Ce QR code n'est pas celui d'un salon Blind Lord.");
+   if(l.length)dit("Ce QR code n'est pas celui d'un salon Blindhoot.");
    await new Promise(r=>setTimeout(r,150))}
  }catch(e){if(n!==vise)return;coupe();dit(e.name==="NotAllowedError"?"L'appareil photo est bloqué. Autorise-le pour ce site dans les réglages du navigateur, ou tape le code du salon.":"Impossible d'ouvrir l'appareil photo ici. Tape plutôt le code du salon.")}}
 boite.addEventListener("close",()=>{if(!boite.open)coupe()});boite.querySelector("button").onclick=range;

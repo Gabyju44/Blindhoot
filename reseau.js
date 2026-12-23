@@ -36,8 +36,8 @@ class Mqtt{
 /* La clé et l'adresse du salon sont tirées du code de la partie */
 async function derive(code){
  const k=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveBits"]);
- const b=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("blind-lord-v1"),iterations:25e4},k,384));
- return{base:"blindlord/v1/"+Array.from(b.slice(0,16),x=>x.toString(16).padStart(2,"0")).join(""),
+ const b=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("blindhoot-v1"),iterations:25e4},k,384));
+ return{base:"blindhoot/v1/"+Array.from(b.slice(0,16),x=>x.toString(16).padStart(2,"0")).join(""),
   key:await crypto.subtle.importKey("raw",b.slice(16),"AES-GCM",false,["encrypt","decrypt"])}}
 
 /* Un salon : tx(sujet, texte, gardé) envoie chiffré et dans l'ordre ; un texte vide efface.
