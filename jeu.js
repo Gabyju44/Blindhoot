@@ -46,10 +46,26 @@ function pub(g){
  if(g.phase==="reveal"){s.ok=c.ok;s.votes=g.votes;s.detail=c.s[2];s.oeuvre=!c.s[6]}
  return s}
 
+/* ---------- L'atelier : les thèmes créés par l'owner, gardés sur cet ordi ---------- */
+const PERSO=load("bl-themes")||{},MAXT=30;for(const[k,t]of Object.entries(PERSO))if(t?.l?.length)THEMES[k]=t;
+const EXEMPLES=["Rock français","Goldman, Balavoine et Cabrel","Chansons tristes","Rap US des années 2010 sans Drake","Génériques manga","Zouk"];
+let at={v:0,mode:"liste"},fab=0;
+const garderThemes=()=>{save("bl-themes",PERSO);return Object.keys(load("bl-themes")||{}).join()===Object.keys(PERSO).join()};
+const atelier=o=>{Object.assign(at,o);at.v++;if(screen==="atelier")render()};
+async function fabriquer(){
+ const phrase=clean(draft.demande,160);if(!phrase)return atelier({err:"Écris d'abord ce que tu veux écouter."});
+ if(Object.keys(PERSO).length>=MAXT)return atelier({err:`Tu as déjà ${MAXT} thèmes : supprimes-en un d'abord.`});
+ const my=++fab;atelier({mode:"cours",err:"",etape:"Je lis ta demande",part:0,phrase});
+ try{const r=await ATELIER.creer(phrase,(etape,part)=>{at.etape=etape;at.part=Math.max(at.part,part);const e=$("#etape"),b=$("#avance");if(e&&e.textContent!==etape)e.textContent=etape;if(b)b.style.transform=`scaleX(${at.part})`},()=>my===fab);
+  if(my!==fab)return;draft.nomt=nomLibre(r.n);atelier({mode:"fini",neuf:r,liste:false})}
+ catch(e){if(my===fab)atelier({mode:"liste",err:e instanceof ATELIER.Souci?e.message:"La création a échoué. Réessaie dans un instant."})}}
+const nomLibre=(n,sauf)=>{const pris=Object.entries(THEMES).filter(([k])=>k!==sauf).map(([,t])=>t.n.toLowerCase());let x=n,i=2;while(pris.includes(x.toLowerCase()))x=n.slice(0,25)+" "+i++;return x};
+const chansonsDe=l=>`<ul class="titres">${l.map((s,i)=>`<li><span><b>${esc(s[1])}</b> ${esc(s[2])}</span>${btn("retirer","Retirer","txt",i,`aria-label="Retirer ${esc(s[1])}" ${l.length<=ATELIER.MIN?"disabled":""}`)}</li>`).join("")}</ul>`;
+
 /* ---------- Session ---------- */
 let role=null; // "host" | "player"
 let G=null,S=null,moi=0,salon=null,run=0,fin=0,debut=0,pend=null,hostUp=true,err="",screen="home",timer,joinT=0,essais=0,muet=false,rangs={};
-const ME=load("bl-me")||{},draft={name:ME.name||"",code:""};
+const ME=load("bl-me")||{},draft={name:ME.name||"",code:"",demande:"",nomt:""};
 if(!ME.sec)ME.sec=rid(16);if(!PELUCHES.ok(ME.av))ME.av=PELUCHES.hasard();save("bl-me",ME);
 const vue=new URLSearchParams(location.search).get("vue"); // ?vue=ordi ou ?vue=tel pour forcer l'affichage
 const TEL=vue?vue==="tel":/^#[A-Za-z0-9]{6}$/.test(location.hash)||matchMedia("(max-width:760px),(pointer:coarse) and (max-width:1100px)").matches;
@@ -105,6 +121,7 @@ const son=new Audio;son.preload="auto";son.volume=(load("bl-vol")??80)/100;let b
 const lien=s=>"https://audio-ssl.itunes.apple.com/itunes-assets/"+s[4];
 const charge=url=>new Promise((ok,ko)=>{const t=setTimeout(()=>f(ko),9000),f=g=>{clearTimeout(t);son.oncanplay=son.onerror=null;g()};son.oncanplay=()=>f(ok);son.onerror=()=>f(ko);son.src=url;son.load()});
 async function prepare(s){
+ if(!s[4]){const u=await ATELIER.extrait(s[0]);if(!u)throw 0;return charge(u)} // thème créé : extrait Deezer
  try{return await charge(lien(s))}catch{}
  /* L'extrait a peut-être changé d'adresse : on redemande à Apple */
  const r=await(await fetch("https://itunes.apple.com/lookup?country=FR&id="+s[0])).json(),u=r.results?.[0]?.previewUrl;
@@ -190,13 +207,25 @@ home(){const r=load("bl-host"),ok=r&&r.code?.length===6&&Date.now()-r.at<432e5&&
  ${btn("create","Créer un salon","go")}${ok?btn("rhost",`Reprendre le salon ${esc(r.code)}`):""}
  <p>Pour jouer, scanne le QR code du salon avec ton téléphone.</p></div></div>`},
 setup(){const s=G.set,d=dispo(s),tous=s.themes.length===Object.keys(THEMES).length;
- return `${tete("Nouveau salon")}<div class="reglage"><section class="col"><div class="ligne"><h2>Quels thèmes ?</h2>${btn("tous",tous?"Tout décocher":"Tout mélanger","mini")}</div>
+ return `${tete("Nouveau salon")}<div class="reglage"><section class="col"><div class="ligne"><h2>Quels thèmes ?</h2><div class="ligne">${btn("atelier","Créer un thème","mini jaune")}${btn("tous",tous?"Tout décocher":"Tout mélanger","mini")}</div></div>
  <div class="themes">${Object.entries(THEMES).map(([k,t])=>btn("theme",`<b>${esc(t.n)}</b><small>${t.l.length} chansons</small>`,s.themes.includes(k)?"sel":"",k,`aria-pressed="${s.themes.includes(k)}"`)).join("")}</div></section>
  <section class="col cote"><h2>Combien de chansons ?</h2><div class="nombre">${btn("moins","−","",1,`aria-label="Une chanson de moins" ${s.n<=1?"disabled":""}`)}<output>${s.n}</output>${btn("plus","+","",1,`aria-label="Une chanson de plus" ${s.n>=100?"disabled":""}`)}</div>
  <div class="puces">${[5,10,15,20,30].map(n=>btn("n",n,s.n===n?"sel":"",n)).join("")}</div>${d&&d<s.n?`<p>Il y a ${pl(d,"chanson")} dans ta sélection : la partie en aura ${d}.</p>`:""}
  <h3>Temps pour répondre</h3><div class="puces">${[10,15,20,30].map(n=>btn("dur",n+" s",s.dur===n?"sel":"",n)).join("")}</div>
  <h3>Chanson suivante</h3><div class="puces">${btn("auto","Toute seule",s.auto?"sel":"",1)}${btn("auto","Quand je clique",s.auto?"":"sel",0)}</div>
  ${btn("ouvrir",s.themes.length?"Ouvrir le salon":"Choisis un thème","go","",s.themes.length?"":"disabled")}</section></div>`},
+atelier(){const mes=Object.entries(PERSO),haut=`<header><span class="marque">Blindhoot</span><span class="ou">Mes thèmes</span><div>${btn("retour","Retour aux réglages","mini")}</div></header>`;
+ if(at.mode==="cours")return `${haut}<div class="centre">${vinyle("","","tourne")}<h2 id="etape" role="status">${esc(at.etape)}</h2><div class="avance"><i id="avance" style="transform:scaleX(${at.part})"></i></div><p>« ${esc(at.phrase)} »</p>${btn("stopper","Annuler","txt")}</div>`;
+ if(at.mode==="fini"||at.mode==="voir"){const neuf=at.mode==="fini",r=neuf?at.neuf:PERSO[at.k];
+  return `${haut}<div class="atelier"><section class="col"><h1>${neuf?"Ton thème est prêt":"Ton thème"}</h1><p class="gros">${r.l.length} chansons, chacune avec ses réponses pièges.</p>${r.note?`<p>${esc(r.note)}</p>`:""}${at.err?`<p class="alerte" role="alert">${esc(at.err)}</p>`:""}
+  <label>Nom du thème<input id="nomt" value="${esc(draft.nomt)}" maxlength="28" autocomplete="off"></label>
+  <div class="ligne">${btn("ajouter",neuf?"Ajouter au jeu":"Enregistrer","go")}${neuf?btn("refaire","Changer ma demande"):btn("oter",at.sur?"Supprimer pour de bon ?":"Supprimer ce thème")}</div></section>
+  <section class="col"><div class="ligne entre"><h2>Les chansons</h2>${btn("liste",at.liste?"Cacher":"Voir la liste","mini")}</div>${at.liste?`<p>${r.l.length>ATELIER.MIN?"Retire celles qui ne vont pas":"Tu es au minimum"} : il en faut au moins ${ATELIER.MIN}.</p>${chansonsDe(r.l)}`:"<p>La liste est cachée pour ne rien te dévoiler si tu joues aussi.</p>"}</section></div>`}
+ return `${haut}<div class="atelier"><section class="col"><h1>Crée ton thème</h1><p class="gros">Décris ce que tu veux écouter. Le jeu trouve les chansons et prépare les réponses pièges.</p>${at.err?`<p class="alerte" role="alert">${esc(at.err)}</p>`:""}
+ <label>Ta demande<textarea id="demande" rows="3" maxlength="160" placeholder="Par exemple : du rock français des années 80">${esc(draft.demande)}</textarea></label>
+ <div class="idees">${EXEMPLES.map(x=>btn("idee",esc(x),"mini",x)).join("")}</div>${btn("fabriquer","Créer le thème","go")}
+ <p>Un style, une époque, une ambiance ou des artistes. Tu peux aussi écrire « sans » suivi d'un artiste. Il faut environ 20 secondes.</p></section>
+ <section class="col"><h2>${mes.length?pl(mes.length,"thème")+(mes.length>1?" créés":" créé"):"Aucun thème créé"}</h2>${mes.length?`<div class="themes">${mes.map(([k,t])=>btn("voir",`<b>${esc(t.n)}</b><small>${t.l.length} chansons</small>`,"",k)).join("")}</div><p>Clique sur un thème pour le renommer, trier ses chansons ou le supprimer.</p>`:"<p>Tes thèmes apparaîtront ici et parmi les autres dans les réglages. Ils restent sur cet ordi, dans ce navigateur.</p>"}</section></div>`},
 lobby(){const n=G.players.length,s=G.set,local=/^(localhost|127\.|\[::1)/.test(location.hostname);
  return `${tete(listeThemes(s.themes.map(k=>THEMES[k].n)))}${alerte()}<div class="salon"><section class="invite"><div class="qr">${qr(url()+"#"+G.code)}</div><p>Scanne, ou va sur <b>${esc(url().replace(/^https?:\/\/|\/$/g,""))}</b> et tape</p><div class="code">${G.code}</div>${local?"<p><b>Adresse de test : les téléphones ne peuvent pas l'ouvrir.</b></p>":""}</section>
  <section class="col"><h2>${n?pl(n,"joueur")+(n>1?" prêts":" prêt"):"On attend les joueurs…"}</h2><div class="gens ${n>9?"serre":""}">${G.players.map(p=>btn("kick",`${av(p)}<b>${esc(p.name)}</b>`,"qui",p.id,`title="Retirer ${esc(p.name)}" aria-label="Retirer ${esc(p.name)}"`)).join("")}</div>
@@ -258,7 +287,7 @@ function render(){
  if(perso&&(role?ph!=="lobby":screen!=="home"))perso=false;
  const nom=perso?"perso":screen==="game"?ph:screen;document.body.className=(hote?"ordi ":"tel ")+"e-"+nom;
  /* Pendant l'écoute, on ne redessine pas tout à chaque vote : le vinyle tourne sans à-coup */
- const k=screen==="game"&&["play","ready"].includes(ph)?[hote,ph,hote?G.round:S.round,bloque,quitte,hote||!!pend||S.voted?.includes(moi),hote?G.queue[G.round].s[0]:0].join():"";
+ const k=screen==="game"&&["play","ready"].includes(ph)?[hote,ph,hote?G.round:S.round,bloque,quitte,hote||!!pend||S.voted?.includes(moi),hote?G.queue[G.round].s[0]:0].join():screen==="atelier"?"atelier"+at.v:"";
  if(!k||k!==cle){const a=document.activeElement,f=a?.id?"#"+a.id:a?.dataset?.a?`[data-a="${a.dataset.a}"][data-x="${a.dataset.x}"]`:"",y=scrollY;
   app.innerHTML=screen==="wait"?attente():E[nom]();if(f)document.querySelector(f)?.focus({preventScroll:true});if(cle!==k||nom===vuAvant)scrollTo(0,nom===vuAvant?y:0)}
  cle=k;vuAvant=nom;
@@ -281,6 +310,16 @@ setInterval(()=>{if(role==="host"&&G&&screen==="game")push()},5000);
 const regle=f=>{f(G.set);save("bl-set",G.set);commit(true)};
 const A={
 create(){essais=0;host()},rhost(){host(load("bl-host"))},
+atelier(){at.v++;if(at.mode!=="fini")at={v:at.v,mode:"liste"}; // un thème prêt mais pas encore ajouté reste là
+ screen="atelier";render()},retour(){fab++;screen="setup";render()},stopper(){fab++;atelier({mode:"liste",err:""})},
+idee(x){draft.demande=x;atelier({err:""});$("#demande").focus()},fabriquer,refaire(){atelier({mode:"liste",err:""});$("#demande").focus()},
+liste(){atelier({liste:!at.liste})},voir(k){draft.nomt=PERSO[k].n;atelier({mode:"voir",k,liste:false,sur:false,err:""})},
+retirer(i){const r=at.mode==="fini"?at.neuf:PERSO[at.k];if(r.l.length<=ATELIER.MIN)return;r.l.splice(+i,1);if(at.mode==="voir")garderThemes();atelier({})},
+ajouter(){const neuf=at.mode==="fini",k=neuf?"p"+rid(8):at.k,n=nomLibre(clean(draft.nomt,28)||(neuf?at.neuf.n:PERSO[k].n),k);
+ if(!neuf){PERSO[k].n=n;garderThemes();return atelier({mode:"liste",err:""})}
+ PERSO[k]={n,l:at.neuf.l,note:at.neuf.note};if(!garderThemes()){delete PERSO[k];garderThemes();return atelier({err:"Il n'y a plus de place sur ce navigateur : supprime un ancien thème, puis réessaie."})}
+ THEMES[k]=PERSO[k];draft.demande="";screen="setup";regle(s=>s.themes=[k])},
+oter(){if(!at.sur){atelier({sur:true});return}const k=at.k;delete PERSO[k];delete THEMES[k];garderThemes();G.queue=[];regle(s=>s.themes=s.themes.filter(x=>x!==k));atelier({mode:"liste",err:""})},
 theme(x){regle(s=>s.themes=s.themes.includes(x)?s.themes.filter(k=>k!==x):[...s.themes,x])},
 tous(){regle(s=>s.themes=s.themes.length===Object.keys(THEMES).length?[]:Object.keys(THEMES))},
 n(x){regle(s=>s.n=+x)},moins(){regle(s=>s.n=Math.max(1,s.n-1))},plus(){regle(s=>s.n=Math.min(100,s.n+1))},
