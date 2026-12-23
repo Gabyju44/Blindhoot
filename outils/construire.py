@@ -8,7 +8,7 @@ Les recherches déjà faites sont gardées dans outils/cache.json : seules les
 lignes nouvelles ou modifiées interrogent Apple. Les lignes sans résultat sûr
 sont listées à la fin et laissées de côté.
 """
-import functools, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, functools, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ICI = Path(__file__).parent
@@ -16,7 +16,7 @@ CACHE = ICI / "cache.json"
 sys.stdout.reconfigure(encoding="utf-8")
 # Versions qui ne sont pas l'enregistrement attendu
 REJET = re.compile(r"karaok|tribute|made famous|in the style|originally performed|cover|instrumental|lullab|\barr\.|variation|suoneria|extended mix|"
-                   r"\blive\b|en concert|remix|\bmix\b|sped up|slowed|8.?bit|workout|ringtone|music box|piano version|"
+                   r"\blive\b|en concert|readaptation|réadaptation|a cap+ell?a|john gallagher|remix|\bmix\b|sped up|slowed|8.?bit|workout|ringtone|music box|piano version|"
                    r"\bpiano\b|a cappella|acapell|disney mambo|acoustic|acoustique|orchestral version|lofi|lo-fi|reprise|parod|medley|speed up|hommage", re.I)
 
 
@@ -140,16 +140,26 @@ def ressemble(a, b):
     return s
 
 
+@functools.cache
+def nus(t):
+    return base(t), morceaux(re.sub(r"[(\[].*?[)\]]", "", t) or t)[3]
+
+
+@functools.cache
+def colle(t):
+    return nu(t)
+
+
 def meme(a, b):
     """Vrai si les deux titres désignent sans doute la même chanson."""
-    ta, tb = morceaux(re.sub(r"[(\[].*?[)\]]", "", a) or a)[3], morceaux(re.sub(r"[(\[].*?[)\]]", "", b) or b)[3]
-    return base(a) == base(b) or len(ta & tb) / max(1, min(len(ta), len(tb))) > .8 and abs(len(ta) - len(tb)) < 6
+    (na, ta), (nb, tb) = nus(a), nus(b)
+    return na == nb or len(ta & tb) / max(1, min(len(ta), len(tb))) > .8 and abs(len(ta) - len(tb)) < 6
 
 
 def grilles(cible, theme, fiches, seules):
     """Jusqu'à quatre jeux de pièges ; le jeu en tire un au hasard à chaque passage."""
     c, vus = cible, {base(cible["t"])}
-    trop_proche = lambda x: meme(x["t"], c["t"]) or base(c["t"]) in nu(x["t"]) and x["id"] == c["id"] or len(base(c["t"])) > 5 and (base(c["t"]) in base(x["t"]) or base(x["t"]) in base(c["t"]) and len(base(x["t"])) > 5)
+    trop_proche = lambda x: meme(x["t"], c["t"]) or base(c["t"]) in colle(x["t"]) and x["id"] == c["id"] or len(base(c["t"])) > 5 and (base(c["t"]) in base(x["t"]) or base(x["t"]) in base(c["t"]) and len(base(x["t"])) > 5)
     mc = morceaux(c["t"])[2]
     variante = lambda x: x["id"] == c["id"] and len(mc) > 1 and len(mc & morceaux(x["t"])[2]) >= .66 * min(len(mc), max(2, len(morceaux(x["t"])[2])))
     def note(x, nom=1.0):
@@ -194,6 +204,41 @@ def grilles(cible, theme, fiches, seules):
         if len(g3) >= 3:
             res.append(g3)
     return [[f'{x["t"]}|{x["a"]}' for x in g] for g in res if len(g) >= 3]
+
+
+def secours(c):
+    """Titres absents de la recherche d'Apple : on lit leur page publique sur music.apple.com."""
+    def page(u):
+        for _ in range(2):
+            try:
+                r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "fr"})
+                return urllib.request.urlopen(r, timeout=15).read().decode()
+            except (urllib.error.URLError, TimeoutError):
+                time.sleep(2)
+        return ""
+    titre, artiste, vus = nu(re.sub(r"\(.*?\)", "", c[1])), nu(c[2]), []
+    h = page("https://music.apple.com/fr/search?term=" + urllib.parse.quote(re.sub(r"\(.*?\)|\w\. ", "", c[1]).strip() + " " + c[2]))
+    for album, i1, i2 in re.findall(r'https://music\.apple\.com/fr/(?:song|album)/([^/"\\ ]+)/(\d+)(?:\?i=(\d+))?', h):
+        slug, i = urllib.parse.unquote(album), i2 or i1
+        if i in vus or not nu(slug).startswith(titre) or len(vus) > 5 or nu(slug)[len(titre):][:1].isdigit() or re.search(r"live|remix|mixed|karaok|instrumental|version|sped|slowed", slug):
+            continue
+        vus.append(i)
+        p = page("https://music.apple.com/fr/song/" + i)
+        son = re.search(r'https://audio-ssl[^"\\ ]+', p)
+        for ld in map(json.loads, re.findall(r"<script[^>]*ld\+json[^>]*>(.*?)</script>", p, re.S)):
+            if ld.get("@type") != "MusicComposition" or not son:
+                continue
+            a = ld.get("audio", {}).get("byArtist", [])
+            a = a if isinstance(a, list) else [a]
+            x = {"trackId": int(i), "trackName": ld["name"], "artistName": ", ".join(y["name"] for y in a),
+                 "collectionName": (ld["audio"].get("inAlbum") or {}).get("name"), "previewUrl": son[0],
+                 "artworkUrl100": ld["image"].rsplit("/", 1)[0] + "/100x100bb.jpg",
+                 "artistId": next((int(m[1]) for y in a if artiste in nu(y["name"]) and (m := re.search(r"/(\d+)$", y.get("url", "")))), None),
+                 "releaseDate": ld["audio"].get("datePublished") or ld.get("datePublished"),
+                 "primaryGenreName": (ld["audio"].get("genre") or [None])[0]}
+            if choisir([x], c):
+                return [x]
+    return []
 
 
 def main():
@@ -243,6 +288,16 @@ def main():
         x = x or choisir(cache[q], c)
         noter(c, x)
         trouve[n] = x and fiche(x)
+    # Dernier recours pour les titres musicaux introuvables
+    rates = [n for n, (_, c, seule) in enumerate(lignes) if not trouve[n] and len(c) == 3 and not seule]
+    neufs = [n for n in rates if "page:" + demande(lignes[n][1]) not in cache]
+    with concurrent.futures.ThreadPoolExecutor(5) as ex:
+        for n, r in zip(neufs, ex.map(lambda n: secours(lignes[n][1]), neufs)):
+            cache["page:" + demande(lignes[n][1])] = r
+    for n in rates:
+        trouve[n] = next(iter(cache["page:" + demande(lignes[n][1])]), None)
+        noter(lignes[n][1], trouve[n])
+    print(len(rates), "titres cherchés sur les pages, trouvés :", sum(bool(trouve[n]) for n in rates), flush=True)
     garder(cache)
     artistes(cache, connus.values())
 

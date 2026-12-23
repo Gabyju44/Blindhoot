@@ -568,7 +568,6 @@ fr|Boulbi|Booba
 fr|Au DD|PNL
 fr|Da|PNL
 fr|Le monde ou rien|PNL
-fr|Bande organisée|13'Organisé
 fr|My World|Jul
 fr|Sousou|Jul
 fr|La bandite|Jul
@@ -580,21 +579,15 @@ fr|Tout va bien|Alonzo
 fr|Casquette à l'envers|Sexion d'Assaut
 fr|Avant qu'elle parte|Sexion d'Assaut
 fr|Balader|Sexion d'Assaut
-fr|Cala boca|Jul
 fr|Les princes de la ville|113
-fr|Talion|Ninho
 fr|Lettre à une femme|Ninho
 fr|La vie qu'on mène|Ninho
 fr|Jefe|Ninho
-fr|Tokyo|SDM
 fr|Bolide allemand|SDM
 fr|Laisse-moi|KeBlack
-fr|Mélancolie|KeBlack
-fr|Freestyle PSG|Kaaris
 fr|Tchoin|Kaaris
 fr|Zoo|Kaaris
-fr|Eh oh|L'Algérino
-fr|Les menottes (Tching tchang tchong)|L'Algérino
+fr|Les menottes|L'Algérino
 fr|Va bene|L'Algérino
 fr|Clown|Soprano
 fr|À nos héros du quotidien|Soprano
@@ -604,8 +597,40 @@ fr|Plus tard|Bigflo & Oli
 fr|Saturne|Nekfeu
 fr|On verra|Nekfeu
 fr|Ma dope|Nekfeu
-fr|Toute la street|Moha La Squale
-fr|Bienvenue à Marseille|Naps
+fr|Bande organisée|13 Organisé
+fr|Dolce Camara|Booba
+fr|Marché noir|SCH
+fr|Autobahn|SCH
+fr|Goutte d'eau|Ninho
+fr|Zipette|Ninho
+fr|DIE|Gazo
+fr|Notre Dame|Gazo
+fr|Meuda|Tiakola
+fr|Laboratoire|Werenoi
+fr|Petrouchka|Soso Maness
+fr|Moulaga|Heuss L'enfoiré
+fr|Khapta|Heuss L'enfoiré
+fr|Guérilla|Soolking
+fr|Reine|Dadju
+fr|Madrina|Maes
+fr|Air Max|Rim'K
+fr|Or noir|Kaaris
+fr|Trop beau|Lomepal
+fr|Désaccordé|VALD
+fr|Best Life|Naps
+fr|Casanova|Soolking
+fr|Alors la zone|Jul
+fr|J'oublie tout|Jul
+fr|Toto et Ninetta|Jul
+fr|Du lundi au lundi|Niska
+fr|Pas le temps pour les regrets|Lunatic
+fr|Boxe avec les mots|Ärsenik
+fr|Art de rue|Fonky Family
+fr|J'ai mal au mic|Oxmo Puccino
+fr|Par amour|Diam's
+fr|Je zappe et je mate|Passi
+fr|Mon papa à moi est un gangster|Stomy Bugsy
+fr|Autodestruction|Sinik
 
 [anime] Dessins animés
 fr|Goldorak|Goldorak Noam|goldorak,noam
@@ -1664,7 +1689,7 @@ en|Coco Jamboo|Mr. President
 fr|Je danse le Mia|IAM
 fr|Les lacs du Connemara|Michel Sardou
 fr|Alexandrie Alexandra|Claude François
-fr|Bande organisée|13'Organisé
+fr|Bande organisée|13 Organisé
 fr|Djadja|Aya Nakamura
 fr|Sapés comme jamais|GIMS
 
