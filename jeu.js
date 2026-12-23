@@ -165,6 +165,7 @@ function quit(msg=""){clearInterval(timer);clearTimeout(timer);salon?.end();salo
 const FORMES=['<path d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.900l-6.400 3.500L7 14.300l-5.300-5 7.200-.9z"/>','<path d="M12 21.500C4 15.500 1.500 12 1.500 8a5.500 5.500 0 0 1 10.500-2.300A5.500 5.500 0 0 1 22.500 8c0 4-2.500 7.500-10.500 13.500z"/>','<path d="M14 1 3.500 14H11l-1.500 9L20.500 9.500H13z"/>','<path d="M20.500 15.500A9.700 9.700 0 0 1 9 2.500a10 10 0 1 0 11.500 13z"/>'];
 const forme=i=>`<svg class="f" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${FORMES[i]}</svg>`;
 const NOTE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 3.500v11.100A3.800 3.800 0 1 0 11.200 18V8.200l8-1.700v6.100a3.800 3.800 0 1 0 2.200 3.400V1z"/></svg>';
+const VISEUR='<svg class="f" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>';
 const av=(p,c="",o={})=>PELUCHES.dessine(p.av,{c,...o});
 const vinyle=(img,x="",c="")=>`<div class="vinyle ${c}"><div class="disque"><div class="rond">${img?`<img src="${esc(img)}" alt="">`:NOTE}</div></div>${x}</div>`;
 const anneau='<svg class="anneau" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle id="arc" cx="50" cy="50" r="48" pathLength="1" stroke-dasharray="1"/></svg>';
@@ -216,7 +217,7 @@ const T={
 home(){const h=location.hash.slice(1).toUpperCase(),inv=/^[A-Z0-9]{6}$/.test(h);if(inv&&!draft.code)draft.code=h;
  return `<div class="hero"><h1>Blind Lord</h1><p>Écoute la chanson sur l'ordi, réponds ici le plus vite possible.</p>${btn("perso",av(ME,"geant")+"<span>Personnaliser ma peluche</span>","mapeluche")}</div>${alerte()}
  <label>Ton prénom<input id="name" value="${esc(draft.name)}" maxlength="16" autocomplete="off" enterkeyhint="done"></label>
- ${"BarcodeDetector"in window&&!inv?btn("scan","Scanner le QR code"):""}
+ ${btn("scan",VISEUR+"Scanner le QR code","scanner")}
  <label>Code du salon<input id="code" class="gcode" value="${esc(draft.code)}" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label>
  ${btn("join","Rejoindre","go")}${install()}<p class="note">Pour créer un salon, ouvre cette page sur un ordinateur.</p>`},
 lobby(){return `${haut()}<div class="milieu">${av(mien(),"geant")}<h2>Tu es dans le salon !</h2><p class="gros">${pl(S.players.length,"joueur")}. La partie démarre depuis l'ordi.</p><p>${esc(S.themes.join(", "))}</p></div>${btn("perso","Changer ma peluche")}${btn("leave","Quitter le salon","txt")}`},
@@ -285,13 +286,29 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.d
 app.addEventListener("input",e=>{const t=e.target;if(t.id==="vol"){son.volume=t.value/100;save("bl-vol",+t.value)}else if(t.id in draft)draft[t.id]=t.value});
 app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("#name,#code")){e.target.blur();if(e.target.id==="code"||draft.code)A.join()}});
 
-/* Lecture du QR code depuis l'appli installée (Android) */
-async function scanner(){const d=$("#scan"),v=d.querySelector("video"),p=d.querySelector("p");let flux;p.textContent="Vise le QR code affiché sur l'ordi.";d.showModal();
- d.onclose=()=>{flux?.getTracks().forEach(t=>t.stop());flux=null};
- try{flux=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});if(!d.open)return d.onclose();v.srcObject=flux;await v.play();const det=new BarcodeDetector({formats:["qr_code"]});
-  while(d.open){const r=await det.detect(v).catch(()=>[]),m=r[0]?.rawValue.match(/#([A-Z0-9]{6})$/);if(m){d.close();draft.code=m[1];return ME.name||draft.name?join(m[1]):render()}await new Promise(r=>setTimeout(r,200))}
- }catch{p.textContent="Caméra indisponible : tape le code du salon."}}
-$("#scan button").onclick=()=>$("#scan").close();
+/* Scanner : caméra arrière, lecteur du téléphone s'il existe, sinon jsQR (iPhone) */
+const boite=$("#scan"),oeil=boite.querySelector("video"),dit=t=>{boite.querySelector("p").textContent=t};let flux=null,vise=0;
+const coupe=()=>{vise++;flux?.getTracks().forEach(t=>t.stop());flux=oeil.srcObject=null},range=()=>{coupe();boite.close()};
+async function lecteur(){
+ if("BarcodeDetector"in window)try{if((await BarcodeDetector.getSupportedFormats()).includes("qr_code")){const d=new BarcodeDetector({formats:["qr_code"]});return async()=>(await d.detect(oeil)).map(q=>q.rawValue)}}catch{}
+ if(!window.jsQR)await new Promise((ok,ko)=>{const e=document.createElement("script");e.src="jsqr.js";e.onload=ok;e.onerror=()=>{e.remove();ko(Error("lecteur"))};document.head.append(e)});
+ const c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});
+ return async()=>{const k=Math.min(1,640/Math.max(oeil.videoWidth,oeil.videoHeight));c.width=oeil.videoWidth*k;c.height=oeil.videoHeight*k;g.drawImage(oeil,0,0,c.width,c.height);const q=jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:"dontInvert"});return q?[q.data]:[]}}
+async function scanner(){
+ const n=++vise;dit("On ouvre l'appareil photo…");boite.showModal();
+ try{if(!navigator.mediaDevices?.getUserMedia)throw Error("caméra");
+  const f=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+  if(n!==vise)return f.getTracks().forEach(t=>t.stop());
+  flux=f;oeil.srcObject=f;await oeil.play();const lire=await lecteur();if(n!==vise)return;dit("Vise le QR code affiché sur l'ordi.");
+  while(n===vise){
+   const l=oeil.videoWidth?await lire().catch(()=>[]):[];if(n!==vise)return;
+   const m=l.map(x=>x.match(/#([A-Z0-9]{6})$/i)?.[1].toUpperCase()).find(x=>x&&BROKERS[x[0]]);
+   if(m){navigator.vibrate?.(60);range();draft.code=m;if(clean(draft.name,16))return join(m);err="Salon trouvé ! Écris ton prénom, puis touche Rejoindre.";render();return $("#name")?.focus()}
+   if(l.length)dit("Ce QR code n'est pas celui d'un salon Blind Lord.");
+   await new Promise(r=>setTimeout(r,150))}
+ }catch(e){if(n!==vise)return;coupe();dit(e.name==="NotAllowedError"?"L'appareil photo est bloqué. Autorise-le pour ce site dans les réglages du navigateur, ou tape le code du salon.":"Impossible d'ouvrir l'appareil photo ici. Tape plutôt le code du salon.")}}
+boite.addEventListener("close",()=>{if(!boite.open)coupe()});boite.querySelector("button").onclick=range;
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&boite.open)range()});
 
 addEventListener("hashchange",()=>{if(!role)location.reload()});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");

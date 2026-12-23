@@ -1,6 +1,6 @@
 /* Réseau d'abord, copie locale si la connexion lâche. Les extraits audio ne sont jamais gardés. */
-const C="blind-lord-1";
-self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","style.css","qrcode.js","chansons.js","reseau.js","peluches.js","jeu.js","avatars/couronne.webp"])).then(()=>self.skipWaiting())));
+const C="blind-lord-2";
+self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","style.css","qrcode.js","jsqr.js","chansons.js","reseau.js","peluches.js","jeu.js","avatars/couronne.webp"])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith("blind-lord-")).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
  const u=new URL(e.request.url);
