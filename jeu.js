@@ -12,7 +12,7 @@ const nb=n=>n.toLocaleString("fr-FR");
 const MAX=40,PRET=3500,SUITE=9000;
 
 /* ---------- Règles (tournent sur l'ordi de l'owner) ---------- */
-const newGame=code=>({code,v:1,at:Date.now(),seq:1,phase:"lobby",players:[],round:0,queue:[],votes:{},set:{themes:["80"],n:10,dur:20,auto:true,...load("bl-set")}});
+const newGame=code=>({code,v:1,at:Date.now(),seq:1,phase:"lobby",players:[],round:0,queue:[],votes:{},set:{themes:["80"],n:10,dur:20,auto:true,fond:true,...load("bl-set")}});
 const dispo=set=>new Set(set.themes.flatMap(k=>THEMES[k].l.map(s=>s[1]+(s[6]?s[2]:"")))).size;
 const total=set=>Math.min(set.n,dispo(set));
 
@@ -126,6 +126,17 @@ async function prepare(s){
  /* L'extrait a peut-être changé d'adresse : on redemande à Apple */
  const r=await(await fetch("https://itunes.apple.com/lookup?country=FR&id="+s[0])).json(),u=r.results?.[0]?.previewUrl;
  if(!u)throw 0;await charge(u)}
+/* La musique de fond : le générique du Top 50, en boucle partout sauf pendant l'écoute. En pause, elle garde sa place. */
+const fond=new Audio;fond.loop=true;fond.preload="auto";let monte=0,secours=false;
+const FOND="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/43/a3/55/43a35593-c8ca-1731-ed65-66af75fb9448/mzaf_13624185946191925591.plus.aac.p.m4a";
+fond.onerror=async()=>{if(secours)return;secours=true;try{const u=await ATELIER.extrait("d1673333267");if(u){fond.src=u;ambiance()}}catch{}}; // même titre chez Deezer
+const taire=()=>{monte=0;if(!fond.paused)fond.pause()};
+function ambiance(){
+ if(role!=="host"||G&&(G.phase==="play"&&screen==="game"||G.set.fond===false))return taire();
+ if(!fond.src)fond.src=FOND;if(fond.paused){dose();fond.play().catch(()=>{})}}
+/* Plus basse que les chansons, elle revient en douceur et s'efface au raccord de la boucle */
+function dose(){if(!fond.paused)monte=Math.min(1,monte+.08);const t=fond.currentTime,d=fond.duration||30;fond.volume=son.volume*.4*monte*Math.max(0,Math.min(1,(t+.1)/.6,(d-t)/.8))}
+setInterval(dose,100);
 let tour=0;
 async function lancer(){
  const my=++tour;G.phase="ready";G.votes={};bloque=false;fin=Date.now()+PRET;son.pause();commit();
@@ -137,7 +148,7 @@ async function lancer(){
   if(!x||rate>4){rate=0;G.phase="lobby";err="Les extraits ne se chargent pas. Vérifie la connexion de l'ordi puis relance.";screen="game";return commit()}
   G.queue[G.round]={...x,...propositions(x.k,x.s)};return lancer()}
  rate=0;await t;if(my!==tour||!G)return;
- try{son.currentTime=0;await son.play()}catch{if(my===tour){bloque=true;render()}return}
+ taire();try{son.currentTime=0;await son.play()}catch{if(my===tour){bloque=true;render()}return}
  if(my===tour)jouer()}
 let rate=0;
 function jouer(){bloque=false;G.phase="play";debut=Date.now();fin=debut+G.set.dur*1000;save("bl-vu",[...(load("bl-vu")||[]).filter(i=>i!==G.queue[G.round].s[0]),G.queue[G.round].s[0]].slice(-250));commit()}
@@ -146,7 +157,7 @@ function reveler(){
  if(G.phase!=="play")return;const c=G.queue[G.round];
  rangs=Object.fromEntries(classe(G.players).map((p,i)=>[p.id,i]));
  for(const p of G.players){const v=G.votes[p.id];if(v&&v[0]===c.ok){v[2]=points(v[1],G.set.dur*1000);p.score+=v[2];p.serie++}else p.serie=0}
- G.phase="reveal";fin=Date.now()+SUITE;if(son.ended){son.currentTime=0;son.play().catch(()=>{})}commit()}
+ G.phase="reveal";fin=Date.now()+SUITE;son.pause();commit()}
 function suivante(){if(G.phase!=="reveal")return;son.pause();if(G.round+1>=G.queue.length){G.phase="end";tour++;return commit()}G.round++;lancer()}
 function fermer(){tour++;son.pause();for(const p of G.players)salon.tx("/p/"+p.sec,JSON.stringify({non:"L'owner a fermé le salon."}));salon.tx("/state","",true);const s=salon;s.q.then(()=>s.clair("/host","",true));save("bl-host",null);quit()}
 
@@ -213,6 +224,7 @@ setup(){const s=G.set,d=dispo(s),tous=s.themes.length===Object.keys(THEMES).leng
  <div class="puces">${[5,10,15,20,30].map(n=>btn("n",n,s.n===n?"sel":"",n)).join("")}</div>${d&&d<s.n?`<p>Il y a ${pl(d,"chanson")} dans ta sélection : la partie en aura ${d}.</p>`:""}
  <h3>Temps pour répondre</h3><div class="puces">${[10,15,20,30].map(n=>btn("dur",n+" s",s.dur===n?"sel":"",n)).join("")}</div>
  <h3>Chanson suivante</h3><div class="puces">${btn("auto","Toute seule",s.auto?"sel":"",1)}${btn("auto","Quand je clique",s.auto?"":"sel",0)}</div>
+ <h3>Musique de fond</h3><div class="puces">${btn("fond","Top 50",s.fond===false?"":"sel",1)}${btn("fond","Aucune",s.fond===false?"sel":"",0)}</div>
  ${btn("ouvrir",s.themes.length?"Ouvrir le salon":"Choisis un thème","go","",s.themes.length?"":"disabled")}</section></div>`},
 atelier(){const mes=Object.entries(PERSO),haut=`<header><span class="marque">Blindhoot</span><span class="ou">Mes thèmes</span><div>${btn("retour","Retour aux réglages","mini")}</div></header>`;
  if(at.mode==="cours")return `${haut}<div class="centre">${vinyle("","","tourne")}<h2 id="etape" role="status">${esc(at.etape)}</h2><div class="avance"><i id="avance" style="transform:scaleX(${at.part})"></i></div><p>« ${esc(at.phrase)} »</p>${btn("stopper","Annuler","txt")}</div>`;
@@ -293,7 +305,7 @@ function render(){
  cle=k;vuAvant=nom;
  if(hote&&ph==="play"&&screen==="game"){const n=Object.keys(G.votes).length;const m=G.players.length,r=m-n;$("#nb").textContent=n;$("#nbt").textContent=n>1?"ont voté":"a voté";$("#reste").textContent=r;$("#restet").textContent=r>1?"restants":"restant";$("#plein").style.transform=`scaleY(${m?n/m:0})`;const q=$("#qui");for(const p of G.players)if(G.votes[p.id]&&!q.querySelector(`[data-p="${p.id}"]`))q.insertAdjacentHTML("beforeend",`<span data-p="${p.id}">${av(p)}</span>`)}
  const att=!hote&&$("#att");if(att){const n=S.voted.length+(S.voted.includes(moi)?0:1),t=n>=S.players.length?"Tout le monde a répondu !":`${n} sur ${S.players.length} ${n>1?"ont":"a"} répondu`;if(att.textContent!==t)att.textContent=t}
- tic()}
+ ambiance();tic()}
 let vuAvant="";
 function tic(){
  const ph=role==="host"?G?.phase:S?.phase;if(screen!=="game"||!ph)return;
@@ -323,10 +335,10 @@ oter(){if(!at.sur){atelier({sur:true});return}const k=at.k;delete PERSO[k];delet
 theme(x){regle(s=>s.themes=s.themes.includes(x)?s.themes.filter(k=>k!==x):[...s.themes,x])},
 tous(){regle(s=>s.themes=s.themes.length===Object.keys(THEMES).length?[]:Object.keys(THEMES))},
 n(x){regle(s=>s.n=+x)},moins(){regle(s=>s.n=Math.max(1,s.n-1))},plus(){regle(s=>s.n=Math.min(100,s.n+1))},
-dur(x){regle(s=>s.dur=+x)},auto(x){regle(s=>s.auto=x==="1")},
+dur(x){regle(s=>s.dur=+x)},auto(x){regle(s=>s.auto=x==="1")},fond(x){regle(s=>s.fond=x==="1")},
 ouvrir(){err="";G.phase="lobby";screen="game";commit()},regler(){err="";G.phase="lobby";screen="setup";commit()},
 kick(x){sortir(+x)},start(){if(G.players.length&&G.set.themes.length){err="";demarrer()}},
-son(){son.play().then(jouer).catch(()=>{})},reveal:reveler,next:suivante,pause(){fin=0;$("#auto")?.remove()},
+son(){taire();son.play().then(jouer).catch(()=>{})},reveal:reveler,next:suivante,pause(){fin=0;$("#auto")?.remove()},
 fermer(){if(quitte){quitte=false;return fermer()}quitte=true;render();setTimeout(()=>{if(quitte){quitte=false;if(role)render()}},4000)},
 perso(){perso=true;onglet=0;render();scrollTo(0,0)},onglet(x){onglet=+x;render()},piece(x){ME.av[onglet]=+x;save("bl-me",ME);render()},hasard(){ME.av=PELUCHES.hasard();save("bl-me",ME);render()},
 fini(){perso=false;if(role)salon.tx("/in",JSON.stringify({t:"av",av:ME.av,sec:ME.sec}));render()},join(){join(draft.code)},vote(x){voter(+x)},
