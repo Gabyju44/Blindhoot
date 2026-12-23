@@ -163,6 +163,9 @@ function quit(msg=""){clearInterval(timer);clearTimeout(timer);salon?.end();salo
 
 /* ---------- Dessins ---------- */
 const FORMES=['<path d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.900l-6.400 3.500L7 14.300l-5.300-5 7.200-.9z"/>','<path d="M12 21.500C4 15.500 1.500 12 1.500 8a5.500 5.500 0 0 1 10.500-2.300A5.500 5.500 0 0 1 22.500 8c0 4-2.500 7.500-10.500 13.500z"/>','<path d="M14 1 3.500 14H11l-1.500 9L20.500 9.500H13z"/>','<path d="M20.500 15.500A9.700 9.700 0 0 1 9 2.500a10 10 0 1 0 11.500 13z"/>'];
+const NOMS_FORMES=["Étoile","Cœur","Éclair","Lune"];
+/* Les thèmes joués, en une ligne */
+const listeThemes=l=>l.length===Object.keys(THEMES).length?"Tous les thèmes":l.length>4?l.slice(0,3).join(", ")+` et ${l.length-3} autres`:l.join(", ");
 const forme=i=>`<svg class="f" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${FORMES[i]}</svg>`;
 const NOTE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 3.500v11.100A3.800 3.800 0 1 0 11.200 18V8.200l8-1.700v6.100a3.800 3.800 0 1 0 2.200 3.400V1z"/></svg>';
 const VISEUR='<svg class="f" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>';
@@ -190,11 +193,11 @@ setup(){const s=G.set,d=dispo(s),tous=s.themes.length===Object.keys(THEMES).leng
  <h3>Chanson suivante</h3><div class="puces">${btn("auto","Toute seule",s.auto?"sel":"",1)}${btn("auto","Quand je clique",s.auto?"":"sel",0)}</div>
  ${btn("ouvrir",s.themes.length?"Ouvrir le salon":"Choisis un thème","go","",s.themes.length?"":"disabled")}</section></div>`},
 lobby(){const n=G.players.length,s=G.set,local=/^(localhost|127\.|\[::1)/.test(location.hostname);
- return `${tete(s.themes.length>3?pl(s.themes.length,"thème"):s.themes.map(k=>THEMES[k].n).join(", "))}${alerte()}<div class="salon"><section class="invite"><div class="qr">${qr(url()+"#"+G.code)}</div><p>Scanne, ou va sur <b>${esc(url().replace(/^https?:\/\/|\/$/g,""))}</b> et tape</p><div class="code">${G.code}</div>${local?"<p><b>Adresse de test : les téléphones ne peuvent pas l'ouvrir.</b></p>":""}</section>
+ return `${tete(listeThemes(s.themes.map(k=>THEMES[k].n)))}${alerte()}<div class="salon"><section class="invite"><div class="qr">${qr(url()+"#"+G.code)}</div><p>Scanne, ou va sur <b>${esc(url().replace(/^https?:\/\/|\/$/g,""))}</b> et tape</p><div class="code">${G.code}</div>${local?"<p><b>Adresse de test : les téléphones ne peuvent pas l'ouvrir.</b></p>":""}</section>
  <section class="col"><h2>${n?pl(n,"joueur")+(n>1?" prêts":" prêt"):"On attend les joueurs…"}</h2><div class="gens ${n>9?"serre":""}">${G.players.map(p=>btn("kick",`${av(p)}<b>${esc(p.name)}</b>`,"qui",p.id,`title="Retirer ${esc(p.name)}" aria-label="Retirer ${esc(p.name)}"`)).join("")}</div>
  <div class="bas"><p>${pl(total(s),"chanson")}, ${s.dur} s pour répondre${n?". Clique sur un joueur pour le retirer.":""}</p><div class="ligne">${btn("regler","Changer les réglages")}${btn("start","Lancer la partie","go","",n?"":"disabled")}</div></div></section></div>`},
 ready(){return `${tete(chanson())}<div class="centre">${vinyle("",bloque?"":`<div class="chiffre" id="sec"></div>`)}<h2>${bloque?"Le navigateur a bloqué le son":"Prêts à écouter ?"}</h2>${bloque?btn("son","Lancer la chanson","go"):""}</div>`},
-play(){const c=G.queue[G.round];return `${tete(chanson())}<div class="ecoute">${vinyle("",anneau+'<div class="chiffre" id="sec"></div>',"tourne")}<div class="ont"><h2>${c.s[6]?"Quelle est cette chanson ?":"D'où vient cette musique ?"}</h2><p class="gros"><span id="nb"></span></p><div class="petits" id="qui"></div>${btn("reveal","Révéler maintenant","mini")}</div></div>
+play(){const c=G.queue[G.round];return `${tete(chanson())}<div class="ecoute">${vinyle("",anneau+'<div class="chiffre" id="sec"></div>',"tourne")}<div class="ont"><h2>${c.s[6]?"Quelle est cette chanson ?":"D'où vient cette musique ?"}</h2><div class="petits" id="qui"></div>${btn("reveal","Révéler maintenant","mini")}</div><div class="votes" role="status"><p><b id="nb"></b><span id="nbt"></span></p><div class="tube"><i id="plein"></i></div><p><b id="reste"></b><span id="restet"></span></p></div></div>
  <div class="reps">${c.o.map((o,i)=>`<div class="rep r${i}">${forme(i)}<span><b>${esc(o[0])}</b>${o[1]?`<small>${esc(o[1])}</small>`:""}</span></div>`).join("")}</div>`},
 reveal(){const c=G.queue[G.round],vs=Object.values(G.votes),ps=classe(G.players),der=G.round+1>=G.queue.length;
  return `${tete(chanson())}<div class="bilan"><section class="col sol">${vinyle(c.s[5])}<div><h2>${esc(c.s[1])}</h2><p class="gros">${esc(c.s[2])}</p></div>
@@ -206,13 +209,13 @@ end(){const ps=classe(G.players);return `${tete("Fin de la partie")}<div class="
  ${ps.length>3?`<ol class="table suite">${ps.slice(3).map(p=>`<li><b>${pos(ps,p)}</b>${av(p)}<span>${esc(p.name)}</span><strong>${nb(p.score)}</strong></li>`).join("")}</ol>`:""}
  <div class="ligne">${btn("regler","Changer les thèmes")}${btn("start","Rejouer","go","",ps.length?"":"disabled")}</div></div>`}};
 const chanson=()=>`Chanson ${G.round+1} sur ${G.queue.length}`;
-const tete=t=>`<header><span class="marque">Blindhoot</span><span class="ou">${esc(t)}</span><div>${["ready","play","reveal","end"].includes(G.phase)&&screen==="game"?`<span class="rappel">Code ${G.code}</span>`:""}<label class="vol">Volume<input type="range" id="vol" min="0" max="100" value="${Math.round(son.volume*100)}"></label>${btn("fermer",quitte?"Fermer pour tous ?":"Quitter","mini")}</div></header>`;
+const tete=t=>`<header><span class="marque">Blindhoot</span><span class="ou">${esc(t)}</span>${screen==="game"&&G.phase!=="lobby"?`<span class="theme">${esc(listeThemes(G.set.themes.map(k=>THEMES[k].n)))}</span>`:""}<div>${["ready","play","reveal","end"].includes(G.phase)&&screen==="game"?`<span class="rappel">Code ${G.code}</span>`:""}<label class="vol">Volume<input type="range" id="vol" min="0" max="100" value="${Math.round(son.volume*100)}"></label>${btn("fermer",quitte?"Fermer pour tous ?":"Quitter","mini")}</div></header>`;
 let quitte=false;
 
 /* ---------- Écrans du téléphone ---------- */
 const mien=()=>S.players.find(p=>p.id===moi),place=()=>pos(S.players,mien());
 const rang=n=>n===1?"1er":n+"e";
-const haut=()=>`<div class="haut">${av(mien())}<b>${esc(mien().name)}</b><strong>${nb(mien().score)}</strong></div>`;
+const haut=()=>`<p class="theme">${esc(listeThemes(S.themes))}</p><div class="haut">${av(mien())}<b>${esc(mien().name)}</b><strong>${nb(mien().score)}</strong></div>`;
 const T={
 home(){const h=location.hash.slice(1).toUpperCase(),inv=/^[A-Z0-9]{6}$/.test(h);if(inv&&!draft.code)draft.code=h;
  return `<div class="hero"><h1>Blindhoot</h1><p>Écoute la chanson sur l'ordi, réponds ici le plus vite possible.</p>${btn("perso",av(ME,"geant")+"<span>Personnaliser ma peluche</span>","mapeluche")}</div>${alerte()}
@@ -220,7 +223,7 @@ home(){const h=location.hash.slice(1).toUpperCase(),inv=/^[A-Z0-9]{6}$/.test(h);
  ${btn("scan",VISEUR+"Scanner le QR code","scanner")}
  <label>Code du salon<input id="code" class="gcode" value="${esc(draft.code)}" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label>
  ${btn("join","Rejoindre","go")}${install()}<p class="note">Pour créer un salon, ouvre cette page sur un ordinateur.</p>`},
-lobby(){return `${haut()}<div class="milieu">${av(mien(),"geant")}<h2>Tu es dans le salon !</h2><p class="gros">${pl(S.players.length,"joueur")}. La partie démarre depuis l'ordi.</p><p>${esc(S.themes.join(", "))}</p></div>${btn("perso","Changer ma peluche")}${btn("leave","Quitter le salon","txt")}`},
+lobby(){return `${haut()}<div class="milieu">${av(mien(),"geant")}<h2>Tu es dans le salon !</h2><p class="gros">${pl(S.players.length,"joueur")}. La partie démarre depuis l'ordi.</p></div>${btn("perso","Changer ma peluche")}${btn("leave","Quitter le salon","txt")}`},
 perso(){const[,noms]=PELUCHES.ONGLETS[onglet];
  return `<div class="hero"><h2>Ta peluche</h2>${av(ME,"geant bond")}${btn("hasard","Au hasard","mini")}</div>
  <div class="onglets">${PELUCHES.ONGLETS.map(([n],i)=>btn("onglet",n,i===onglet?"sel":"",i,`aria-pressed="${i===onglet}"`)).join("")}</div>
@@ -229,8 +232,8 @@ ready(){return `${haut()}<div class="milieu"><p class="gros">Chanson ${S.round+1
 play(){
  if(pend||S.voted.includes(moi)){const m=mon?.r===S.round?mon:null,q=m?m.e/S.dur:1;
   return `${haut()}<div class="jauge"><i id="jauge"></i></div><div class="milieu patiente">${av(mien(),"geant danse")}<h1>${q<.2?"Trop rapide ?":q<.6?"Sûr de toi ?":"Juste à temps !"}</h1><p class="gros">On attend les autres<span class="points3" aria-hidden="true"><i></i><i></i><i></i></span></p>
-  ${m?`<div class="mienne r${m.x}">${forme(m.x)}<span><small>Ta réponse</small><b>${esc(S.o[m.x][0])}</b></span></div>`:""}<p id="att" role="status"></p></div>`}
- return `${haut()}<div class="jauge"><i id="jauge"></i></div><div class="choix">${S.o.map((o,i)=>btn("vote",`${forme(i)}<span><b>${esc(o[0])}</b>${o[1]?`<small>${esc(o[1])}</small>`:""}</span>`,"r"+i,i)).join("")}</div>`},
+  ${m?`<div class="mienne r${m.x}" role="img" aria-label="Ta réponse : ${NOMS_FORMES[m.x]}">${forme(m.x)}</div>`:""}<p id="att" role="status"></p></div>`}
+ return `${haut()}<div class="jauge"><i id="jauge"></i></div><div class="choix">${S.o.map((_,i)=>btn("vote",forme(i),"r"+i,i,`aria-label="${NOMS_FORMES[i]}"`)).join("")}</div>`},
 reveal(){const v=S.votes[moi],g=v?.[2]||0,p=place(),dev=classe(S.players).filter(q=>q.score>mien().score).pop();
  return `${haut()}<div class="milieu ${g?"gagne":"perdu"}">${av(mien(),"moyen "+(g?"bond":""),{regard:g?8:9})}<h1>${g?"Bien joué !":v?"Raté":"Trop tard"}</h1>${g?`<p class="points">+${nb(g)}</p><p class="gros">en ${(v[1]/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})} s${mien().serie>1?`, ${mien().serie} de suite`:""}</p>`:""}
  <div class="carte"><b>${esc(S.o[S.ok][0])}</b><span>${esc(S.detail)}</span></div>
@@ -254,7 +257,7 @@ function render(){
  if(!k||k!==cle){const a=document.activeElement,f=a?.id?"#"+a.id:a?.dataset?.a?`[data-a="${a.dataset.a}"][data-x="${a.dataset.x}"]`:"",y=scrollY;
   app.innerHTML=screen==="wait"?attente():E[nom]();if(f)document.querySelector(f)?.focus({preventScroll:true});if(cle!==k||nom===vuAvant)scrollTo(0,nom===vuAvant?y:0)}
  cle=k;vuAvant=nom;
- if(hote&&ph==="play"&&screen==="game"){const n=Object.keys(G.votes).length;$("#nb").textContent=`${n} sur ${G.players.length} ${n>1?"ont":"a"} répondu`;const q=$("#qui");for(const p of G.players)if(G.votes[p.id]&&!q.querySelector(`[data-p="${p.id}"]`))q.insertAdjacentHTML("beforeend",`<span data-p="${p.id}">${av(p)}</span>`)}
+ if(hote&&ph==="play"&&screen==="game"){const n=Object.keys(G.votes).length;const m=G.players.length,r=m-n;$("#nb").textContent=n;$("#nbt").textContent=n>1?"ont voté":"a voté";$("#reste").textContent=r;$("#restet").textContent=r>1?"restants":"restant";$("#plein").style.transform=`scaleY(${m?n/m:0})`;const q=$("#qui");for(const p of G.players)if(G.votes[p.id]&&!q.querySelector(`[data-p="${p.id}"]`))q.insertAdjacentHTML("beforeend",`<span data-p="${p.id}">${av(p)}</span>`)}
  const att=!hote&&$("#att");if(att){const n=S.voted.length+(S.voted.includes(moi)?0:1),t=n>=S.players.length?"Tout le monde a répondu !":`${n} sur ${S.players.length} ${n>1?"ont":"a"} répondu`;if(att.textContent!==t)att.textContent=t}
  tic()}
 let vuAvant="";
