@@ -135,7 +135,7 @@ function ambiance(){
  if(role!=="host"||G&&(G.phase==="play"&&screen==="game"||G.set.fond===false))return taire();
  if(!fond.src)fond.src=FOND;if(fond.paused){dose();fond.play().catch(()=>{})}}
 /* Plus basse que les chansons, elle revient en douceur et s'efface au raccord de la boucle */
-function dose(){if(!fond.paused)monte=Math.min(1,monte+.08);const t=fond.currentTime,d=fond.duration||30;fond.volume=son.volume*.4*monte*Math.max(0,Math.min(1,(t+.1)/.6,(d-t)/.8))}
+function dose(){if(!fond.paused)monte=Math.min(1,monte+.08);const t=fond.currentTime,d=fond.duration||30;fond.volume=son.volume*.25*monte*Math.max(0,Math.min(1,(t+.1)/.6,(d-t)/.8))}
 setInterval(dose,100);
 let tour=0;
 async function lancer(){
