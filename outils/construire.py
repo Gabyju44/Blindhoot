@@ -8,7 +8,7 @@ Les recherches déjà faites sont gardées dans outils/cache.json : seules les
 lignes nouvelles ou modifiées interrogent Apple. Les lignes sans résultat sûr
 sont listées à la fin et laissées de côté.
 """
-import concurrent.futures, functools, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, functools, hashlib, http.client, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ICI = Path(__file__).parent
@@ -30,8 +30,9 @@ def nu(s):
     return re.sub(r"[^a-z0-9]", "", norm(s))
 
 
+REFUS = [tuple(nu(p) for p in l.split("|")) for l in (ICI / "refus.txt").read_text("utf-8").splitlines() if "|" in l and l[0] != "#"]
 CHAMPS = ("trackId", "trackName", "artistName", "collectionName", "previewUrl", "artworkUrl100",
-          "artistId", "releaseDate", "primaryGenreName")
+          "artistId", "releaseDate", "primaryGenreName", "collectionId")
 
 
 def apple(service, **params):
@@ -42,7 +43,7 @@ def apple(service, **params):
                 res = json.load(r)["results"]
             time.sleep(1)
             return [{k: x.get(k) for k in CHAMPS} for x in res if x.get("previewUrl")]
-        except (urllib.error.URLError, TimeoutError, ValueError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, ValueError):
             print("  pause demandée par Apple", flush=True)
             time.sleep(15 * (essai + 1))
     raise SystemExit("Apple ne répond plus, relance le script plus tard.")
@@ -74,7 +75,13 @@ def lire():
         if m := re.match(r"\[(\w+)\]\s*(.+)", l):
             theme = m.groups()
         else:
-            yield theme, l.lstrip("?").split("|"), l.startswith("?")
+            c = l.lstrip("?").split("|")
+            # « Œuvre*3 » : les trois morceaux les plus connus de cette œuvre
+            nom, _, n = c[1].partition("*") if len(c) == 4 and re.search(r"\*\d+$", c[1]) else (c[1], "", "1")
+            if len(c) == 4 and re.match(r"[dfs]\d", theme[0]):
+                STRICTS.add(c[2])
+            for k in range(int(n)):
+                yield theme, [c[0], nom] + c[2:] + ([k] if len(c) == 4 else []), l.startswith("?")
 
 
 def lire_pieges():
@@ -85,22 +92,47 @@ def lire_pieges():
             p[nom.strip()] = [x.strip() for x in liste.split(" ; ")]
     return p
 
+def refuse(x):
+    """Vrai si ce morceau est écarté dans refus.txt : même nom qu'une œuvre, mais rien à voir avec elle."""
+    t, a = nu(x["trackName"]), nu(x["artistName"])
+    return any(t.startswith(rt) and a.startswith(ra) for rt, ra in REFUS)
+
+
+# Thèmes par décennie : le nom d'une œuvre est souvent aussi celui d'une chanson sans rapport
+STRICTS = set()
+SOURCE = re.compile(r"soundtrack|sound track|bande[s]? orig|\bbof?\b|motion pic|music from|music for|songs from|theme|generique|\(from|\[from|\(de |score|\bost\b|\btv\b|televis|tele tubes"
+                    r"|cast\b|season|saison|serie|\bfilm|dessins? anim|orchest|philharm|symphon|the movie|cinema|disney|the album|conte musical|musiques? de|songs of", re.I)
+
+
+def fiable(x, demande):
+    """Vrai si le morceau vient d'une bande originale ou d'un générique, ou si l'artiste est celui qu'on demande."""
+    q = set(norm(demande).split())
+    return any(len(m) > 2 and m in q and m not in ("the", "and", "les") for m in norm(x["artistName"]).split()) \
+        or bool(SOURCE.search(" ".join(norm(v or "") if n else unicodedata.normalize("NFD", v or "") for n, v in enumerate((x["trackName"], x["collectionName"], x["artistName"])))))
+
+
 def choisir(res, champs):
     """Le premier résultat qui correspond, en écartant reprises et remix."""
     if len(champs) == 3:
         titre, artiste = nu(re.sub(r"\(.*?\)", "", champs[1])), nu(champs[2])
-        base = lambda x: nu(re.split(r"[(\[]| - | feat|\bft\.", x["trackName"])[0])
-        ok = lambda x: (base(x) == titre or len(titre) > 13 and base(x).startswith(titre)) and artiste in nu(x["artistName"] + x["trackName"])
+        debut = lambda x: nu(re.split(r"[(\[]| - | feat|\bft\.", x["trackName"])[0])
+        ok = lambda x: (debut(x) == titre or len(titre) > 13 and debut(x).startswith(titre)) and artiste in nu(x["artistName"] + x["trackName"])
         permis = champs[1] + champs[2]
     else:
-        dans_titre = [nu(m) for m in champs[3].split(",") if m.startswith("=")]
-        mots = [nu(m) for m in champs[3].split(",")]
-        ok = lambda x: all(m in nu(x["trackName"]) for m in dans_titre) and all(m in nu(x["trackName"] + " " + x["artistName"] + " " + (x["collectionName"] or "")) for m in mots)
+        dans_titre = [[nu(o) for o in m.split("/")] for m in champs[3].split(",") if m.startswith("=")]
+        mots = [[nu(o) for o in m.split("/")] for m in champs[3].split(",")]  # « a/b » : l'un ou l'autre
+        ok = lambda x: all(any(o in nu(x["trackName"]) for o in m) for m in dans_titre) and all(any(o in nu(x["trackName"] + " " + x["artistName"] + " " + (x["collectionName"] or "")) for o in m) for m in mots)
         permis = champs[2]
+    rang, deja = champs[4] if len(champs) == 5 else 0, set()
     for x in res:
         texte = " ".join((x["trackName"], x["artistName"], x["collectionName"] or ""))
-        if ok(x) and not (REJET.search(texte) and not REJET.search(permis)):
-            return x
+        if ok(x) and not (len(champs) > 3 and (refuse(x) or champs[2] in STRICTS and not fiable(x, champs[2] + " " + re.sub(r"[,/=]", " ", champs[3])))) and not (REJET.search(texte) and not REJET.search(permis)):
+            t = base(propre(x["trackName"]))
+            if len(champs) == 5 and (t in deja or re.search(r"[\u3040-\u9fff]|commentary|interview|dialogue|chapitre", x["trackName"], re.I)):
+                continue
+            if len(deja) == rang:
+                return x
+            deja.add(t)
 
 
 # ---------- Pièges : les mauvaises réponses qui ressemblent à la bonne ----------
@@ -206,16 +238,36 @@ def grilles(cible, theme, fiches, seules):
     return [[f'{x["t"]}|{x["a"]}' for x in g] for g in res if len(g) >= 3]
 
 
+def partager(*x):
+    global PARTAGE
+    PARTAGE = x
+
+
+def piege(x):
+    return grilles(*x, *PARTAGE)
+
+
+def page(u):
+    for _ in range(3):
+        try:
+            r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "fr"})
+            return urllib.request.urlopen(r, timeout=20).read().decode()
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+            time.sleep(3)
+    return ""
+
+
+def pages(q):
+    """La page de recherche publique : numéros des chansons et des artistes trouvés."""
+    h = page("https://music.apple.com/fr/search?term=" + urllib.parse.quote(q))
+    ids = [int(a or b) for a, b in re.findall(r'music\.apple\.com/fr/(?:song/[^/"\\ ]+/(\d+)|album/[^/"\\ ]+/\d+\?i=(\d+))', h)]
+    arts = re.findall(r'music\.apple\.com/fr/artist/([^/"\\ ]+)/(\d+)', h)
+    albums = re.findall(r'music\.apple\.com/fr/album/[^/"\\ ]+/(\d+)', h)
+    return list(dict.fromkeys(ids))[:20], [(urllib.parse.unquote(n), int(i)) for n, i in arts], list(dict.fromkeys(map(int, albums)))[:3]
+
+
 def secours(c):
     """Titres absents de la recherche d'Apple : on lit leur page publique sur music.apple.com."""
-    def page(u):
-        for _ in range(2):
-            try:
-                r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "fr"})
-                return urllib.request.urlopen(r, timeout=15).read().decode()
-            except (urllib.error.URLError, TimeoutError):
-                time.sleep(2)
-        return ""
     titre, artiste, vus = nu(re.sub(r"\(.*?\)", "", c[1])), nu(c[2]), []
     h = page("https://music.apple.com/fr/search?term=" + urllib.parse.quote(re.sub(r"\(.*?\)|\w\. ", "", c[1]).strip() + " " + c[2]))
     for album, i1, i2 in re.findall(r'https://music\.apple\.com/fr/(?:song|album)/([^/"\\ ]+)/(\d+)(?:\?i=(\d+))?', h):
@@ -264,32 +316,77 @@ def main():
     for _, c, _ in lignes:
         noter(c, choisir(cache.get(demande(c), []), c))
     artistes(cache, connus.values())
-    faites = 0
-    # Une seule recherche par artiste inconnu ; ses autres titres viennent ensuite de sa fiche
+    def chercher(liste, quoi):
+        """Les pages donnent les numéros, Apple donne ensuite les fiches par lots."""
+        liste = [q for q in dict.fromkeys(liste) if q not in cache]
+        for d in range(0, len(liste), 200):
+            lot = liste[d:d + 200]
+            with concurrent.futures.ThreadPoolExecutor(6) as ex:
+                res = dict(zip(lot, ex.map(pages, lot)))
+            ids = list(dict.fromkeys(i for r, *_ in res.values() for i in r))
+            fiches = {x["trackId"]: x for n in range(0, len(ids), 150) for x in apple("lookup", id=",".join(map(str, ids[n:n + 150])))}
+            for q, (r, _, albums) in res.items():
+                cache[q] = [fiches[i] for i in r if i in fiches]
+                cache["albums:" + q] = albums
+            garder(cache)
+            print(f"  {quoi} {d + len(lot)}/{len(liste)}", flush=True)
+    # Une page par artiste inconnu ; ses titres viennent ensuite de sa fiche
     premiers = {}
+    for _, c, _ in lignes:
+        if len(c) == 3:
+            k = nu(c[2])
+            if k not in connus and cache.get("nom:" + k):
+                connus[k] = cache["nom:" + k]
+            if k not in connus and "nom:" + k not in cache:
+                premiers.setdefault(k, c[2])
+    with concurrent.futures.ThreadPoolExecutor(6) as ex:
+        for n, (k, (_, arts, _)) in enumerate(zip(premiers, ex.map(pages, premiers.values())), 1):
+            cache["nom:" + k] = next((i for nom, i in arts if nu(nom) == k), None)
+            if cache["nom:" + k]:
+                connus[k] = cache["nom:" + k]
+            if n % 100 == 0:
+                garder(cache)
+                print(f"  noms d'artistes {n}/{len(premiers)}", flush=True)
+    garder(cache)
+    artistes(cache, connus.values())
+    # Un homonyme se trahit : aucun de nos titres dans sa fiche. On l'oublie, la recherche du titre donnera le bon.
+    ok = {nu(c[2]) for _, c, _ in lignes if len(c) == 3 and choisir(cache.get(f"artiste:{connus.get(nu(c[2]))}", []), c)}
+    for k in [k for k in connus if cache.get("nom:" + k) == connus[k] and k not in ok]:
+        cache["nom:" + k] = None
+        del connus[k]
+    fiche_de = lambda c: choisir(cache.get(f"artiste:{connus.get(nu(c[2]))}", []), c) if len(c) == 3 else None
+    # On ne cherche un par un que ce qui manque pour atteindre la cible de chaque thème
+    CIBLE, reste, eu = 125, [], {}
+    for (cle, _), c, _ in lignes:
+        eu[cle] = eu.get(cle, 0) + bool(choisir(cache[demande(c)], c) if demande(c) in cache else fiche_de(c))
+    print("  déjà trouvés", eu, flush=True)
+    for (cle, _), c, _ in lignes:
+        if demande(c) not in cache and not fiche_de(c) and (len(c) > 3 or eu[cle] < CIBLE):
+            reste.append(demande(c))
+            eu[cle] += .85
+    chercher(reste, "titres")
+    # Œuvres à plusieurs morceaux : si la page n'en donne pas assez, on complète avec la liste de leurs albums
+    courts = {}
+    for _, c, _ in lignes:
+        if len(c) == 5 and c[4] and not choisir(cache[c[2]], c) and "plus:" + c[2] not in cache:
+            courts[c[2]] = cache.get("albums:" + c[2], [])
+    alb = list(dict.fromkeys(i for a in courts.values() for i in a))
+    par_album = {}
+    for n in range(0, len(alb), 8):
+        for x in apple("lookup", id=",".join(map(str, alb[n:n + 8])), limit=200):
+            par_album.setdefault(x["collectionId"], []).append(x)
+        print(f"  albums {n}/{len(alb)}", flush=True)
+    for q, a in courts.items():
+        vus = {x["trackId"] for x in cache[q]}
+        cache[q] += [x for i in a for x in par_album.get(i, []) if x["trackId"] not in vus]
+        cache["plus:" + q] = 1
+    garder(cache)
     for n, (_, c, _) in enumerate(lignes):
-        if len(c) == 3 and nu(c[2]) not in connus:
-            premiers.setdefault(nu(c[2]), n)
-    premiers = sorted(premiers.values())
-    for tour, n in [(1, n) for n in premiers] + [(2, n) for n in range(len(lignes))]:
-        if tour == 2 and n == 0:
-            artistes(cache, connus.values())
-        c = lignes[n][1]
-        q, x = demande(c), None
-        if q not in cache:
-            if len(c) == 3 and nu(c[2]) in connus:
-                x = choisir(cache.get(f"artiste:{connus[nu(c[2])]}", []), c)
-            if not x:
-                cache[q] = apple("search", term=q, media="music", limit=25)
-                faites += 1
-                if faites % 20 == 0:
-                    garder(cache)
-                    print(f"  tour {tour}, ligne {n}/{len(lignes)}, {faites} recherches", flush=True)
-        x = x or choisir(cache[q], c)
+        x = choisir(cache[demande(c)], c) if demande(c) in cache else fiche_de(c)
         noter(c, x)
         trouve[n] = x and fiche(x)
     # Dernier recours pour les titres musicaux introuvables
-    rates = [n for n, (_, c, seule) in enumerate(lignes) if not trouve[n] and len(c) == 3 and not seule]
+    rates = [n for n, (_, c, seule) in enumerate(lignes) if not trouve[n] and len(c) == 3 and not seule and demande(c) in cache]
     neufs = [n for n in rates if "page:" + demande(lignes[n][1]) not in cache]
     with concurrent.futures.ThreadPoolExecutor(5) as ex:
         for n, r in zip(neufs, ex.map(lambda n: secours(lignes[n][1]), neufs)):
@@ -300,6 +397,15 @@ def main():
     print(len(rates), "titres cherchés sur les pages, trouvés :", sum(bool(trouve[n]) for n in rates), flush=True)
     garder(cache)
     artistes(cache, connus.values())
+
+    # Dans les chansons françaises par époque : six titres par artiste au plus, les autres servent de pièges
+    par_artiste = {}
+    for n, ((cle, nom), c, seule) in enumerate(lignes):
+        if trouve[n] and re.match(r"fr\d", cle):
+            k = (cle, nu(c[2]))
+            par_artiste[k] = par_artiste.get(k, 0) + 1
+            if par_artiste[k] > 6:
+                lignes[n] = ((cle, nom), c, True)
 
     # Fiches des titres pouvant servir de piège
     fiches, par_titre, seules = [], {}, []
@@ -344,19 +450,70 @@ def main():
             fiches.append(par_titre[k])
     print(len(fiches), "titres utilisables comme pièges", flush=True)
 
-    themes, sans = {}, []
+    # Pièges des œuvres : même genre, même époque, même compositeur ou titre voisin
+    oeuvres = {}
+    for n, ((cle, _), c, _) in enumerate(lignes):
+        if len(c) == 5 and trouve[n]:
+            o = oeuvres.setdefault(cle, {}).setdefault(c[1], {"g": c[0], "airs": set(), "art": set()})
+            o["airs"].add(base(propre(trouve[n]["trackName"]))); o["art"].add(trouve[n].get("artistId"))
+    saga = lambda t: "" if "Experts" in t else nu(re.sub(r"^(les?|la|the|l')\s*", "", t.lower()))[:7]
+    def voisines(cle, c):
+        moi, tous = oeuvres[cle][c[1]], oeuvres[cle]
+        if cle != "tele" and not re.match(r"[dfs]\d", cle):  # les autres thèmes ont des pièges écrits à la main
+            return []
+        libres = [t for t, o in tous.items() if t != c[1] and not (saga(t) and saga(t) == saga(c[1])) and not o["airs"] & moi["airs"]]
+        note = lambda t: ressemble(c[1], t) + .5 * bool(tous[t]["art"] & moi["art"]) + (tous[t]["g"] == c[0])
+        tri = sorted(libres, key=lambda t: -note(t))
+        genre = [t for t in tri if tous[t]["g"] == c[0]]
+        return [g for g in (tri[:5], genre[5:12]) if len(g) >= 4]
+    taches = [n for n, (_, c, seule) in enumerate(lignes) if len(c) == 3 and trouve[n] and not seule]
+    print(len(taches), "chansons à piéger", flush=True)
+    # Les pièges déjà calculés resservent tant que la liste des titres n'a pas changé
+    tri = lambda l: [dict(f, themes=sorted(f["themes"])) for f in l]
+    empreinte = hashlib.sha1(json.dumps([tri(fiches), tri(seules)], sort_keys=True).encode()).hexdigest()
+    if cache.get("pieges", {}).get("empreinte") != empreinte:
+        cache["pieges"] = {"empreinte": empreinte, "jeux": {}}
+    faits, clef = cache["pieges"]["jeux"], lambda n: "|".join((lignes[n][0][0], *lignes[n][1][1:3]))
+    a_faire = [n for n in taches if clef(n) not in faits]
+    print(len(a_faire), "pièges à calculer", flush=True)
+    if a_faire:
+        with concurrent.futures.ProcessPoolExecutor(4, initializer=partager, initargs=(fiches, seules)) as ex:
+            faits.update(zip(map(clef, a_faire), ex.map(piege, [(cache_ref[n], lignes[n][0][0]) for n in a_faire], chunksize=40)))
+        garder(cache)
+    jeux = {n: faits[clef(n)] for n in taches}
+
+    # Un film et sa suite : un même morceau ne reste qu'au titre le plus précis (« Dune : Deuxième Partie » plutôt que « Dune »)
+    vague = re.compile(r"theme|title|titre|generique|overture|ouverture|opening|end credits|prologue|finale|suite", re.I)
+    air = lambda n: (lignes[n][0][0], trouve[n]["trackId"] if vague.search(norm(trouve[n]["trackName"])) else nu(trouve[n]["trackName"]), trouve[n].get("artistId"))
+    pris = {}
+    for n, (_, c, _) in enumerate(lignes):
+        if len(c) == 5 and trouve[n]:
+            pris[air(n)] = max(pris.get(air(n), ""), c[1], key=len)
+    for n, (_, c, _) in enumerate(lignes):
+        if len(c) == 5 and trouve[n] and pris[air(n)] != c[1]:
+            trouve[n] = None
+            c[4] = c[4] or 1  # pas un manque
+
+    themes, sans, mis = {}, [], set()
     for n, ((cle, nom), c, seule) in enumerate(lignes):
         x = trouve[n]
         if seule:
             continue
+        if len(c) == 5 and x:
+            k = (cle, c[1], base(propre(x["trackName"])))
+            if k in mis:
+                continue
+            mis.add(k)
         if not x:
+            if len(c) == 5 and c[4]:
+                continue
             manque.append((cle, c[1], [f'{r["trackName"]} / {r["artistName"]}' for r in cache.get(demande(c), [])[:4]]))
             continue
         t = themes.setdefault(cle, {"n": nom, "l": []})
         if len(c) == 3:
-            detail, g = c[2], grilles(cache_ref[n], cle, fiches, seules)
+            detail, g = c[2], jeux[n]
         else:
-            detail, g = f'{propre(x["trackName"])} – {x["artistName"]}', [ecrits[c[1]]] if len(ecrits.get(c[1], [])) >= 3 else []
+            detail, g = f'{propre(x["trackName"])} – {x["artistName"]}', ([ecrits[c[1]]] if len(ecrits.get(c[1], [])) >= 3 else []) + voisines(cle, c)
         if not g:
             sans.append((cle, c[1]))
         t["l"].append([x["trackId"], c[1], detail, c[0], x["previewUrl"].split("/itunes-assets/")[-1],
@@ -375,4 +532,5 @@ def main():
     print("\n===", {k: len(t["l"]) for k, t in themes.items()}, sum(len(t["l"]) for t in themes.values()))
 
 
-main()
+if __name__ == "__main__":
+    main()
