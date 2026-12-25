@@ -66,6 +66,12 @@ def artistes(cache, ids):
         garder(cache)
 
 
+# Pièges calculés à partir du thème lui-même ; les autres thèmes d'œuvres ont des pièges écrits à la main
+CALCULES = re.compile(r"[dfs]\d|(tele|dessin|anime|heros|horreur|classique|enfants)$")
+# Ici on ne mélange pas dessins animés et animes : les pièges écrits à la main ne servent pas
+SANS_ECRITS = re.compile(r"d\d|(tele|dessin|anime|heros|horreur|classique|enfants)$")
+
+
 def lire():
     theme = None
     for l in (ICI / "catalogue.txt").read_text("utf-8").splitlines():
@@ -78,7 +84,7 @@ def lire():
             c = l.lstrip("?").split("|")
             # « Œuvre*3 » : les trois morceaux les plus connus de cette œuvre
             nom, _, n = c[1].partition("*") if len(c) == 4 and re.search(r"\*\d+$", c[1]) else (c[1], "", "1")
-            if len(c) == 4 and re.match(r"[dfs]\d", theme[0]):
+            if len(c) == 4 and re.match(r"[dfs]\d|dessin|heros|horreur", theme[0]):
                 STRICTS.add(c[2])
             for k in range(int(n)):
                 yield theme, [c[0], nom] + c[2:] + ([k] if len(c) == 4 else []), l.startswith("?")
@@ -459,9 +465,9 @@ def main():
     saga = lambda t: "" if "Experts" in t else nu(re.sub(r"^(les?|la|the|l')\s*", "", t.lower()))[:7]
     def voisines(cle, c):
         moi, tous = oeuvres[cle][c[1]], oeuvres[cle]
-        if cle != "tele" and not re.match(r"[dfs]\d", cle):  # les autres thèmes ont des pièges écrits à la main
+        if not CALCULES.match(cle):
             return []
-        libres = [t for t, o in tous.items() if t != c[1] and not (saga(t) and saga(t) == saga(c[1])) and not o["airs"] & moi["airs"]]
+        libres = [t for t, o in tous.items() if t != c[1] and (cle in ("classique", "enfants") or not (saga(t) and saga(t) == saga(c[1]))) and not o["airs"] & moi["airs"]]
         note = lambda t: ressemble(c[1], t) + .5 * bool(tous[t]["art"] & moi["art"]) + (tous[t]["g"] == c[0])
         tri = sorted(libres, key=lambda t: -note(t))
         genre = [t for t in tri if tous[t]["g"] == c[0]]
@@ -513,7 +519,7 @@ def main():
         if len(c) == 3:
             detail, g = c[2], jeux[n]
         else:
-            detail, g = f'{propre(x["trackName"])} – {x["artistName"]}', ([ecrits[c[1]]] if len(ecrits.get(c[1], [])) >= 3 else []) + voisines(cle, c)
+            detail, g = f'{propre(x["trackName"])} – {x["artistName"]}', ([ecrits[c[1]]] if len(ecrits.get(c[1], [])) >= 3 and not SANS_ECRITS.match(cle) else []) + voisines(cle, c)
         if not g:
             sans.append((cle, c[1]))
         t["l"].append([x["trackId"], c[1], detail, c[0], x["previewUrl"].split("/itunes-assets/")[-1],

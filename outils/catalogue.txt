@@ -1143,148 +1143,307 @@ fr|Je zappe et je mate|Passi
 fr|Mon papa à moi est un gangster|Stomy Bugsy
 fr|Autodestruction|Sinik
 
-[anime] Dessins animés
-fr|Goldorak|Goldorak Noam|goldorak,noam
-fr|Pokémon|Pokémon Attrapez-les tous générique|pokemon,attrapez
-fr|Dragon Ball|Dragon Ball Z générique Ariane|dragon ball
-fr|Les Chevaliers du Zodiaque|Les chevaliers du zodiaque Bernard Minet|chevaliers,zodiaque
-fr|Olive et Tom|Olive et Tom générique|olive,tom
-fr|Inspecteur Gadget|Inspecteur Gadget générique|inspecteur gadget
-fr|Les Mystérieuses Cités d'or|Les mystérieuses cités d'or générique|cites d'or
-fr|Capitaine Flam|Capitaine Flam|capitaine flam
-fr|Albator|Albator générique|albator
-fr|Ulysse 31|Ulysse 31|ulysse
-fr|Denver, le dernier dinosaure|Denver le dernier dinosaure|denver
-fr|Nicky Larson|Nicky Larson générique|nicky larson
-fr|Sailor Moon|Sailor Moon générique Bernard Minet|sailor moon
-fr|Tom Sawyer|Tom Sawyer générique Elfie|tom sawyer
-fr|Maya l'abeille|Maya l'abeille générique|joyeuse,maya
-fr|Bouba le petit ourson|Bouba Chantal Goya|bouba
-fr|Les Schtroumpfs|Les Schtroumpfs générique Dorothée|schtroumpf
-fr|Il était une fois… la vie|Il était une fois la vie générique|la vie,etait une fois
-fr|Il était une fois… l'homme|Il était une fois l'homme générique|l'homme,etait une fois
-fr|Jayce et les Conquérants de la lumière|Jayce et les conquérants de la lumière|jayce
-fr|Les Mondes engloutis|Les mondes engloutis générique|mondes engloutis
-fr|Princesse Sarah|Princesse Sarah générique|princesse sarah
-fr|Jeanne et Serge|Jeanne et Serge générique|jeanne,serge
-fr|Code Lyoko|Un monde sans danger Code Lyoko|monde sans danger
-fr|One Piece|We Are One Piece Hiroshi Kitadani|we are
-fr|Oggy et les Cafards|Oggy et les cafards|oggy
-fr|Pat'Patrouille|Pat Patrouille générique|patrouille
-fr|Candy|Candy générique dessin animé Dominique Poulain|candy
-fr|Heidi|Heidi générique dessin animé|heidi
-fr|Rémi sans famille|Rémi sans famille générique|remi
-fr|Chapi Chapo|Chapi Chapo|chapi chapo
-fr|Barbapapa|Barbapapa générique|barbapapa
-fr|Casimir (L'Île aux enfants)|L'île aux enfants Casimir|ile aux enfants
-fr|Lady Oscar|Lady Oscar générique|lady oscar
-fr|Cobra|Cobra générique dessin animé|cobra
-fr|Ken le survivant|Ken le survivant générique|ken,survivant
-fr|Signé Cat's Eyes|Signé Cat's Eyes|cat's eye
-fr|Bioman|Bioman Bernard Minet|bioman
-fr|Les Bisounours|Les Bisounours générique|bisounours
-fr|Les Minipouss|Les Minipouss|minipouss
-fr|Lucky Luke|Lucky Luke générique|lucky luke
-fr|La Panthère rose|La panthère rose générique dessin animé|panthere rose
-fr|Franklin|Franklin la tortue générique|franklin
-fr|T'choupi|T'choupi générique|tchoupi
-fr|Demon Slayer|Gurenge LiSA|gurenge
-fr|Death Note|The World Nightmare Death Note|the world,nightmare
-fr|Bob l'éponge|Bob l'éponge générique|eponge
-fr|Babar|Babar générique|babar
-fr|Satanas et Diabolo|Satanas et Diabolo générique|satanas
-fr|Les Chevaliers du Zodiaque|Pegasus Fantasy Make-Up|pegasus fantasy
-fr|Naruto|Go!!! Flow|=go,flow
-fr|Naruto|Blue Bird Ikimono-gakari|blue bird
-fr|Naruto|Silhouette KANA-BOON|silhouette,kana
-fr|Dragon Ball|Cha-La Head-Cha-La|head-cha
-fr|Dragon Ball|Dragon Soul Takayoshi Tanimoto|dragon soul
-fr|Jujutsu Kaisen|Kaikai Kitan Eve|kaikai kitan
-fr|Tokyo Ghoul|unravel TK from Ling tosite sigure|unravel
-fr|My Hero Academia|Peace Sign Kenshi Yonezu|peace sign
-fr|My Hero Academia|The Day Porno Graffitti|=the day,porno
-fr|Chainsaw Man|KICK BACK Kenshi Yonezu|kick back
-fr|Sword Art Online|Crossing Field LiSA|crossing field
-fr|Bleach|Asterisk Orange Range|asterisk
-fr|Fullmetal Alchemist|Again YUI|=again,yui
-fr|Oshi no Ko|Idol YOASOBI|=idol,yoasobi
-fr|Neon Genesis Evangelion|A Cruel Angel's Thesis Yoko Takahashi|cruel angel
-fr|Cowboy Bebop|Tank! Seatbelts|=tank,seatbelts
-fr|Hunter × Hunter|departure! Masatoshi Ono|departure
-fr|One Punch Man|THE HERO!! JAM Project|the hero,jam
-fr|Fairy Tail|Snow Fairy FUNKIST|snow fairy
-fr|Solo Leveling|LEveL SawanoHiroyuki TOMORROW X TOGETHER|level,sawano
-fr|Dan Da Dan|Otonoke Creepy Nuts|otonoke
-fr|L'Attaque des Titans|The Rumbling SiM|rumbling
-fr|L'Attaque des Titans|Shinzou wo Sasageyo Linked Horizon|sasageyo
-fr|Demon Slayer|Zankyosanka Aimer|zankyosanka
-fr|Mon voisin Totoro|Mon voisin Totoro Joe Hisaishi|totoro
-fr|Le Voyage de Chihiro|One Summer's Day Joe Hisaishi|summer's day
-fr|Le Château ambulant|Merry-Go-Round of Life Joe Hisaishi|merry go round,hisaishi
-fr|Princesse Mononoké|Princess Mononoke Joe Hisaishi|mononoke
-fr|Ponyo sur la falaise|Ponyo on the Cliff by the Sea|ponyo
-fr|Scooby-Doo|Scooby-Doo Where Are You theme|scooby
-fr|Popeye|I'm Popeye the Sailor Man|popeye
-fr|Kim Possible|Call Me, Beep Me Christina Milian|beep me
-fr|Creamy|Creamy merveilleuse Creamy générique|creamy
-fr|Astérix|Le pudding à l'arsenic Astérix et Cléopâtre|arsenic
-fr|Naruto|Sign FLOW|=sign,flow
-fr|Naruto|Haruka Kanata ASIAN KUNG-FU GENERATION|haruka kanata,asian kung
-fr|Bleach|Ichirin no Hana HIGH and MIGHTY COLOR|ichirin,high and
-fr|Bleach|乱舞のメロディ シド|sid
-fr|Demon Slayer|Homura LiSA|=homura
-fr|L'Attaque des Titans|紅蓮の弓矢 Linked Horizon|linked horizon
-fr|Fullmetal Alchemist|Melissa Porno Graffitti|=melissa,porno
-fr|Fullmetal Alchemist|READY STEADY GO L'Arc~en~Ciel|ready steady go,arc
-fr|Dragon Ball|Makafushigi Adventure|makafushigi
-fr|One Piece|New Genesis Ado|new genesis
-fr|One Piece|Tot Musica Ado|tot musica
-fr|My Hero Academia|Odd Future UVERworld|odd future
-fr|Neon Genesis Evangelion|One Last Kiss Hikaru Utada|one last kiss
-fr|Spy × Family|ミックスナッツ Official髭男dism|hige dandism
-fr|Frieren|勇者 YOASOBI Frieren|yoasobi
-fr|Mashle|Bling-Bang-Bang-Born Creepy Nuts|bling bang bang
-fr|Blue Lock|カオスが極まる UNISON SQUARE GARDEN|unison square
-fr|Haikyu!!|イマジネーション SPYAIR|spyair
-fr|Black Clover|Black Catcher Vickeblanka|black catcher
-fr|Vinland Saga|MUKANJYO Survive Said The Prophet|mukanjyo
-fr|Mob Psycho 100|99 MOB CHOIR|=99,mob choir
-fr|Dr. Stone|Good Morning World! BURNOUT SYNDROMES|good morning world,burnout
-fr|Fire Force|Inferno Mrs. GREEN APPLE|=inferno,apple
-fr|Code Geass|COLORS FLOW Code Geass|=colors,flow
-fr|Darling in the Franxx|KISS OF DEATH Mika Nakashima HYDE|kiss of death,nakashima
-fr|Parasite|Let Me Hear Fear, and Loathing in Las Vegas|let me hear,loathing
-fr|Kaguya-sama: Love Is War|Love Dramatic Masayuki Suzuki|love dramatic
-fr|Your Name|Zenzenzense RADWIMPS|zenzenzense
-fr|Les Enfants du temps|Is There Still Anything That Love Can Do? RADWIMPS|love can do
-fr|Suzume|Suzume RADWIMPS Toaka|=suzume
-fr|Kiki la petite sorcière|A Town with an Ocean View Joe Hisaishi|ocean view,hisaishi
-fr|Le Château dans le ciel|Carrying You Joe Hisaishi Castle in the Sky|carrying you,hisaishi
-fr|Arrietty|Arrietty's Song Cécile Corbel|arrietty
-fr|Digimon|Butter-Fly Koji Wada|butter-fly,wada
-fr|Saint Seiya Hadès|Soldier Dream Hironobu Kageyama|soldier dream,kageyama
-fr|City Hunter|Get Wild TM NETWORK|=get wild,network
-fr|Yu Yu Hakusho|Smile Bomb Matsuko Mawatari|bakudan
-fr|Samurai Champloo|Battlecry Nujabes Shing02|battlecry
-fr|Kenshin le vagabond|Sobakasu JUDY AND MARY|sobakasu,judy
-fr|Inu-Yasha|深い森 Do As Infinity|do as infinity
-fr|Nana|Rose ANNA inspi' NANA BLACK STONES|=rose,anna
-fr|Steins;Gate|Hacking to the Gate Kanako Ito|hacking to the gate
-fr|Erased|Re:Re: ASIAN KUNG-FU GENERATION|=re:re
-fr|Le Collège Fou Fou Fou|Le collège fou fou fou générique|fou fou fou
-fr|Juliette je t'aime|Juliette je t'aime générique|juliette je t'aime
-fr|Nicky Larson|Nicky Larson Jean-Paul Césari|nicky larson
-fr|Les Maîtres de l'univers|Musclor et les maîtres de l'univers générique|maitres de l'univers
-fr|Tintin|Les aventures de Tintin générique dessin animé|tintin
-fr|Les Animaux du bois de Quat'sous|Les animaux du bois de quat'sous|quat'sous
-fr|Dora l'exploratrice|Dora l'exploratrice générique|=dora
-fr|Peppa Pig|Peppa Pig theme|peppa pig
-fr|Bluey|Bluey Theme Tune Joff Bush|bluey theme
-fr|Miraculous|Miraculous Ladybug générique Lou|miraculous
-fr|Winx Club|Winx Club générique|winx
-fr|Totally Spies!|Here We Go Moonbaby|here we go,moonbaby
-fr|Phinéas et Ferb|Today Is Gonna Be a Great Day Bowling for Soup|gonna be a great day
-fr|Les Zinzins de l'espace|Monster in Me Iggy Pop|monster in me
+[dessin] Dessins animés
+sf|Ulysse 31|Ulysse 31|ulysse
+sf|Ulysse 31*3|Ulysse 31 bande originale Lionel Leroy|ulysse,leroy
+sf|Ulysse 31*3|Ulysse 31 revient Apollo|ulysse31,apollo
+sf|Les Mystérieuses Cités d'or|Les mystérieuses cités d'or générique|cites d'or
+sf|Les Mystérieuses Cités d'or*3|Les mystérieuses cités d'or bande originale Le Groupe Apollo|cites d'or,apollo
+sf|Les Mystérieuses Cités d'or*3|Les mystérieuses cités d'or Jacques Cardona|cites d'or,cardona
+gag|Inspecteur Gadget|Inspecteur Gadget générique|inspecteur gadget
+gag|Inspecteur Gadget*2|Inspecteur Gadget Jacques Cardona|gadget,cardona
+gag|Inspecteur Gadget*2|Inspector Gadget Haim Saban Shuki Levy|inspector gadget,saban
+petit|Les Schtroumpfs|Les Schtroumpfs générique Dorothée|schtroumpf
+petit|Les Schtroumpfs*3|Dorothée et les Schtroumpfs|schtroumpf,doroth
+petit|Les Schtroumpfs*3|Générique Schtroumpfs Henri Seroka Peyo|schtroumpfs,seroka
+petit|Barbapapa|Barbapapa générique|barbapapa
+petit|Barbapapa*3|Les chansons des Barbapapa Ricet Barrier|barbapapa,barrier
+petit|Barbapapa*3|Barbapapa Joop Stokkermans|barbapapa,stokkermans
+petit|Il était une fois… la vie|Il était une fois la vie générique|la vie,etait une fois
+petit|Il était une fois… la vie*2|Il était une fois la vie Michel Legrand|la vie,legrand/etait une fois
+petit|Il était une fois… l'homme|Il était une fois l'homme générique|l'homme,etait une fois
+petit|Il était une fois… l'homme*2|Les musiques de Il était une fois l'homme Hello Maestro|homme,maestro
+sf|Il était une fois… l'espace*2|Il était une fois l'espace Michel Legrand|espace,legrand
+sf|Jayce et les Conquérants de la lumière|Jayce et les conquérants de la lumière|jayce
+sf|Les Mondes engloutis|Les mondes engloutis générique|mondes engloutis
+gag|Denver, le dernier dinosaure|Denver le dernier dinosaure|denver
+petit|Les Bisounours|Les Bisounours générique|bisounours
+gag|Lucky Luke|Lucky Luke générique|lucky luke
+gag|Lucky Luke*2|Bang Bang Lucky Luke Jacques Cardona|lucky luke,cardona
+gag|Lucky Luke*2|Lucky Luke Daisy Town Claude Bolling|lucky luke,bolling
+gag|La Panthère rose|La panthère rose générique dessin animé|panthere rose
+gag|La Panthère rose*2|The Pink Panther Theme Henry Mancini|=pink panther theme,mancini
+gag|La Panthère rose*2|The Pink Panther Henry Mancini cartoon|pink panther,mancini
+petit|Franklin|Franklin la tortue générique|franklin
+petit|T'choupi|T'choupi générique|tchoupi
+gag|Bob l'éponge|Bob l'éponge générique|eponge
+gag|Bob l'éponge*2|SpongeBob SquarePants theme song|spongebob,theme/patchy/ripped
+petit|Babar|Babar générique|babar
+gag|Satanas et Diabolo|Satanas et Diabolo générique|satanas
+gag|Scooby-Doo|Scooby-Doo Where Are You theme|scooby
+gag|Scooby-Doo*2|Scoubidou générique original dessin animé Towenda|scoubidou,towenda
+gag|Scooby-Doo*2|Scooby Doo Where Are You Dominik Hauser|scooby doo,hauser
+gag|Popeye|I'm Popeye the Sailor Man|popeye
+gag|Kim Possible|Call Me, Beep Me Christina Milian|beep me
+film|Astérix et Cléopâtre*3|Astérix et Cléopâtre Gérard Calvi|cleop,calvi/carel/asterix
+film|Les Douze Travaux d'Astérix*2|Les douze travaux d'Astérix Gérard Calvi|travaux,calvi
+gag|Oggy et les Cafards|Oggy et les cafards|oggy
+petit|Pat'Patrouille|Pat Patrouille générique|patrouille
+petit|Pat'Patrouille*2|Pat Patrouille générique|patrouille/paw patrol
+sf|Code Lyoko|Un monde sans danger Code Lyoko|monde sans danger
+sf|Code Lyoko*2|Code Lyoko Subdigitals|code lyoko/subdigital
+sf|Les Maîtres de l'univers|Musclor et les maîtres de l'univers générique|maitres de l'univers
+gag|Tintin|Les aventures de Tintin générique dessin animé|tintin
+petit|Les Animaux du bois de Quat'sous|Les animaux du bois de quat'sous|quat'sous
+petit|Dora l'exploratrice|Dora l'exploratrice générique|=dora
+petit|Peppa Pig|Peppa Pig theme|peppa pig
+petit|Bluey|Bluey Theme Tune Joff Bush|bluey theme
+petit|Bluey*2|Bluey The Album Joff Bush|bluey
+petit|Bluey*2|Dance Mode Bluey Joff Bush|bluey
+sf|Miraculous|Miraculous Ladybug générique Lou|miraculous
+sf|Miraculous*2|Miraculous Ladybug générique Lou|miraculous
+petit|Winx Club|Winx Club générique|winx
+petit|Winx Club*2|Winx Club générique|winx
+gag|Totally Spies!|Here We Go Moonbaby|here we go,moonbaby
+gag|Phinéas et Ferb|Today Is Gonna Be a Great Day Bowling for Soup|gonna be a great day
+gag|Phinéas et Ferb*3|Phineas and Ferb songs from the hit Disney TV series|phineas
+gag|Les Zinzins de l'espace|Monster in Me Iggy Pop|monster in me
+gag|Les Pierrafeu*2|The Flintstones London Music Works|flintstones,london music
+gag|Les Pierrafeu*2|Meet the Flintstones The B-52's|=flintstones,b-52/bc-52
+gag|Les Jetson*1|The Jetsons London Music Works|jetsons,london music
+gag|Les Fous du volant*1|Les fous du volant générique Wacky Races theme|fous du volant/wacky races
+gag|Les Entrechats*1|Les entrechats sont là Noam|entrechats sont la,noam
+sf|M.A.S.K.*1|M.A.S.K. Meancat Tv|=mask,meancat
+sf|Cosmocats*1|Cosmocats Meancat Tv|cosmocats,meancat
+petit|Les Snorky*1|Les Snorky Meancat Tv|snorky
+petit|Les Popples*1|Les Popples Noam|popples,noam
+petit|Mon petit poney*1|Mon petit poney Meancat Tv|petit poney
+sf|Michel Vaillant*1|Michel Vaillant Claude Vallois|vaillant,vallois
+gag|Iznogoud*1|Iznogoud générique Alain Garcia|iznogoud
+gag|Les Shadoks*1|Les Shadoks Ted Scotto|shad,scotto
+gag|Titeuf*1|Titeuf générique|titeuf
+gag|La Bande à Picsou*2|La bande à Picsou générique|bande a picsou
+gag|La Bande à Picsou*2|DuckTales theme Mark Mueller|ducktales/bande a picsou
+gag|Tic et Tac, les rangers du risque*1|Chip 'n Dale Rescue Rangers theme The Jets|rescue rangers/rangers du risque
+gag|Les Simpson*2|The Simpsons theme Danny Elfman|simpsons,elfman/theme
+gag|South Park*2|Chef's Chocolate Salty Balls South Park Primus|south park/chocolate salty
+gag|Les Griffin*1|Family Guy theme Seth MacFarlane|family guy
+gag|Futurama*1|Futurama theme Christopher Tyng|futurama
+sf|Les Tortues Ninja*2|Teenage Mutant Ninja Turtles theme 1987 cartoon|ninja turtles/tortues ninja,theme/generique/chuck
+sf|S.O.S. Fantômes, la série*1|The Real Ghostbusters theme Tahiti Shuki Levy|real ghostbusters
+sf|Transformers*1|The Transformers theme 1984 cartoon|=transformers,theme
+sf|G.I. Joe*1|G.I. Joe theme cartoon 80's|=joe,g.i.
+gag|Garfield*1|Garfield Here Comes Garfield Lou Rawls|garfield,rawls
+gag|Snoopy et les Peanuts*2|Peanuts Linus and Lucy Vince Guaraldi Trio|guaraldi,charlie brown/peanuts
+gag|Snoopy et les Peanuts*2|A Charlie Brown Christmas Vince Guaraldi Trio|guaraldi,charlie brown/peanuts
+gag|Looney Tunes*1|Merry Go Round Broke Down Looney Tunes|broke down,tunes
+gag|Woody Woodpecker*1|Woody Woodpecker Song Kay Kyser|woody woodpecker,kyser
+gag|Yogi l'ours*1|Yogi Bear theme Hanna-Barbera|yogi bear,theme
+gag|Top Cat*1|Top Cat theme Hanna-Barbera|=top cat
+gag|George de la jungle*1|George de la jungle générique dessin animé|george de la jungle
+sf|X-Men*1|X-Men The Animated Series theme Ron Wasserman|=x-men,wasserman/levy/animated
+sf|Spider-Man, l'araignée*1|Spiderman l'araignée Noam|araign,noam
+sf|Batman, la série animée*1|Batman The Animated Series Shirley Walker Danny Elfman|batman,walker/animated
+gag|Animaniacs*1|Animaniacs theme Rob Paulsen Yakko's World|animaniacs
+gag|Minus et Cortex*1|Pinky and the Brain theme|pinky and the brain
+gag|Les Razmoket*1|Rugrats theme Mark Mothersbaugh|rugrats
+gag|Les Tiny Toons*1|Tiny Toon Adventures theme|tiny toon
+gag|Les Supers Nanas*1|The Powerpuff Girls Heroes & Villains Bis|powerpuff
+gag|Le Laboratoire de Dexter*1|Dexter's Laboratory hip hop|dexter's lab
+gag|Super Baloo*1|TaleSpin theme Jim Gilstrap|talespin
+gag|La Bande à Dingo*1|Goof Troop theme Phil Perry|goof troop
+sf|Myster Mask*1|Darkwing Duck theme|darkwing
+sf|Captain Planet*1|Captain Planet theme|captain planet
+sf|Gargoyles*1|Gargoyles theme Carl Johnson|gargoyles,johnson/theme
+gag|Rick et Morty*2|The Rick and Morty Soundtrack Ryan Elder|rick and morty
+gag|Adventure Time*2|Adventure Time soundtrack Rebecca Sugar|adventure time
+gag|Gravity Falls*1|Gravity Falls theme Brad Breeck|gravity falls
+gag|Le Monde incroyable de Gumball*1|The Amazing World of Gumball|gumball
+petit|Bob le bricoleur*1|Can We Fix It Bob the Builder|can we fix it/bob the builder/bob le bricoleur
+petit|Masha et Michka*1|Masha and the Bear|masha
+sf|Teen Titans*1|Teen Titans Theme Puffy AmiYumi|teen titans
+sf|Ben 10*1|Ben 10 theme Andy Sturmer|ben 10
+sf|Danny Fantôme*1|Danny Phantom theme Guy Moon|danny phantom
+sf|Avatar, le dernier maître de l'air*1|Avatar The Last Airbender Jeremy Zuckerman|airbender/avatar,zuckerman
+gag|Mes parrains sont magiques*1|The Fairly OddParents theme|fairly odd
+gag|American Dad!*1|Good Morning USA American Dad theme|american dad
+gag|BoJack Horseman*1|BoJack Horseman theme Patrick Carney|bojack
+sf|Steven Universe*1|Steven Universe soundtrack Estelle|steven universe
+sf|Arcane*3|Arcane League of Legends soundtrack|arcane
+gag|Hazbin Hotel*2|Hazbin Hotel soundtrack|hazbin
+film|KPop Demon Hunters*3|KPop Demon Hunters soundtrack HUNTR/X Golden|kpop demon hunters
+film|Kirikou et la Sorcière*2|Kirikou et la sorcière Youssou N'Dour|kirikou
+film|Shrek*3|Shrek 2001 soundtrack Smash Mouth Harry Gregson-Williams|=shrek/shrek (,soundtrack/gregson/mouth/proclaimers/eels/wainwright
+film|Shrek 2*2|Shrek 2 soundtrack Counting Crows Jennifer Saunders|shrek 2
+film|Madagascar*2|Madagascar 2005 soundtrack Hans Zimmer I Like to Move It|madagascar,zimmer/baron/move it/soundtrack
+film|Moi, moche et méchant*2|Despicable Me Pharrell Williams|despicable me,pharrell
+film|Les Trolls*2|Trolls soundtrack Justin Timberlake Anna Kendrick|trolls
+film|Les Triplettes de Belleville*1|Les triplettes de Belleville Benoît Charest|belleville
+film|Anastasia*2|Anastasia 1997 soundtrack Once Upon a December|anastasia
+film|Le Prince d'Égypte*2|The Prince of Egypt Hans Zimmer When You Believe|prince of egypt
+petit|Fievel et le Nouveau Monde*1|An American Tail James Horner Somewhere Out There|american tail
+petit|Le Petit Dinosaure*1|The Land Before Time James Horner|land before time,horner
+petit|Le Roi et l'Oiseau*1|Le Roi et l'Oiseau Wojciech Kilar|oiseau,kilar
+film|Dragons*2|How to Train Your Dragon John Powell|train your dragon,powell
+film|Kung Fu Panda*1|Kung Fu Panda Hans Zimmer John Powell|kung fu panda
+film|L'Âge de glace*1|Ice Age David Newman John Powell|ice age
+film|Spirit, l'étalon des plaines*3|Spirit l'étalon des plaines Bryan Adams|spirit,adams/zimmer
+film|Tous en scène*2|Sing 2016 soundtrack Scarlett Johansson Taron Egerton|sing original motion/from sing original/sing deluxe,johansson/egerton/kelly/macfarlane/wonder/sing
+film|Super Mario Bros.*1|The Super Mario Bros. Movie Brian Tyler Peaches Jack Black|super mario bros,tyler/black
+film|Space Jam*2|Space Jam soundtrack 1996|space jam
+film|Un monstre à Paris*1|Un monstre à Paris Vanessa Paradis M|monstre a paris/la seine,paradis/chedid/-m-
+film|Lucky Luke : Daisy Town*1|Lucky Luke Daisy Town Claude Bolling|lucky luke/daisy town,bolling
+film|Yellow Submarine*2|Yellow Submarine The Beatles|yellow submarine,beatles
+film|L'Étrange Noël de monsieur Jack*2|The Nightmare Before Christmas Danny Elfman|nightmare before christmas
+gag|Charlie Brown et le Grand Concours*1|A Boy Named Charlie Brown Vince Guaraldi Rod McKuen|boy named charlie brown,guaraldi/mckuen
+
+[anime] Animes japonais
+club|Goldorak|Goldorak Noam|goldorak,noam
+anime|Pokémon|Pokémon Attrapez-les tous générique|pokemon,attrapez
+anime|Dragon Ball|Dragon Ball Z générique Ariane|dragon ball
+club|Les Chevaliers du Zodiaque|Les chevaliers du zodiaque Bernard Minet|chevaliers,zodiaque
+club|Olive et Tom|Olive et Tom générique|olive,tom
+club|Capitaine Flam|Capitaine Flam|capitaine flam
+club|Albator|Albator générique|albator
+club|Nicky Larson|Nicky Larson générique|nicky larson
+club|Sailor Moon|Sailor Moon générique Bernard Minet|sailor moon
+club|Tom Sawyer|Tom Sawyer générique Elfie|tom sawyer
+club|Maya l'abeille|Maya l'abeille générique|joyeuse,maya
+club|Bouba le petit ourson|Bouba Chantal Goya|bouba
+club|Princesse Sarah|Princesse Sarah générique|princesse sarah
+club|Jeanne et Serge|Jeanne et Serge générique|jeanne,serge
+anime|One Piece|We Are One Piece Hiroshi Kitadani|we are
+club|Candy|Candy générique dessin animé Dominique Poulain|candy
+club|Heidi|Heidi générique dessin animé|heidi
+club|Rémi sans famille|Rémi sans famille générique|remi
+club|Lady Oscar|Lady Oscar générique|lady oscar
+club|Cobra|Cobra générique dessin animé|cobra
+club|Ken le survivant|Ken le survivant générique|ken,survivant
+club|Signé Cat's Eyes|Signé Cat's Eyes|cat's eye
+anime|Demon Slayer|Gurenge LiSA|gurenge
+anime|Death Note|The World Nightmare Death Note|the world,nightmare
+club|Les Chevaliers du Zodiaque|Pegasus Fantasy Make-Up|pegasus fantasy
+anime|Naruto|Go!!! Flow|=go,flow
+anime|Naruto|Blue Bird Ikimono-gakari|blue bird
+anime|Naruto|Silhouette KANA-BOON|silhouette,kana
+anime|Dragon Ball|Cha-La Head-Cha-La|head-cha
+anime|Dragon Ball|Dragon Soul Takayoshi Tanimoto|dragon soul
+anime|Jujutsu Kaisen|Kaikai Kitan Eve|kaikai kitan
+anime|Tokyo Ghoul|unravel TK from Ling tosite sigure|unravel
+anime|My Hero Academia|Peace Sign Kenshi Yonezu|peace sign
+anime|My Hero Academia|The Day Porno Graffitti|=the day,porno
+anime|Chainsaw Man|KICK BACK Kenshi Yonezu|kick back
+anime|Sword Art Online|Crossing Field LiSA|crossing field
+anime|Bleach|Asterisk Orange Range|asterisk
+anime|Fullmetal Alchemist|Again YUI|=again,yui
+anime|Oshi no Ko|Idol YOASOBI|=idol,yoasobi
+anime|Neon Genesis Evangelion|A Cruel Angel's Thesis Yoko Takahashi|cruel angel
+anime|Cowboy Bebop|Tank! Seatbelts|=tank,seatbelts
+anime|Hunter × Hunter|departure! Masatoshi Ono|departure
+anime|One Punch Man|THE HERO!! JAM Project|the hero,jam
+anime|Fairy Tail|Snow Fairy FUNKIST|snow fairy
+anime|Solo Leveling|LEveL SawanoHiroyuki TOMORROW X TOGETHER|level,sawano
+anime|Dan Da Dan|Otonoke Creepy Nuts|otonoke
+anime|L'Attaque des Titans|The Rumbling SiM|rumbling
+anime|L'Attaque des Titans|Shinzou wo Sasageyo Linked Horizon|sasageyo
+anime|Demon Slayer|Zankyosanka Aimer|zankyosanka
+film|Mon voisin Totoro|Mon voisin Totoro Joe Hisaishi|totoro
+film|Le Voyage de Chihiro|One Summer's Day Joe Hisaishi|summer's day
+film|Le Château ambulant|Merry-Go-Round of Life Joe Hisaishi|merry go round,hisaishi
+film|Princesse Mononoké|Princess Mononoke Joe Hisaishi|mononoke
+film|Ponyo sur la falaise|Ponyo on the Cliff by the Sea|ponyo
+club|Creamy|Creamy merveilleuse Creamy générique|creamy
+anime|Naruto|Sign FLOW|=sign,flow
+anime|Naruto|Haruka Kanata ASIAN KUNG-FU GENERATION|haruka kanata,asian kung
+anime|Bleach|Ichirin no Hana HIGH and MIGHTY COLOR|ichirin,high and
+anime|Bleach|乱舞のメロディ シド|sid
+anime|Demon Slayer|Homura LiSA|=homura
+anime|L'Attaque des Titans|紅蓮の弓矢 Linked Horizon|linked horizon
+anime|Fullmetal Alchemist|Melissa Porno Graffitti|=melissa,porno
+anime|Fullmetal Alchemist|READY STEADY GO L'Arc~en~Ciel|ready steady go,arc
+anime|Dragon Ball|Makafushigi Adventure|makafushigi
+anime|One Piece|New Genesis Ado|new genesis
+anime|One Piece|Tot Musica Ado|tot musica
+anime|My Hero Academia|Odd Future UVERworld|odd future
+anime|Neon Genesis Evangelion|One Last Kiss Hikaru Utada|one last kiss
+anime|Frieren|勇者 YOASOBI Frieren|yoasobi
+anime|Mashle|Bling-Bang-Bang-Born Creepy Nuts|bling bang bang
+anime|Haikyu!!|イマジネーション SPYAIR|spyair
+anime|Black Clover|Black Catcher Vickeblanka|black catcher
+anime|Vinland Saga|MUKANJYO Survive Said The Prophet|mukanjyo
+anime|Mob Psycho 100|99 MOB CHOIR|=99,mob choir
+anime|Dr. Stone|Good Morning World! BURNOUT SYNDROMES|good morning world,burnout
+anime|Fire Force|Inferno Mrs. GREEN APPLE|=inferno,apple
+anime|Code Geass|COLORS FLOW Code Geass|=colors,flow
+anime|Darling in the Franxx|KISS OF DEATH Mika Nakashima HYDE|kiss of death,nakashima
+anime|Parasite|Let Me Hear Fear, and Loathing in Las Vegas|let me hear,loathing
+anime|Kaguya-sama: Love Is War|Love Dramatic Masayuki Suzuki|love dramatic
+film|Your Name|Zenzenzense RADWIMPS|zenzenzense
+film|Les Enfants du temps|Is There Still Anything That Love Can Do? RADWIMPS|love can do
+film|Suzume|Suzume RADWIMPS Toaka|=suzume
+film|Kiki la petite sorcière|A Town with an Ocean View Joe Hisaishi|ocean view,hisaishi
+film|Le Château dans le ciel|Carrying You Joe Hisaishi Castle in the Sky|carrying you,hisaishi
+film|Arrietty|Arrietty's Song Cécile Corbel|arrietty
+anime|Digimon|Butter-Fly Koji Wada|butter-fly,wada
+anime|Saint Seiya Hadès|Soldier Dream Hironobu Kageyama|soldier dream,kageyama
+club|City Hunter|Get Wild TM NETWORK|=get wild,network
+anime|Yu Yu Hakusho|Smile Bomb Matsuko Mawatari|bakudan
+anime|Samurai Champloo|Battlecry Nujabes Shing02|battlecry
+anime|Kenshin le vagabond|Sobakasu JUDY AND MARY|sobakasu,judy
+anime|Inu-Yasha|深い森 Do As Infinity|do as infinity
+anime|Nana|Rose ANNA inspi' NANA BLACK STONES|=rose,anna
+anime|Steins;Gate|Hacking to the Gate Kanako Ito|hacking to the gate
+anime|Erased|Re:Re: ASIAN KUNG-FU GENERATION|=re:re
+club|Le Collège Fou Fou Fou|Le collège fou fou fou générique|fou fou fou
+club|Juliette je t'aime|Juliette je t'aime générique|juliette je t'aime
+club|Nicky Larson|Nicky Larson Jean-Paul Césari|nicky larson
+film|Mon voisin Totoro*3|My Neighbor Totoro Joe Hisaishi|totoro
+film|Le Voyage de Chihiro*3|Spirited Away Joe Hisaishi|spirited away/chihiro/summer's day/sixth station
+film|Le Château ambulant*3|Howl's Moving Castle Joe Hisaishi|howl/merry go round,hisaishi
+film|Princesse Mononoké*3|Princess Mononoke Joe Hisaishi|mononoke
+film|Kiki la petite sorcière*2|Kiki's Delivery Service Joe Hisaishi|kiki/ocean view,hisaishi
+film|Le Vent se lève*2|The Wind Rises Joe Hisaishi|wind rises
+film|Porco Rosso*2|Porco Rosso Joe Hisaishi|porco rosso
+film|Nausicaä de la vallée du vent*3|Nausicaä of the Valley of the Wind Joe Hisaishi|nausica
+film|Le Garçon et le Héron*3|The Boy and the Heron Joe Hisaishi|heron
+film|Akira*3|Akira Geinoh Yamashirogumi|yamashirogumi
+film|Ghost in the Shell*3|Ghost in the Shell Kenji Kawai|ghost in the shell,kawai
+film|Paprika*2|Paprika Susumu Hirasawa|paprika,hirasawa
+film|Your Name*4|Your Name RADWIMPS Sparkle Nandemonaiya|your name,radwimps
+film|Suzume*3|Suzume RADWIMPS Kazuma Jinnouchi|suzume
+film|Belle*3|Belle Mamoru Hosoda soundtrack U Millennium Parade|=belle/belle (/millennium parade,parade/belle/iwasaki
+film|One Piece Film : Red*5|One Piece Film Red Ado Uta's Songs|uta
+anime|Naruto*4|Naruto original soundtrack Toshio Masuda|naruto,masuda
+anime|Naruto Shippuden*3|Naruto Shippuden Yasuharu Takanashi|naruto,takanashi
+anime|L'Attaque des Titans*5|Attack on Titan Hiroyuki Sawano|attack on titan/shingeki,sawano
+anime|Demon Slayer*4|Demon Slayer Kimetsu no Yaiba LiSA Aimer|kimetsu/gurenge/homura/zankyo/akeboshi/shirogane,lisa/aimer
+anime|Death Note*4|Death Note Yoshihisa Hirano Hideki Taniuchi|death note
+anime|Cowboy Bebop*5|Cowboy Bebop Seatbelts Yoko Kanno|cowboy bebop/seatbelts
+anime|Jujutsu Kaisen*4|Jujutsu Kaisen King Gnu SPECIALZ|specialz/vivid vice/ichizu/ao no sumika/jujutsu
+anime|Fullmetal Alchemist*3|Fullmetal Alchemist Brotherhood Akira Senju|fullmetal,senju
+anime|Bleach*3|Bleach Shiro Sagisu Number One|bleach,sagisu
+anime|Neon Genesis Evangelion*3|Evangelion Shiro Sagisu|evangelion,sagisu
+anime|Chainsaw Man*3|Chainsaw Man IRIS OUT Kenshi Yonezu|chainsaw/iris out
+anime|Sword Art Online*3|Sword Art Online Yuki Kajiura|sword art,kajiura
+anime|Samurai Champloo*3|Samurai Champloo Nujabes Fat Jon|samurai champloo
+anime|Hunter × Hunter*3|Hunter x Hunter Yoshihisa Hirano|hunter,hirano
+anime|My Hero Academia*4|My Hero Academia Yuki Hayashi You Say Run|hero academia,hayashi
+anime|Haikyu!!*3|Haikyu Yuki Hayashi Asami Tachibana|haikyu
+anime|One Punch Man*2|One Punch Man Makoto Miyazaki|one punch,miyazaki
+anime|Fairy Tail*3|Fairy Tail Yasuharu Takanashi|fairy tail,takanashi
+anime|JoJo's Bizarre Adventure*3|JoJo's Bizarre Adventure Yugo Kanno Giorno's Theme|jojo/vento aureo
+anime|Cyberpunk: Edgerunners*2|I Really Want to Stay at Your House Rosa Walton|want to stay at your house
+anime|Oshi no Ko*2|Oshi no Ko Idol YOASOBI Queen Bee Mephisto|=idol/=mephisto,yoasobi/queen
+anime|Frieren*3|Frieren Evan Call|frieren
+anime|Violet Evergarden*3|Violet Evergarden Evan Call|violet evergarden
+anime|Solo Leveling*3|Solo Leveling Hiroyuki Sawano|solo leveling
+anime|Berserk*2|Berserk Susumu Hirasawa Guts|berserk/=forces,hirasawa
+anime|Trigun*2|Trigun Tsuneo Imahori H.T.|trigun
+anime|Beck*2|Beck Hit in the USA Beat Crusaders|hit in the usa
+anime|Yu-Gi-Oh!*2|Yu-Gi-Oh theme Your Move|yu-gi-oh
+anime|Pokémon*4|Pokémon 2.B.A. Master Gotta Catch Em All theme|pokemon
+anime|Digimon*2|Digimon theme Digital Monsters|digimon
+anime|Beyblade*1|Beyblade theme|beyblade
 
 [disney] Disney & Pixar
 fr|La Reine des neiges|Libérée délivrée Anaïs Delva|liberee
@@ -8488,7 +8647,6 @@ gag|Capitaine Caverne*2|Captain Caveman theme|captain caveman/capitaine caverne
 gag|La Panthère rose|La panthère rose générique dessin animé français|panthere rose
 gag|Popeye|I'm Popeye the Sailor Man Sammy Lerner|popeye the sailor
 sf|Super Friends*2|Super Friends theme Hoyt Curtin|super friends
-sf|La Bataille des planètes*4|Battle of the Planets Hoyt Curtin Bob Sakuma|battle of the planets
 sf|Star Trek, la série animée|Star Trek The Animated Series theme|star trek,animated
 
 [d80] Dessins animés années 80
@@ -8739,7 +8897,6 @@ film|Linda veut du poulet !*2|Linda veut du poulet Clément Ducol|linda
 film|Ron débloque*3|Ron's Gone Wrong Henry Jackman Liam Payne|ron's gone wrong/sunshine,jackman/payne
 film|Les Bad Guys*4|The Bad Guys Daniel Pemberton|bad guys,pemberton
 film|Miraculous, le film*6|Miraculous le film bande originale Ladybug Chat Noir|miraculous
-film|Le Seigneur des anneaux : La Guerre des Rohirrim*4|The War of the Rohirrim Stephen Gallagher|rohirrim
 sf|Arcane*8|Arcane League of Legends soundtrack|arcane
 sf|Invincible*2|Invincible John Paesano|invincible,paesano
 sf|What If...?*3|What If Laura Karpman Marvel|what if,karpman
@@ -8752,3 +8909,1428 @@ gag|Central Park*5|Central Park Season One The Soundtrack cast|central park,cast
 petit|Bluey*5|Dance Mode Bluey Joff Bush|bluey
 petit|Gabby et la maison magique*4|Gabby's Dollhouse|gabby
 petit|Bébé Requin*3|Baby Shark Pinkfong|baby shark,pinkfong
+
+[enfants] Chansons pour enfants
+comptine|Au clair de la lune|Au clair de la lune comptine|au clair de la lune
+comptine|Frère Jacques|Frère Jacques comptine|frere jacques
+comptine|Une souris verte|Une souris verte comptine|souris verte
+comptine|Sur le pont d'Avignon|Sur le pont d'Avignon comptine|pont d'avignon
+comptine|Alouette, gentille alouette|Alouette gentille alouette comptine|alouette
+comptine|Ah ! vous dirai-je, maman|Ah vous dirai-je maman comptine|vous dirai
+comptine|Il était un petit navire|Il était un petit navire comptine|petit navire
+comptine|Meunier, tu dors|Meunier tu dors comptine|meunier
+comptine|Savez-vous planter les choux ?|Savez-vous planter les choux comptine|planter les choux
+comptine|Il court, il court, le furet|Il court il court le furet comptine|furet
+comptine|J'ai du bon tabac|J'ai du bon tabac comptine|bon tabac
+comptine|Promenons-nous dans les bois|Promenons-nous dans les bois comptine|dans les bois
+comptine|Ainsi font, font, font|Ainsi font font font les petites marionnettes comptine|ainsi font
+comptine|Pirouette, cacahuète|Pirouette cacahuète comptine il était un petit homme|pirouette/petit homme
+comptine|À la claire fontaine|À la claire fontaine comptine|claire fontaine
+comptine|Le Bon Roi Dagobert|Le bon roi Dagobert comptine|dagobert
+comptine|Cadet Rousselle|Cadet Rousselle comptine|cadet rousselle
+comptine|Malbrough s'en va-t-en guerre|Malbrough s'en va-t-en guerre comptine|malbrough/malbrouk/marlbrough
+comptine|Compère Guilleri|Compère Guilleri comptine|guilleri
+comptine|La Mère Michel|C'est la mère Michel comptine|mere michel
+comptine|Il pleut, il pleut, bergère|Il pleut il pleut bergère comptine|bergere
+comptine|Un éléphant qui se balançait|Un éléphant qui se balançait comptine|elephant
+comptine|Dans la forêt lointaine|Dans la forêt lointaine coucou hibou comptine|foret lointaine/coucou
+comptine|Petit escargot|Petit escargot comptine|petit escargot
+comptine|Jean Petit qui danse|Jean Petit qui danse comptine|jean petit
+comptine|Dans la ferme de Mathurin|Dans la ferme de Mathurin comptine|mathurin
+comptine|Trois petits chats|Trois petits chats chapeau de paille comptine|petits chats
+comptine|Fais dodo, Colas mon p'tit frère|Fais dodo Colas mon petit frère comptine|dodo
+comptine|Nous n'irons plus au bois|Nous n'irons plus au bois comptine|n'irons plus
+comptine|Mon petit lapin a bien du chagrin|Mon petit lapin a bien du chagrin comptine|lapin
+comptine|1, 2, 3, nous irons au bois|1 2 3 nous irons au bois comptine|irons au bois
+comptine|Gentil coquelicot|Gentil coquelicot comptine|coquelicot
+comptine|Tête, épaules, genoux et pieds|Tête épaules genoux et pieds comptine|epaules
+comptine|Lundi matin (L'empereur, sa femme et le petit prince)|Lundi matin l'empereur sa femme et le petit prince comptine|empereur/lundi matin
+comptine|Passe, passe, passera|Passe passe passera comptine|passera
+comptine|Une poule sur un mur|Une poule sur un mur comptine|poule sur un mur
+comptine|Les Petits Poissons dans l'eau|Les petits poissons dans l'eau comptine|petits poissons
+comptine|Scions du bois|Scions scions du bois comptine|scions
+comptine|Bateau sur l'eau|Bateau sur l'eau la rivière comptine|bateau sur l'eau
+comptine|Dansons la capucine|Dansons la capucine comptine|capucine
+comptine|La Famille Tortue|La famille tortue comptine|famille tortue
+comptine|Le Fermier dans son pré|Le fermier dans son pré comptine|fermier dans son
+comptine|Les Crocodiles|Ah les crocodiles comptine|crocodile
+comptine|Vent frais, vent du matin|Vent frais vent du matin comptine|vent frais
+comptine|Joyeux anniversaire|Joyeux anniversaire comptine enfants|joyeux anniversaire
+comptine|Ah ! les p'tits pois|Les petits pois comptine ah les petits pois|petits pois/p'tits pois
+comptine|Tape, tape, petites mains|Tape tape petites mains comptine|petites mains
+comptine|Aux marches du palais|Aux marches du palais comptine|marches du palais
+comptine|Ne pleure pas, Jeannette|Ne pleure pas Jeannette comptine|jeannette
+comptine|Chevaliers de la Table ronde|Chevaliers de la table ronde chanson|table ronde
+comptine|Colchiques dans les prés|Colchiques dans les prés chanson enfants|colchique
+comptine|Arlequin dans sa boutique|Arlequin dans sa boutique comptine|arlequin
+comptine|La Bonne Aventure ô gué|La bonne aventure ô gué comptine|bonne aventure
+comptine|Le Grand Cerf|Dans sa maison un grand cerf comptine|grand cerf
+comptine|Les Roues de l'autobus|Les roues de l'autobus comptine|roues de l'autobus/roues du bus
+comptine|L'Araignée Gipsy|L'araignée Gipsy comptine|gipsy
+comptine|Y a une pie dans l'poirier|Ya une pie dans l'poirier comptine|pie dans
+comptine|Mon âne, mon âne|Mon âne mon âne a bien mal à sa tête comptine|mon ane
+comptine|Bébé Requin|Bébé requin Pinkfong|bebe requin,=requin
+star|Bécassine|Bécassine c'est ma cousine Chantal Goya|becassine,goya
+star|Pandi Panda|Pandi Panda Chantal Goya|pandi,goya
+star|Voulez-vous danser, grand-mère ?|Voulez-vous danser grand-mère Chantal Goya|grand-mere,goya
+star|Ce matin, un lapin|Ce matin un lapin Chantal Goya|lapin,goya
+star|Adieu les jolis foulards|Adieu les jolis foulards Chantal Goya|foulards,goya
+star|Le Chat botté|Monsieur le chat botté Chantal Goya|chat botte,goya
+star|Snoopy|Snoopy Chantal Goya|snoopy,goya
+star|Félix le chat|Félix le chat Chantal Goya|felix,goya
+star|Docteur Maboul|Docteur Maboul Chantal Goya|maboul,goya
+star|C'est Guignol !|C'est Guignol Chantal Goya|guignol,goya
+star|Babar, Babar|Babar Babar Chantal Goya|babar,goya
+star|Davy Crockett|Davy Crockett Chantal Goya|crockett,goya
+star|Rock'n'roll des gallinacés|Le rock n roll des gallinacés Dorothée|gallinac
+star|Hou ! la menteuse|Hou la menteuse Dorothée|menteuse,doroth
+star|Allô, allô, monsieur l'ordinateur|Allo allo monsieur l'ordinateur Dorothée|ordinateur,doroth
+star|La Valise|La valise Dorothée|=valise,doroth
+star|Les Petits Ewoks|Les petits Ewoks Dorothée|ewoks,doroth
+star|Tchou, tchou, le petit train|Tchou tchou le petit train Dorothée|tchou,doroth
+star|Vive les vacances|Vive les vacances Dorothée|vacances,doroth
+star|Attention danger|Attention danger Dorothée|danger,doroth
+star|Tremblement de terre|Tremblement de terre Dorothée|tremblement,doroth
+star|Maman (Dorothée)|Maman Dorothée|=maman,doroth
+star|Nicolas et Marjolaine|Nicolas et Marjolaine Dorothée|marjolaine,doroth
+star|La Danse des canards|La danse des canards JJ Lionel|danse des canards
+star|Big Bisou|Big bisou Carlos|bisou,carlos
+star|Tirelipimpon|Tirelipimpon Carlos|tirelipimpon,carlos
+star|Le Petit Pont de bois|Le petit pont de bois Yves Duteil|pont de bois,duteil
+star|Prendre un enfant|Prendre un enfant par la main Yves Duteil|prendre un enfant,duteil
+star|Émilie Jolie|Chanson d'Émilie Jolie et du grand oiseau|emilie jolie
+star|Une chanson douce|Une chanson douce Henri Salvador|chanson douce,salvador
+star|Le Lion est mort ce soir|Le lion est mort ce soir Henri Salvador|lion est mort,salvador
+star|Zorro est arrivé|Zorro est arrivé Henri Salvador|zorro,salvador
+star|Les Bêtises|Les bêtises Sabine Paturel|betises,paturel
+star|Il en faut peu pour être heureux|Il en faut peu pour être heureux Le livre de la jungle|il en faut peu
+star|Le Papa pingouin|Le papa pingouin Sophie et Magaly|papa pingouin
+star|Le Petit Bonhomme en mousse|Le petit bonhomme en mousse Patrick Sébastien|bonhomme en mousse
+star|Je m'appelle Funny Bear|Je m'appelle Funny Bear|funny bear
+star|Crazy Frog (Axel F)|Axel F Crazy Frog|crazy frog,=axel
+star|T'es si mignon|T'es si mignon Pinocchio|mignon,pinocchio
+star|Bébé Lilly : Les bêtises|Les bêtises Bébé Lilly|betises,lilly
+star|Bébé Lilly : Allô papy|Allô papy Bébé Lilly|papy,lilly
+star|René la Taupe : Mignon mignon|Mignon mignon René la Taupe|mignon,taupe
+star|Ilona Mitrecey : Un monde parfait|Un monde parfait Ilona Mitrecey|monde parfait,ilona
+star|Ilona Mitrecey : C'est les vacances|C'est les vacances Ilona Mitrecey|vacances,ilona
+star|Jordy : Dur dur d'être bébé !|Dur dur d'être bébé Jordy|dur dur,jordy
+des|La Petite Charlotte|La petite Charlotte Henri Dès|charlotte,henri des
+des|Quand on revient d'ailleurs|Quand on revient d'ailleurs Henri Dès|revient,henri des
+des|Les Bêtises à l'école|Les bêtises à l'école Henri Dès|betises,henri des
+des|On ne verra jamais|On ne verra jamais Henri Dès|verra jamais,henri des
+des|Le Petit Zoo|Le petit zoo Henri Dès|zoo,henri des
+des|Mon gros loup, mon p'tit loup|Mon gros loup mon petit loup Henri Dès|loup,henri des
+des|Polyglotte|Polyglotte Henri Dès|polyglotte,henri des
+des|Chanson pour mon chien|Chanson pour mon chien Henri Dès|chien,henri des
+des|Bric-à-brac|Bric à brac Henri Dès|bric,henri des
+des|La Glace au citron|La glace au citron Henri Dès|citron,henri des
+des|Cache-cache|Cache cache Henri Dès|cache,henri des
+des|Le Beau Tambour|Le beau tambour Henri Dès|tambour,henri des
+des|Le Crocodile|Le crocodile Henri Dès|crocodile,henri des
+des|Les pieds, les mains|Les pieds les mains Henri Dès|mains,henri des
+des|Flagada|Flagada Henri Dès|flagada,henri des
+des|Dans mon jardin|Dans mon jardin Henri Dès|jardin,henri des
+des|Far-West|Far West Henri Dès|=west,henri des
+des|Mais oui, maman|Tout simplement Henri Dès|tout simplement,henri des
+des|La Bébête|La bébête Henri Dès|bebete,henri des
+des|Quand j'étais petit|Quand j'étais petit Henri Dès|j'etais petit,henri des
+
+[classique] Musique classique
+piano|La Lettre à Élise (Beethoven)|Lettre à Élise Für Elise Beethoven piano|elise
+piano|Sonate au clair de lune (Beethoven)|Moonlight Sonata Beethoven piano Adagio sostenuto|moonlight/clair de lune,adagio/moonlight,beethoven
+piano|Sonate « Pathétique » (Beethoven)|Pathétique Sonata Beethoven Adagio cantabile piano|pathetique
+piano|Clair de lune (Debussy)|Clair de lune Debussy Suite bergamasque piano|=clair de lune,debussy
+piano|Première Arabesque (Debussy)|Arabesque No. 1 Debussy piano|arabesque
+piano|La Fille aux cheveux de lin (Debussy)|La fille aux cheveux de lin Debussy piano|cheveux de lin
+piano|Rêverie (Debussy)|Rêverie Debussy piano|=reverie
+piano|Golliwogg's Cakewalk (Debussy)|Golliwogg's Cakewalk Debussy Children's Corner piano|golliwog
+piano|Gymnopédie n° 1 (Satie)|Gymnopédie No. 1 Satie piano|gymnopedie
+piano|Gnossienne n° 1 (Satie)|Gnossienne No. 1 Satie piano|gnossienne
+piano|Je te veux (Satie)|Je te veux Satie piano|je te veux
+piano|Marche turque (Mozart)|Rondo alla Turca Mozart piano|turca/turque
+piano|Sonate facile en do majeur (Mozart)|Piano Sonata No. 16 K. 545 Mozart Allegro|545
+piano|Ah ! vous dirai-je, maman (Mozart)|Variations Ah vous dirai-je maman Mozart piano K. 265|dirai
+piano|Nocturne op. 9 n° 2 (Chopin)|Nocturne No. 2 Op. 9 E-flat major Chopin piano|nocturne,chopin
+piano|Valse minute (Chopin)|Minute Waltz Chopin piano Op. 64 No. 1|=minute/=64
+piano|Marche funèbre (Chopin)|Funeral March Chopin piano sonata No. 2 Marche funèbre|funebre/funeral
+piano|Fantaisie-impromptu (Chopin)|Fantaisie-Impromptu Chopin piano|impromptu
+piano|Prélude « La Goutte d'eau » (Chopin)|Raindrop Prelude Chopin piano|raindrop/goutte
+piano|Étude « Révolutionnaire » (Chopin)|Revolutionary Étude Chopin piano|revolution
+piano|Étude « Tristesse » (Chopin)|Tristesse Etude Op. 10 No. 3 Chopin piano|tristesse
+piano|Polonaise « Héroïque » (Chopin)|Polonaise Héroïque Chopin piano Op. 53|=polonaise
+piano|Grande Valse brillante (Chopin)|Grande valse brillante Chopin piano|brillante
+piano|Rêve d'amour (Liszt)|Liebestraum No. 3 Liszt piano|liebestr
+piano|La Campanella (Liszt)|La Campanella Liszt piano|campanella
+piano|Rhapsodie hongroise n° 2 (Liszt)|Hungarian Rhapsody No. 2 Liszt piano|hungarian rhapsod/rhapsodie hongroise
+piano|Rêverie des Scènes d'enfants (Schumann)|Träumerei Schumann Kinderszenen piano|traumerei
+piano|Le Clavier bien tempéré, prélude en do (Bach)|Prelude in C major Well-Tempered Clavier Bach piano BWV 846|846
+piano|Variations Goldberg (Bach)|Goldberg Variations Aria Bach piano|goldberg
+piano|The Entertainer (Joplin)|The Entertainer Scott Joplin piano|entertainer
+piano|Maple Leaf Rag (Joplin)|Maple Leaf Rag Scott Joplin piano|maple leaf
+piano|Le Vol du bourdon (Rimski-Korsakov)|Flight of the Bumblebee Rimsky-Korsakov|bumble/bourdon
+piano|Prélude en do dièse mineur (Rachmaninov)|Prelude in C-Sharp Minor Rachmaninoff piano Op. 3|=prelude,rachmanino
+piano|Concerto pour piano n° 2 (Rachmaninov)|Piano Concerto No. 2 Rachmaninoff Moderato|concerto,rachmanino
+piano|Concerto pour piano n° 1 (Tchaïkovski)|Piano Concerto No. 1 Tchaikovsky|concerto,tchai/chaikov
+piano|Concerto pour piano (Grieg)|Piano Concerto in A minor Grieg|concerto,grieg
+piano|Concerto pour piano n° 21 (Mozart)|Piano Concerto No. 21 Mozart Andante Elvira Madigan|concerto,21
+piano|Comptine d'un autre été (Tiersen)|Comptine d'un autre été l'après-midi Yann Tiersen piano|comptine d'un autre
+piano|Una mattina (Einaudi)|Una mattina Ludovico Einaudi piano|una mattina
+piano|River Flows in You (Yiruma)|River Flows in You Yiruma piano|river flows
+piano|Nuvole bianche (Einaudi)|Nuvole Bianche Ludovico Einaudi piano|nuvole bianche
+piano|Experience (Einaudi)|Experience Ludovico Einaudi|=experience,einaudi
+orch|5e Symphonie (Beethoven)|Symphony No. 5 Beethoven Allegro con brio|5,allegro con brio,symphon/sinfon
+orch|Hymne à la joie, 9e Symphonie (Beethoven)|Ode to Joy Beethoven Symphony No. 9|ode to joy/9
+orch|7e Symphonie, Allegretto (Beethoven)|Symphony No. 7 Beethoven Allegretto|7,allegretto
+orch|Symphonie « Pastorale » (Beethoven)|Symphony No. 6 Pastoral Beethoven Allegro|pastoral
+orch|Symphonie « Héroïque » (Beethoven)|Symphony No. 3 Eroica Beethoven|eroica
+orch|Petite Musique de nuit (Mozart)|Eine kleine Nachtmusik Mozart Allegro|nachtmusik/petite musique
+orch|40e Symphonie (Mozart)|Symphony No. 40 Mozart Molto allegro|=40
+orch|Symphonie « Jupiter » (Mozart)|Symphony No. 41 Jupiter Mozart|jupiter
+orch|Le Printemps (Vivaldi)|The Four Seasons Spring Vivaldi Allegro|=spring/=primavera/=printemps
+orch|L'Été (Vivaldi)|The Four Seasons Summer Vivaldi Presto|=summer/=estate/=ete
+orch|L'Automne (Vivaldi)|The Four Seasons Autumn Vivaldi Allegro|=autumn/=autunno/=automne
+orch|L'Hiver (Vivaldi)|The Four Seasons Winter Vivaldi Allegro non molto|=winter/=inverno/=hiver
+orch|Toccata et fugue en ré mineur (Bach)|Toccata and Fugue in D minor Bach organ BWV 565|=toccata
+orch|Air sur la corde de sol (Bach)|Air on the G String Bach Orchestral Suite No. 3|=air,bach
+orch|Suite pour violoncelle n° 1 (Bach)|Cello Suite No. 1 Prelude Bach|cello suite/violoncell,1
+orch|Badinerie (Bach)|Badinerie Bach Orchestral Suite No. 2|badinerie
+orch|Jésus, que ma joie demeure (Bach)|Jesu Joy of Man's Desiring Bach|jesu/jesus
+orch|Concerto brandebourgeois n° 3 (Bach)|Brandenburg Concerto No. 3 Bach|brandenburg/brandebourg
+orch|Canon en ré (Pachelbel)|Canon in D Pachelbel|=canon
+orch|Adagio (Albinoni)|Adagio in G minor Albinoni|=adagio
+orch|Boléro (Ravel)|Boléro Ravel orchestra|=bolero
+orch|Pavane pour une infante défunte (Ravel)|Pavane pour une infante défunte Ravel|pavane
+orch|Pavane (Fauré)|Pavane Op. 50 Fauré|=pavane,faure
+orch|Sicilienne (Fauré)|Sicilienne Fauré Op. 78|=sicilienne
+orch|Le Beau Danube bleu (Strauss)|The Blue Danube Johann Strauss|danube/donau
+orch|Marche de Radetzky (Strauss)|Radetzky March Johann Strauss|radetzky
+orch|Ainsi parlait Zarathoustra (Strauss)|Also sprach Zarathustra Richard Strauss|zarathustra/zarathoustra
+orch|Dans l'antre du roi de la montagne (Grieg)|In the Hall of the Mountain King Grieg Peer Gynt|mountain king/roi de la montagne
+orch|Au matin, Peer Gynt (Grieg)|Morning Mood Grieg Peer Gynt|morning/matin
+orch|Danse macabre (Saint-Saëns)|Danse macabre Saint-Saëns|danse macabre
+orch|Le Cygne (Saint-Saëns)|The Swan Saint-Saëns Le carnaval des animaux|=swan/=cygne
+orch|Aquarium (Saint-Saëns)|Aquarium Saint-Saëns Le carnaval des animaux|=aquarium
+orch|L'Apprenti sorcier (Dukas)|The Sorcerer's Apprentice Dukas|apprenti/apprentice
+orch|Une nuit sur le mont Chauve (Moussorgski)|Night on Bald Mountain Mussorgsky|bald mountain/bare mountain/mont chauve
+orch|Tableaux d'une exposition (Moussorgski)|Pictures at an Exhibition Promenade Mussorgsky|promenade/exhibition
+orch|Symphonie du Nouveau Monde (Dvořák)|Symphony No. 9 From the New World Dvořák Allegro con fuoco|new world/nouveau monde
+orch|Les Planètes : Mars (Holst)|The Planets Mars the Bringer of War Holst|=mars
+orch|Les Planètes : Jupiter (Holst)|The Planets Jupiter the Bringer of Jollity Holst|=jupiter
+orch|Pomp and Circumstance (Elgar)|Pomp and Circumstance March No. 1 Elgar|pomp
+orch|Adagio pour cordes (Barber)|Adagio for Strings Samuel Barber|=adagio,barber
+orch|Danse hongroise n° 5 (Brahms)|Hungarian Dance No. 5 Brahms|hungarian dance/danse hongroise/ungarische
+orch|Berceuse (Brahms)|Lullaby Wiegenlied Brahms|lullaby/wiegenlied/berceuse
+orch|Ouverture 1812 (Tchaïkovski)|1812 Overture Tchaikovsky|1812
+orch|Danse du sabre (Khatchatourian)|Sabre Dance Khachaturian Gayaneh|sabre/sabres
+orch|Valse n° 2 (Chostakovitch)|Waltz No. 2 Shostakovich Suite for Variety Orchestra|=waltz/=valse
+orch|Rhapsody in Blue (Gershwin)|Rhapsody in Blue Gershwin|rhapsody in blue
+orch|Pierre et le Loup (Prokofiev)|Peter and the Wolf Prokofiev Peter theme|peter/pierre
+orch|Musique pour les feux d'artifice royaux (Haendel)|Music for the Royal Fireworks Handel La Réjouissance|fireworks/feux d'artifice
+orch|Water Music, Hornpipe (Haendel)|Water Music Hornpipe Handel|hornpipe
+orch|Sarabande (Haendel)|Sarabande Handel Barry Lyndon|=sarabande
+orch|Alléluia du Messie (Haendel)|Hallelujah Chorus Messiah Handel|hallelujah
+orch|L'Arrivée de la reine de Saba (Haendel)|Arrival of the Queen of Sheba Handel|sheba/saba
+orch|Te Deum (Charpentier)|Te Deum Prélude Charpentier Eurovision|te deum
+orch|Marche nuptiale (Mendelssohn)|Wedding March Mendelssohn|wedding march/marche nuptiale
+orch|Concerto pour trompette (Haydn)|Trumpet Concerto Haydn Allegro|trumpet,haydn
+orch|Concerto d'Aranjuez (Rodrigo)|Concierto de Aranjuez Adagio Rodrigo|aranjuez
+orch|Asturias (Albéniz)|Asturias Leyenda Albéniz guitar|asturias
+orch|Jeux interdits (Romance)|Jeux interdits Romance Narciso Yepes|jeux interdits/=romance
+orch|Menuet (Boccherini)|Minuet String Quintet Boccherini|boccherini
+orch|Csárdás (Monti)|Csárdás Monti violin|csardas/czardas
+orch|Méditation de Thaïs (Massenet)|Méditation Thaïs Massenet violin|meditation
+orch|Caprice n° 24 (Paganini)|Caprice No. 24 Paganini violin|24
+orch|Symphonie fantastique (Berlioz)|Symphonie fantastique Berlioz Marche au supplice|supplice/fantastique
+opera|Carmina Burana : O Fortuna (Orff)|O Fortuna Carmina Burana Orff|o fortuna
+opera|Carmen : L'amour est un oiseau rebelle (Bizet)|Habanera Carmen Bizet L'amour est un oiseau rebelle|habanera/oiseau rebelle
+opera|Carmen : Toréador (Bizet)|Toréador Carmen Bizet Votre toast|toreador/votre toast
+opera|Carmen : Prélude (Bizet)|Carmen Suite Les toréadors Prélude Bizet|=carmen,prelude/toreadors
+opera|L'Arlésienne : Farandole (Bizet)|Farandole L'Arlésienne Bizet|farandole
+opera|La Flûte enchantée : La Reine de la nuit (Mozart)|Der Hölle Rache Queen of the Night Mozart Die Zauberflöte|holle rache/queen of the night/reine de la nuit
+opera|La Flûte enchantée : Papageno (Mozart)|Papageno Papagena duet Mozart Die Zauberflöte|=papagen
+opera|Les Noces de Figaro : Ouverture (Mozart)|Le nozze di Figaro Overture Mozart|figaro
+opera|Requiem : Lacrimosa (Mozart)|Lacrimosa Requiem Mozart|lacrimosa
+opera|Requiem : Dies irae (Mozart)|Dies irae Requiem Mozart|dies irae
+opera|Requiem : Dies irae (Verdi)|Messa da Requiem Dies irae Verdi|dies irae,verdi
+opera|Le Barbier de Séville : Ouverture (Rossini)|Il barbiere di Siviglia Overture Rossini|barbiere/barber of seville,overture/sinfonia/ouverture
+opera|Le Barbier de Séville : Largo al factotum (Rossini)|Largo al factotum Rossini|factotum
+opera|Guillaume Tell : Ouverture (Rossini)|William Tell Overture Rossini Finale|william tell/guillaume tell
+opera|La Pie voleuse (Rossini)|La gazza ladra Overture Rossini|gazza/pie voleuse
+opera|Duo des chats (Rossini)|Duetto buffo di due gatti cat duet Rossini|gatti/chats/cat duet
+opera|Nabucco : Va, pensiero (Verdi)|Va pensiero Nabucco Verdi|pensiero
+opera|La traviata : Libiamo (Verdi)|Libiamo ne' lieti calici La traviata Verdi|libiamo
+opera|Rigoletto : La donna è mobile (Verdi)|La donna è mobile Rigoletto Verdi|donna e mobile
+opera|Aïda : Marche triomphale (Verdi)|Aida Triumphal March Verdi|aida
+opera|Turandot : Nessun dorma (Puccini)|Nessun dorma Turandot Puccini|nessun dorma
+opera|Gianni Schicchi : O mio babbino caro (Puccini)|O mio babbino caro Puccini|babbino
+opera|Tosca : E lucevan le stelle (Puccini)|E lucevan le stelle Tosca Puccini|lucevan
+opera|Madame Butterfly : Un bel dì vedremo (Puccini)|Un bel dì vedremo Madama Butterfly Puccini|bel di
+opera|Lakmé : Duo des fleurs (Delibes)|Duo des fleurs Lakmé Delibes Flower Duet|fleurs/flower/dome epais
+opera|Les Contes d'Hoffmann : Barcarolle (Offenbach)|Barcarolle Les contes d'Hoffmann Offenbach Belle nuit|barcarolle/belle nuit
+opera|Orphée aux enfers : French Cancan (Offenbach)|Can-Can Orpheus in the Underworld Offenbach|can-can/cancan/orphee/orpheus
+opera|Pagliacci : Vesti la giubba (Leoncavallo)|Vesti la giubba Pagliacci Leoncavallo|giubba
+opera|La Chevauchée des Walkyries (Wagner)|Ride of the Valkyries Wagner Die Walküre|valkyr/walkur/walkyr
+opera|Marche nuptiale de Lohengrin (Wagner)|Bridal Chorus Lohengrin Wagner|bridal/lohengrin
+opera|Ave Maria (Schubert)|Ave Maria Schubert|=ave maria,schubert
+opera|Ave Maria (Gounod)|Ave Maria Bach Gounod|=ave maria,gounod
+opera|Air du froid (Purcell)|Cold Song King Arthur Purcell What power art thou|cold song/what power
+opera|Didon et Énée : When I am laid (Purcell)|When I am laid in earth Dido's Lament Purcell|laid/lament
+opera|Lascia ch'io pianga (Haendel)|Lascia ch'io pianga Rinaldo Handel|pianga
+opera|O sole mio (Di Capua)|O sole mio Luciano Pavarotti|sole mio
+opera|Casta diva (Bellini)|Casta diva Norma Bellini|casta diva
+ballet|Le Lac des cygnes (Tchaïkovski)|Swan Lake Tchaikovsky Scene|swan lake/lac des cygnes
+ballet|Casse-noisette : Valse des fleurs (Tchaïkovski)|Waltz of the Flowers Nutcracker Tchaikovsky|flowers/fleurs
+ballet|Casse-noisette : La Fée Dragée (Tchaïkovski)|Dance of the Sugar Plum Fairy Nutcracker Tchaikovsky|sugar plum/fee dragee/sugar-plum
+ballet|Casse-noisette : Danse russe (Tchaïkovski)|Russian Dance Trepak Nutcracker Tchaikovsky|trepak/russian dance/danse russe
+ballet|Casse-noisette : Marche (Tchaïkovski)|March Nutcracker Tchaikovsky|=march,nutcracker/casse
+ballet|La Belle au bois dormant : Valse (Tchaïkovski)|Sleeping Beauty Waltz Tchaikovsky|sleeping beauty/belle au bois
+ballet|Roméo et Juliette : Danse des chevaliers (Prokofiev)|Dance of the Knights Romeo and Juliet Prokofiev Montagues and Capulets|knights/montagues/chevaliers
+ballet|Roméo et Juliette : Ouverture (Tchaïkovski)|Romeo and Juliet Fantasy Overture Tchaikovsky|romeo,overture
+ballet|Le Sacre du printemps (Stravinsky)|The Rite of Spring Stravinsky Augurs|rite of spring/sacre du printemps
+ballet|L'Oiseau de feu (Stravinsky)|The Firebird Finale Stravinsky|firebird/oiseau de feu
+ballet|Coppélia : Valse (Delibes)|Coppélia Waltz Delibes|coppelia
+ballet|Sylvia : Pizzicati (Delibes)|Sylvia Pizzicati Delibes|pizzicat
+ballet|Danses polovtsiennes (Borodine)|Polovtsian Dances Prince Igor Borodin|polov
+ballet|Schéhérazade (Rimski-Korsakov)|Scheherazade Rimsky-Korsakov|scheherazade/sheherazade
+
+[jazz] Jazz, blues & swing
+en|What a Wonderful World|Louis Armstrong
+en|Hello, Dolly!|Louis Armstrong
+en|When the Saints Go Marching In|Louis Armstrong
+en|La Vie en rose|Louis Armstrong
+en|Dream a Little Dream of Me|Ella Fitzgerald
+en|Summertime|Ella Fitzgerald
+en|Cheek to Cheek|Ella Fitzgerald
+en|They Can't Take That Away from Me|Ella Fitzgerald
+en|Mack the Knife|Ella Fitzgerald
+en|A-Tisket, A-Tasket|Ella Fitzgerald
+en|Feeling Good|Nina Simone
+en|My Baby Just Cares for Me|Nina Simone
+en|I Put a Spell on You|Nina Simone
+en|Don't Let Me Be Misunderstood|Nina Simone
+en|Sinnerman|Nina Simone
+en|Ain't Got No, I Got Life|Nina Simone
+en|I Loves You, Porgy|Nina Simone
+en|Fly Me to the Moon|Frank Sinatra
+en|My Way|Frank Sinatra
+en|Theme from New York, New York|Frank Sinatra
+en|Strangers in the Night|Frank Sinatra
+en|I've Got You Under My Skin|Frank Sinatra
+en|That's Life|Frank Sinatra
+en|The Way You Look Tonight|Frank Sinatra
+en|The Lady Is a Tramp|Frank Sinatra
+en|Come Fly with Me|Frank Sinatra
+en|Somethin' Stupid|Frank Sinatra
+en|Unforgettable|Nat "King" Cole
+en|L-O-V-E|Nat "King" Cole
+en|Nature Boy|Nat "King" Cole
+en|Smile|Nat "King" Cole
+en|When I Fall in Love|Nat "King" Cole
+en|Straighten Up and Fly Right|Nat "King" Cole
+en|That's Amore|Dean Martin
+en|Sway|Dean Martin
+en|Everybody Loves Somebody|Dean Martin
+en|Ain't That a Kick in the Head|Dean Martin
+en|Volare|Dean Martin
+en|Beyond the Sea|Bobby Darin
+en|Strange Fruit|Billie Holiday
+en|Blue Moon|Billie Holiday
+en|Gloomy Sunday|Billie Holiday
+en|God Bless the Child|Billie Holiday
+en|All of Me|Billie Holiday
+en|I'll Be Seeing You|Billie Holiday
+en|Take Five|Dave Brubeck
+en|Blue Rondo à la Turk|Dave Brubeck
+en|So What|Miles Davis
+en|Blue in Green|Miles Davis
+en|Freddie Freeloader|Miles Davis
+en|'Round Midnight|Miles Davis
+en|My Favorite Things|John Coltrane
+en|Giant Steps|John Coltrane
+en|Naima|John Coltrane
+en|In a Sentimental Mood|Duke Ellington
+en|Take the "A" Train|Duke Ellington
+en|It Don't Mean a Thing|Duke Ellington
+en|Caravan|Duke Ellington
+en|In the Mood|Glenn Miller
+en|Moonlight Serenade|Glenn Miller
+en|Chattanooga Choo Choo|Glenn Miller
+en|Pennsylvania 6-5000|Glenn Miller
+en|Sing, Sing, Sing|Benny Goodman
+en|One O'Clock Jump|Count Basie
+en|April in Paris|Count Basie
+en|Minnie the Moocher|Cab Calloway
+en|Watermelon Man|Herbie Hancock
+en|Cantaloupe Island|Herbie Hancock
+en|Chameleon|Herbie Hancock
+en|Rockit|Herbie Hancock
+en|Autumn Leaves|Cannonball Adderley
+en|Mercy, Mercy, Mercy|Cannonball Adderley
+en|Moanin'|Art Blakey
+en|Song for My Father|Horace Silver
+en|The Sidewinder|Lee Morgan
+en|Misty|Erroll Garner
+en|'Round Midnight|Thelonious Monk
+en|Blue Monk|Thelonious Monk
+en|Waltz for Debby|Bill Evans
+en|Goodbye Pork Pie Hat|Charles Mingus
+en|St. Thomas|Sonny Rollins
+en|My Funny Valentine|Chet Baker
+en|I Fall in Love Too Easily|Chet Baker
+en|Almost Blue|Chet Baker
+en|Birdland|Weather Report
+en|The Girl from Ipanema|Stan Getz
+en|Desafinado|Stan Getz
+en|Minor Swing|Django Reinhardt
+en|Nuages|Django Reinhardt
+en|Petite fleur|Sidney Bechet
+en|Les Oignons|Sidney Bechet
+en|Fever|Peggy Lee
+en|Why Don't You Do Right?|Peggy Lee
+en|At Last|Etta James
+en|I'd Rather Go Blind|Etta James
+en|Something's Got a Hold on Me|Etta James
+en|The Thrill Is Gone|B.B. King
+en|Every Day I Have the Blues|B.B. King
+en|Rock Me Baby|B.B. King
+en|Mannish Boy|Muddy Waters
+en|Hoochie Coochie Man|Muddy Waters
+en|Got My Mojo Working|Muddy Waters
+en|Boom Boom|John Lee Hooker
+en|One Bourbon, One Scotch, One Beer|John Lee Hooker
+en|Smokestack Lightning|Howlin' Wolf
+en|Spoonful|Howlin' Wolf
+en|Cross Road Blues|Robert Johnson
+en|Sweet Home Chicago|Robert Johnson
+en|Born Under a Bad Sign|Albert King
+en|Pride and Joy|Stevie Ray Vaughan
+en|Texas Flood|Stevie Ray Vaughan
+en|Everybody Needs Somebody to Love|The Blues Brothers
+en|Soul Man|The Blues Brothers
+en|Gimme Some Lovin'|The Blues Brothers
+en|Sweet Home Chicago|The Blues Brothers
+en|Still Got the Blues|Gary Moore
+en|Don't Know Why|Norah Jones
+en|Come Away with Me|Norah Jones
+en|Sunrise|Norah Jones
+en|Haven't Met You Yet|Michael Bublé
+en|Feeling Good|Michael Bublé
+en|Sway|Michael Bublé
+en|Home|Michael Bublé
+en|Everything|Michael Bublé
+en|The Look of Love|Diana Krall
+en|'S Wonderful|Diana Krall
+en|Cry Me a River|Julie London
+en|Liquid Spirit|Gregory Porter
+en|Hey Laura|Gregory Porter
+en|Baby I'm a Fool|Melody Gardot
+en|Who Will Comfort Me|Melody Gardot
+en|From the Start|Laufey
+en|Valentine|Laufey
+en|Falling Behind|Laufey
+en|Lone Digger|Caravan Palace
+en|Rock It for Me|Caravan Palace
+en|Diminuendo and Crescendo in Blue|Duke Ellington
+en|Night Train|Oscar Peterson
+en|Hymn to Freedom|Oscar Peterson
+en|Don't Worry Be Happy|Bobby McFerrin
+en|This Masquerade|George Benson
+en|On Broadway|George Benson
+en|Give Me the Night|George Benson
+en|Put Your Head on My Shoulder|Paul Anka
+en|Whatever Lola Wants|Sarah Vaughan
+en|Lullaby of Birdland|Sarah Vaughan
+en|Hit the Road Jack|Ray Charles
+en|Georgia on My Mind|Ray Charles
+en|What'd I Say|Ray Charles
+en|Jump, Jive an' Wail|Louis Prima
+en|Just a Gigolo|Louis Prima
+en|Buona Sera|Louis Prima
+
+[italien] Tubes italiens
+it|Felicità|Al Bano & Romina Power
+it|Ci sarà|Al Bano & Romina Power
+it|Sharazan|Al Bano & Romina Power
+it|Libertà|Al Bano & Romina Power
+it|L'italiano|Toto Cutugno
+it|Solo noi|Toto Cutugno
+it|Insieme: 1992|Toto Cutugno
+it|Sarà perché ti amo|Ricchi E Poveri
+it|Mamma Maria|Ricchi E Poveri
+it|Voulez vous danser|Ricchi E Poveri
+it|Come vorrei|Ricchi E Poveri
+it|Che sarà|Ricchi E Poveri
+it|Se m'innamoro|Ricchi E Poveri
+it|Acapulco|Ricchi E Poveri
+it|Gloria|Umberto Tozzi
+it|Ti amo|Umberto Tozzi
+it|Tu|Umberto Tozzi
+it|Stella stai|Umberto Tozzi
+it|Gente di mare|Umberto Tozzi
+it|Self Control|RAF
+it|Cosa resterà degli anni '80|RAF
+it|Azzurro|Adriano Celentano
+it|Prisencolinensinainciusol|Adriano Celentano
+it|Il ragazzo della via Gluck|Adriano Celentano
+it|24.000 baci|Adriano Celentano
+it|Susanna|Adriano Celentano
+it|Soli|Adriano Celentano
+it|Una carezza in un pugno|Adriano Celentano
+it|Con te partirò|Andrea Bocelli
+it|Vivo per lei|Andrea Bocelli
+it|Vivere|Andrea Bocelli
+it|Melodramma|Andrea Bocelli
+it|Fall on Me|Andrea Bocelli
+it|Caruso|Lucio Dalla
+it|Attenti al lupo|Lucio Dalla
+it|L'anno che verrà|Lucio Dalla
+it|Più bella cosa|Eros Ramazzotti
+it|Terra promessa|Eros Ramazzotti
+it|Se bastasse una canzone|Eros Ramazzotti
+it|Cose della vita|Eros Ramazzotti
+it|Un'altra te|Eros Ramazzotti
+it|Adesso tu|Eros Ramazzotti
+it|Fuoco nel fuoco|Eros Ramazzotti
+it|Un'emozione per sempre|Eros Ramazzotti
+it|Stella gemella|Eros Ramazzotti
+it|La solitudine|Laura Pausini
+it|Strani amori|Laura Pausini
+it|Io canto|Laura Pausini
+it|Incancellabile|Laura Pausini
+it|Tra te e il mare|Laura Pausini
+it|Non c'è|Laura Pausini
+it|Io sì|Laura Pausini
+it|Senza una donna|Zucchero
+it|Diamante|Zucchero
+it|Diavolo in me|Zucchero
+it|Baila (Sexy Thing)|Zucchero
+it|Così celeste|Zucchero
+it|Bella senz'anima|Riccardo Cocciante
+it|Margherita|Riccardo Cocciante
+it|Se stiamo insieme|Riccardo Cocciante
+it|Nel blu dipinto di blu|Domenico Modugno
+it|Vecchio frack|Domenico Modugno
+it|Piove (Ciao ciao bambina)|Domenico Modugno
+it|Tu vuo' fa' l'americano|Renato Carosone
+it|Torero|Renato Carosone
+it|'O sarracino|Renato Carosone
+it|Maruzzella|Renato Carosone
+it|Quando quando quando|Tony Renis
+it|Marina|Rocco Granata
+it|Sapore di sale|Gino Paoli
+it|Il cielo in una stanza|Mina
+it|Tintarella di luna|Mina
+it|Se telefonando|Mina
+it|Parole parole|Mina
+it|Grande grande grande|Mina
+it|Le mille bolle blu|Mina
+it|Città vuota|Mina
+it|Amor mio|Mina
+it|Il mondo|Jimmy Fontana
+it|Io che non vivo|Pino Donaggio
+it|Una lacrima sul viso|Bobby Solo
+it|Non ho l'età|Gigliola Cinquetti
+it|Dio, come ti amo|Gigliola Cinquetti
+it|La pioggia|Gigliola Cinquetti
+it|Senza fine|Ornella Vanoni
+it|L'appuntamento|Ornella Vanoni
+it|Nessuno mi può giudicare|Caterina Caselli
+it|Tanti auguri|Raffaella Carrà
+it|A far l'amore comincia tu|Raffaella Carrà
+it|Ballo ballo|Raffaella Carrà
+it|Rumore|Raffaella Carrà
+it|Fatti mandare dalla mamma|Gianni Morandi
+it|In ginocchio da te|Gianni Morandi
+it|Bella ciao|Manu Pilas
+it|La canzone del sole|Lucio Battisti
+it|Ancora tu|Lucio Battisti
+it|Il mio canto libero|Lucio Battisti
+it|I giardini di marzo|Lucio Battisti
+it|Una donna per amico|Lucio Battisti
+it|Centro di gravità permanente|Franco Battiato
+it|Voglio vederti danzare|Franco Battiato
+it|La cura|Franco Battiato
+it|Cuccurucucù|Franco Battiato
+it|Vamos a la playa|Righeira
+it|L'estate sta finendo|Righeira
+it|No tengo dinero|Righeira
+it|Tropicana|Gruppo Italiano
+it|Maledetta primavera|Loretta Goggi
+it|Un'estate italiana|Gianna Nannini
+it|Bello e impossibile|Gianna Nannini
+it|America|Gianna Nannini
+it|Meravigliosa creatura|Gianna Nannini
+it|Sei nell'anima|Gianna Nannini
+it|Fotoromanza|Gianna Nannini
+it|I maschi|Gianna Nannini
+it|Albachiara|Vasco Rossi
+it|Vita spericolata|Vasco Rossi
+it|Sally|Vasco Rossi
+it|Certe notti|Ligabue
+it|L'ombelico del mondo|Jovanotti
+it|Serenata rap|Jovanotti
+it|Bella|Jovanotti
+it|A te|Jovanotti
+it|Tre parole|Valeria Rossi
+it|Dragostea din tei|Haiducii
+it|Una mattina mi son svegliato (Bella ciao)|Modena City Ramblers
+it|Zitti e buoni|Måneskin
+it|Torna a casa|Måneskin
+it|Coraline|Måneskin
+it|Morirò da re|Måneskin
+it|Le parole lontane|Måneskin
+it|Soldi|Mahmood
+it|Brividi|Mahmood & BLANCO
+it|Tuta gold|Mahmood
+it|Due vite|Marco Mengoni
+it|L'essenziale|Marco Mengoni
+it|Guerriero|Marco Mengoni
+it|Grande amore|Il Volo
+it|Capolavoro|Il Volo
+it|Occidentali's Karma|Francesco Gabbani
+it|Musica leggerissima|Colapesce Dimartino
+it|Roma-Bangkok|Baby K
+it|Da zero a cento|Baby K
+it|Playa|Baby K
+it|Amore e capoeira|Takagi & Ketra
+it|La noia|Angelina Mango
+it|Volevo essere un duro|Lucio Corsi
+it|Balorda nostalgia|Olly
+it|Cenere|Lazza
+it|Supereroi|Mr. Rain
+it|Rossetto e caffè|Sal Da Vinci
+it|Sinceramente|Annalisa
+it|Mon amour|Annalisa
+it|Bellissima|Annalisa
+it|Fino all'alba|Elisa
+it|Luce (Tramonti a nord est)|Elisa
+it|Nessun dolore|Giorgia
+it|Come saprei|Giorgia
+it|Napule è|Pino Daniele
+it|Quando|Pino Daniele
+it|50 Special|Lùnapop
+it|Perdere l'amore|Massimo Ranieri
+it|Figli delle stelle|Alan Sorrenti
+it|Tu sei l'unica donna per me|Alan Sorrenti
+it|Pensiero stupendo|Patty Pravo
+it|La bambola|Patty Pravo
+it|Ragazzo triste|Patty Pravo
+it|Sotto questo sole|Baldini
+it|Tu vuoi l'America|Renzo Arbore
+it|Splendido splendente|Donatella Rettore
+it|Piccola e fragile|Drupi
+it|Vado via|Drupi
+
+[dance90] Eurodance & dance 90
+en|Rhythm Is a Dancer|SNAP!
+en|The Power|SNAP!
+en|Ooops Up|SNAP!
+en|What Is Love|Haddaway
+en|Life|Haddaway
+en|Rock My Heart|Haddaway
+en|The Rhythm of the Night|Corona
+en|Baby Baby|Corona
+en|Try Me Out|Corona
+en|Mr. Vain|Culture Beat
+en|Got to Get It|Culture Beat
+en|Anything|Culture Beat
+en|No Limit|2 Unlimited
+en|Get Ready for This|2 Unlimited
+en|Tribal Dance|2 Unlimited
+en|Twilight Zone|2 Unlimited
+en|The Real Thing|2 Unlimited
+en|Let the Beat Control Your Body|2 Unlimited
+en|It's My Life|Dr. Alban
+en|Sing Hallelujah!|Dr. Alban
+en|Look Who's Talking|Dr. Alban
+en|Another Night|Real McCoy
+en|Run Away|Real McCoy
+en|Be My Lover|La Bouche
+en|Sweet Dreams|La Bouche
+en|Saturday Night|Whigfield
+en|Another Day|Whigfield
+en|Sexy Eyes|Whigfield
+en|Barbie Girl|Aqua
+en|Doctor Jones|Aqua
+en|Turn Back Time|Aqua
+en|My Oh My|Aqua
+en|Cartoon Heroes|Aqua
+en|Blue (Da Ba Dee)|Eiffel 65
+en|Move Your Body|Eiffel 65
+en|Too Much of Heaven|Eiffel 65
+en|Freed from Desire|Gala
+en|Let a Boy Cry|Gala
+en|Come into My Life|Gala
+en|Children|Robert Miles
+en|Fable|Robert Miles
+en|One & One|Robert Miles
+en|L'amour toujours|Gigi D'Agostino
+en|The Riddle|Gigi D'Agostino
+en|Bla Bla Bla|Gigi D'Agostino
+en|La passion|Gigi D'Agostino
+en|Another Way|Gigi D'Agostino
+en|Scatman (Ski-Ba-Bop-Ba-Dop-Bop)|Scatman John
+en|Scatman's World|Scatman John
+en|Cotton Eye Joe|Rednex
+en|Old Pop in an Oak|Rednex
+en|Wish You Were Here|Rednex
+en|Captain Jack|Captain Jack
+en|Drill Instructor|Captain Jack
+en|Boom, Boom, Boom, Boom!!|Vengaboys
+en|We Like to Party! (The Vengabus)|Vengaboys
+en|We're Going to Ibiza!|Vengaboys
+en|Up & Down|Vengaboys
+en|Kiss (When the Sun Don't Shine)|Vengaboys
+en|Shalala Lala|Vengaboys
+en|Samba de Janeiro|Bellini
+en|Macarena|Los del Río
+en|Pump Up the Jam|Technotronic
+en|Get Up! (Before the Night Is Over)|Technotronic
+en|Move This|Technotronic
+en|This Beat Is Technotronic|Technotronic
+en|Ride on Time|Black Box
+en|Everybody Everybody|Black Box
+en|Strike It Up|Black Box
+en|Gonna Make You Sweat (Everybody Dance Now)|C+C Music Factory
+en|Things That Make You Go Hmmmm...|C+C Music Factory
+en|Show Me Love|Robin S.
+en|Finally|CeCe Peniston
+en|Gypsy Woman (She's Homeless)|Crystal Waters
+en|100% Pure Love|Crystal Waters
+en|Rhythm Is a Mystery|K-Klass
+en|Insomnia|Faithless
+en|God Is a DJ|Faithless
+en|Born Slippy (Nuxx)|Underworld
+en|Firestarter|The Prodigy
+en|Breathe|The Prodigy
+en|Out of Space|The Prodigy
+en|No Good (Start the Dance)|The Prodigy
+en|Smack My Bitch Up|The Prodigy
+en|Hey Boy Hey Girl|The Chemical Brothers
+en|Block Rockin' Beats|The Chemical Brothers
+en|Right Here, Right Now|Fatboy Slim
+en|The Rockafeller Skank|Fatboy Slim
+en|Praise You|Fatboy Slim
+en|Around the World|Daft Punk
+en|Da Funk|Daft Punk
+en|Music Sounds Better with You|Stardust
+en|Sandstorm|Darude
+en|Feel the Beat|Darude
+en|9 PM (Till I Come)|ATB
+en|Don't Stop!|ATB
+en|Better Off Alone|Alice Deejay
+en|Back in My Life|Alice Deejay
+en|Everybody's Free (To Feel Good)|Rozalla
+en|Please Don't Go|Double You
+en|Dreams (Will Come Alive)|2 Brothers on the 4th Floor
+en|Think About the Way|Ice MC
+en|It's a Rainy Day|Ice MC
+en|Eins, zwei, Polizei|Mo-Do
+en|Max Don't Have Sex with Your Ex|E-Rotic
+en|Coco Jamboo|Mr. President
+en|I Give You My Heart|Mr. President
+en|Bailando|Paradisio
+en|Mysterious Times|Sash!
+en|Encore une fois|Sash!
+en|Ecuador|Sash!
+en|Stay|Sash!
+en|Adelante|Sash!
+en|Meet Her at the Love Parade|Da Hool
+en|Somewhere Over the Rainbow|Marusha
+en|Somebody Dance with Me|DJ BoBo
+en|Freedom|DJ BoBo
+en|There Is a Party|DJ BoBo
+en|Chihuahua|DJ BoBo
+en|Everybody|DJ BoBo
+en|Hyper Hyper|Scooter
+en|Move Your Ass!|Scooter
+en|How Much Is the Fish?|Scooter
+en|Nessaja|Scooter
+en|Maria (I Like It Loud)|Scooter
+en|Flat Beat|Mr. Oizo
+en|Believe|Cher
+en|Strong Enough|Cher
+en|You're Not Alone|Olive
+en|Professional Widow|Tori Amos
+en|Missing|Everything But the Girl
+en|Dub-I-Dub|Me & My
+en|Lollipop (Candyman)|Aqua
+en|Free|Ultra Naté
+en|If You Could Read My Mind|Stars on 54
+en|You Don't Know Me|Armand Van Helden
+en|Horny '98|Mousse T.
+en|Sing It Back|Moloko
+en|I Like to Move It|Reel 2 Real
+en|Can You Feel It|Reel 2 Real
+en|Go West|Pet Shop Boys
+en|All That She Wants|Ace of Base
+en|The Sign|Ace of Base
+en|Happy Nation|Ace of Base
+en|Beautiful Life|Ace of Base
+en|Never Ending Story|E-Rotic
+en|Pump Up the Volume|M/A/R/R/S
+en|Tic, Tic Tac|Carrapicho
+en|U Sure Do|Strike
+en|Kernkraft 400|Zombie Nation
+en|King of My Castle|Wamdue Project
+en|Sun Is Shining|Bob Marley
+en|Tom's Diner|DNA
+
+[punk] Pop-punk & rock 2000
+en|All the Small Things|blink-182
+en|What's My Age Again?|blink-182
+en|The Rock Show|blink-182
+en|First Date|blink-182
+en|I Miss You|blink-182
+en|Adam's Song|blink-182
+en|Feeling This|blink-182
+en|Dammit|blink-182
+en|Basket Case|Green Day
+en|American Idiot|Green Day
+en|Boulevard of Broken Dreams|Green Day
+en|Holiday|Green Day
+en|Wake Me Up When September Ends|Green Day
+en|When I Come Around|Green Day
+en|Good Riddance (Time of Your Life)|Green Day
+en|Minority|Green Day
+en|21 Guns|Green Day
+en|Know Your Enemy|Green Day
+en|Longview|Green Day
+en|Pretty Fly (For a White Guy)|The Offspring
+en|Why Don't You Get a Job?|The Offspring
+en|Self Esteem|The Offspring
+en|The Kids Aren't Alright|The Offspring
+en|Come Out and Play|The Offspring
+en|You're Gonna Go Far, Kid|The Offspring
+en|Original Prankster|The Offspring
+en|Hit That|The Offspring
+en|Want You Bad|The Offspring
+en|Fat Lip|Sum 41
+en|In Too Deep|Sum 41
+en|Still Waiting|Sum 41
+en|Pieces|Sum 41
+en|With Me|Sum 41
+en|The Hell Song|Sum 41
+en|Over My Head (Better Off Dead)|Sum 41
+en|Welcome to My Life|Simple Plan
+en|I'm Just a Kid|Simple Plan
+en|Perfect|Simple Plan
+en|Untitled (How Could This Happen to Me?)|Simple Plan
+en|Summer Paradise|Simple Plan
+en|Jet Lag|Simple Plan
+en|Addicted|Simple Plan
+en|Shut Up!|Simple Plan
+en|Sk8er Boi|Avril Lavigne
+en|Complicated|Avril Lavigne
+en|I'm with You|Avril Lavigne
+en|My Happy Ending|Avril Lavigne
+en|Girlfriend|Avril Lavigne
+en|He Wasn't|Avril Lavigne
+en|Losing Grip|Avril Lavigne
+en|When You're Gone|Avril Lavigne
+en|Misery Business|Paramore
+en|Decode|Paramore
+en|Still into You|Paramore
+en|Ain't It Fun|Paramore
+en|crushcrushcrush|Paramore
+en|That's What You Get|Paramore
+en|The Only Exception|Paramore
+en|Sugar, We're Goin Down|Fall Out Boy
+en|Dance, Dance|Fall Out Boy
+en|Thnks fr th Mmrs|Fall Out Boy
+en|Centuries|Fall Out Boy
+en|My Songs Know What You Did in the Dark (Light Em Up)|Fall Out Boy
+en|This Ain't a Scene, It's an Arms Race|Fall Out Boy
+en|Welcome to the Black Parade|My Chemical Romance
+en|Helena|My Chemical Romance
+en|I'm Not Okay (I Promise)|My Chemical Romance
+en|Teenagers|My Chemical Romance
+en|Famous Last Words|My Chemical Romance
+en|I Write Sins Not Tragedies|Panic! At the Disco
+en|High Hopes|Panic! At the Disco
+en|Victorious|Panic! At the Disco
+en|Nine in the Afternoon|Panic! At the Disco
+en|Teenage Dirtbag|Wheatus
+en|A Little Respect|Wheatus
+en|Stacy's Mom|Fountains of Wayne
+en|1985|Bowling for Soup
+en|Girl All the Bad Guys Want|Bowling for Soup
+en|High School Never Ends|Bowling for Soup
+en|Lifestyles of the Rich & Famous|Good Charlotte
+en|The Anthem|Good Charlotte
+en|I Just Wanna Live|Good Charlotte
+en|Girls & Boys|Good Charlotte
+en|Ocean Avenue|Yellowcard
+en|Only One|Yellowcard
+en|The Middle|Jimmy Eat World
+en|Sweetness|Jimmy Eat World
+en|Dirty Little Secret|The All-American Rejects
+en|Gives You Hell|The All-American Rejects
+en|Move Along|The All-American Rejects
+en|Swing, Swing|The All-American Rejects
+en|Face Down|The Red Jumpsuit Apparatus
+en|Check Yes, Juliet|We the Kings
+en|Dear Maria, Count Me In|All Time Low
+en|Weightless|All Time Low
+en|Monsters|All Time Low
+en|My Friends Over You|New Found Glory
+en|MakeDamnSure|Taking Back Sunday
+en|Ohio Is for Lovers|Hawthorne Heights
+en|The Taste of Ink|The Used
+en|Buried Myself Alive|The Used
+en|If It Means a Lot to You|A Day to Remember
+en|All I Want|A Day to Remember
+en|If You Can't Hang|Sleeping with Sirens
+en|King for a Day|Pierce the Veil
+en|Bulls in the Bronx|Pierce the Veil
+en|She Looks So Perfect|5 Seconds of Summer
+en|Bring Me to Life|Evanescence
+en|My Immortal|Evanescence
+en|Going Under|Evanescence
+en|Everybody's Fool|Evanescence
+en|Call Me When You're Sober|Evanescence
+en|In the End|Linkin Park
+en|Numb|Linkin Park
+en|Faint|Linkin Park
+en|What I've Done|Linkin Park
+en|Crawling|Linkin Park
+en|One Step Closer|Linkin Park
+en|Breaking the Habit|Linkin Park
+en|Somewhere I Belong|Linkin Park
+en|Last Resort|Papa Roach
+en|Scars|Papa Roach
+en|Between Angels and Insects|Papa Roach
+en|Rollin' (Air Raid Vehicle)|Limp Bizkit
+en|Break Stuff|Limp Bizkit
+en|Behind Blue Eyes|Limp Bizkit
+en|My Way|Limp Bizkit
+en|Take a Look Around|Limp Bizkit
+en|How You Remind Me|Nickelback
+en|Someday|Nickelback
+en|Photograph|Nickelback
+en|Rockstar|Nickelback
+en|Far Away|Nickelback
+en|The Reason|Hoobastank
+en|Youth of the Nation|P.O.D.
+en|Alive|P.O.D.
+en|Boom|P.O.D.
+en|It's Been Awhile|Staind
+en|Butterfly|Crazy Town
+en|Wherever You Will Go|The Calling
+en|Here Without You|3 Doors Down
+en|Kryptonite|3 Doors Down
+en|When I'm Gone|3 Doors Down
+en|Savior|Rise Against
+en|Swing Life Away|Rise Against
+en|Ruby Soho|Rancid
+en|Time Bomb|Rancid
+en|Linoleum|NOFX
+en|Blitzkrieg Bop|Ramones
+en|I Wanna Be Sedated|Ramones
+en|Anarchy in the U.K.|Sex Pistols
+en|God Save the Queen|Sex Pistols
+en|Should I Stay or Should I Go|The Clash
+en|Rock the Casbah|The Clash
+en|good 4 u|Olivia Rodrigo
+en|brutal|Olivia Rodrigo
+en|bloody valentine|mgk
+en|emo girl|mgk
+
+[rnb] R'n'B 90 & 2000
+en|No Scrubs|TLC
+en|Waterfalls|TLC
+en|Creep|TLC
+en|Unpretty|TLC
+en|Say My Name|Destiny's Child
+en|Survivor|Destiny's Child
+en|Bootylicious|Destiny's Child
+en|Bills, Bills, Bills|Destiny's Child
+en|Jumpin', Jumpin'|Destiny's Child
+en|Independent Women, Pt. I|Destiny's Child
+en|Lose My Breath|Destiny's Child
+en|Soldier|Destiny's Child
+en|Crazy in Love|Beyoncé
+en|Baby Boy|Beyoncé
+en|Irreplaceable|Beyoncé
+en|Naughty Girl|Beyoncé
+en|Halo|Beyoncé
+en|Déjà Vu|Beyoncé
+en|Single Ladies (Put a Ring on It)|Beyoncé
+en|Yeah!|USHER
+en|Burn|USHER
+en|U Got It Bad|USHER
+en|U Remind Me|USHER
+en|My Boo|USHER
+en|Confessions Part II|USHER
+en|You Make Me Wanna...|USHER
+en|Caught Up|USHER
+en|DJ Got Us Fallin' in Love|USHER
+en|Fallin'|Alicia Keys
+en|If I Ain't Got You|Alicia Keys
+en|No One|Alicia Keys
+en|You Don't Know My Name|Alicia Keys
+en|A Woman's Worth|Alicia Keys
+en|Girl on Fire|Alicia Keys
+en|Foolish|Ashanti
+en|Rock wit U (Awww Baby)|Ashanti
+en|Only U|Ashanti
+en|Try Again|Aaliyah
+en|Are You That Somebody|Aaliyah
+en|More Than a Woman|Aaliyah
+en|Rock the Boat|Aaliyah
+en|Back & Forth|Aaliyah
+en|The Boy Is Mine|Brandy
+en|Have You Ever?|Brandy
+en|What About Us?|Brandy
+en|Angel of Mine|Monica
+en|So Gone|Monica
+en|Real Love|Mary J. Blige
+en|Family Affair|Mary J. Blige
+en|No More Drama|Mary J. Blige
+en|Be Without You|Mary J. Blige
+en|Just Fine|Mary J. Blige
+en|Doo Wop (That Thing)|Ms. Lauryn Hill
+en|Ex-Factor|Ms. Lauryn Hill
+en|Can't Take My Eyes Off of You|Ms. Lauryn Hill
+en|Killing Me Softly With His Song|Fugees
+en|Ready or Not|Fugees
+en|End of the Road|Boyz II Men
+en|I'll Make Love to You|Boyz II Men
+en|On Bended Knee|Boyz II Men
+en|One Sweet Day|Mariah Carey
+en|Fantasy|Mariah Carey
+en|Always Be My Baby|Mariah Carey
+en|We Belong Together|Mariah Carey
+en|Heartbreaker|Mariah Carey
+en|Honey|Mariah Carey
+en|I Believe I Can Fly|R. Kelly
+en|He Wasn't Man Enough|Toni Braxton
+en|Un-Break My Heart|Toni Braxton
+en|You're Makin' Me High|Toni Braxton
+en|Breathe Again|Toni Braxton
+en|This Is How We Do It|Montell Jordan
+en|No Diggity|Blackstreet
+en|Return of the Mack|Mark Morrison
+en|Pony|Ginuwine
+en|Differences|Ginuwine
+en|Freek-a-Leek|Petey Pablo
+en|Thong Song|Sisqó
+en|Incomplete|Sisqó
+en|Let Me Love You|Mario
+en|So Sick|Ne-Yo
+en|Because of You|Ne-Yo
+en|Closer|Ne-Yo
+en|Miss Independent|Ne-Yo
+en|Sexy Love|Ne-Yo
+en|Mad|Ne-Yo
+en|Run It!|Chris Brown
+en|With You|Chris Brown
+en|Forever|Chris Brown
+en|Kiss Kiss|Chris Brown
+en|Yo (Excuse Me Miss)|Chris Brown
+en|Goodies|Ciara
+en|1, 2 Step|Ciara
+en|Like a Boy|Ciara
+en|Get Up|Ciara
+en|Oh|Ciara
+en|Milkshake|Kelis
+en|Trick Me|Kelis
+en|Acapella|Kelis
+en|My Love Is Like...Wo|Mýa
+en|Case of the Ex|Mýa
+en|Ghetto Superstar (That Is What You Are)|Pras
+en|My Neck, My Back (Lick It)|Khia
+en|It Wasn't Me|Shaggy
+en|Lonely|Akon
+en|Smack That|Akon
+en|Don't Matter|Akon
+en|Right Now (Na Na Na)|Akon
+en|Dilemma|Nelly
+en|Hot in Herre|Nelly
+en|Cry Me a River|Justin Timberlake
+en|Rock Your Body|Justin Timberlake
+en|SexyBack|Justin Timberlake
+en|Señorita|Justin Timberlake
+en|What Goes Around... Comes Around|Justin Timberlake
+en|Promiscuous|Nelly Furtado
+en|Beautiful Girls|Sean Kingston
+en|Buttons|The Pussycat Dolls
+en|Don't Cha|The Pussycat Dolls
+en|Stickwitu|The Pussycat Dolls
+en|Too Close|Next
+en|All My Life|K-Ci & JoJo
+en|Weak|SWV
+en|Right Here|SWV
+en|Don't Let Go (Love)|En Vogue
+en|My Lovin' (You're Never Gonna Get It)|En Vogue
+en|That's the Way Love Goes|Janet Jackson
+en|All for You|Janet Jackson
+en|Together Again|Janet Jackson
+en|Any Time, Any Place|Janet Jackson
+en|Big Girls Don't Cry|Fergie
+en|Umbrella|Rihanna
+en|Take a Bow|Rihanna
+en|Unfaithful|Rihanna
+en|Rude Boy|Rihanna
+en|Hate That I Love You|Rihanna
+en|1 Thing|Amerie
+en|Buy U a Drank (Shawty Snappin')|T-Pain
+en|Ride wit Me|Nelly
+en|Butterflies|Michael Jackson
+en|If You Had My Love|Jennifer Lopez
+en|I'm Real|Jennifer Lopez
+en|Ain't It Funny|Jennifer Lopez
+en|Jenny from the Block|Jennifer Lopez
+en|Untitled (How Does It Feel)|D'Angelo
+en|Brown Sugar|D'Angelo
+en|On & On|Erykah Badu
+en|Hero|Enrique Iglesias
+
+[viral] Tubes TikTok & réseaux
+en|Savage|Megan Thee Stallion
+en|Say So|Doja Cat
+en|Kiss Me More|Doja Cat
+en|Woman|Doja Cat
+en|Paint the Town Red|Doja Cat
+en|Need to Know|Doja Cat
+en|Streets|Doja Cat
+en|Blinding Lights|The Weeknd
+en|Save Your Tears|The Weeknd
+en|Die for You|The Weeknd
+en|drivers license|Olivia Rodrigo
+en|vampire|Olivia Rodrigo
+en|deja vu|Olivia Rodrigo
+en|traitor|Olivia Rodrigo
+en|Heat Waves|Glass Animals
+en|Running Up That Hill (A Deal with God)|Kate Bush
+en|Bloody Mary|Lady Gaga
+en|Abracadabra|Lady Gaga
+en|Espresso|Sabrina Carpenter
+en|Please Please Please|Sabrina Carpenter
+en|Manchild|Sabrina Carpenter
+en|Nonsense|Sabrina Carpenter
+en|Feather|Sabrina Carpenter
+en|Good Luck, Babe!|Chappell Roan
+en|Pink Pony Club|Chappell Roan
+en|HOT TO GO!|Chappell Roan
+en|Red Wine Supernova|Chappell Roan
+en|Greedy|Tate McRae
+en|exes|Tate McRae
+en|Sports car|Tate McRae
+en|you broke me first|Tate McRae
+en|Beautiful Things|Benson Boone
+en|Mystical Magical|Benson Boone
+en|Slow It Down|Benson Boone
+en|Lose Control|Teddy Swims
+en|The Door|Teddy Swims
+en|Stick Season|Noah Kahan
+en|Too Sweet|Hozier
+en|A Bar Song (Tipsy)|Shaboozey
+en|APT.|ROSÉ & Bruno Mars
+en|Die with a Smile|Lady Gaga & Bruno Mars
+en|BIRDS OF A FEATHER|Billie Eilish
+en|bad guy|Billie Eilish
+en|What Was I Made For?|Billie Eilish
+en|WILDFLOWER|Billie Eilish
+en|lovely|Billie Eilish
+en|LUNCH|Billie Eilish
+en|360|Charli xcx
+en|Apple|Charli xcx
+en|Speed Drive|Charli xcx
+en|Unholy|Sam Smith
+en|Flowers|Miley Cyrus
+en|Used to Be Young|Miley Cyrus
+en|Calm Down|Rema
+en|Water|Tyla
+en|Love Nwantiti|CKay
+en|MONTERO (Call Me by Your Name)|Lil Nas X
+en|INDUSTRY BABY|Lil Nas X
+en|Old Town Road|Lil Nas X
+en|THATS WHAT I WANT|Lil Nas X
+en|STAY|The Kid LAROI
+en|WITHOUT YOU|The Kid LAROI
+en|Levitating|Dua Lipa
+en|Don't Start Now|Dua Lipa
+en|Dance the Night|Dua Lipa
+en|Houdini|Dua Lipa
+en|As It Was|Harry Styles
+en|Watermelon Sugar|Harry Styles
+en|Late Night Talking|Harry Styles
+en|abcdefu|GAYLE
+en|Escapism.|RAYE
+en|WHERE IS MY HUSBAND!|RAYE
+en|Prada|cassö
+en|Makeba|Jain
+en|Dance Monkey|Tones And I
+en|Death Bed (Coffee for Your Head)|Powfu
+en|ROXANNE|Arizona Zervas
+en|The Box|Roddy Ricch
+en|WAP|Cardi B
+en|Mood|24kGoldn
+en|Astronaut in the Ocean|Masked Wolf
+en|Sweater Weather|The Neighbourhood
+en|Softcore|The Neighbourhood
+en|Daddy Issues|The Neighbourhood
+en|Another Love|Tom Odell
+en|Sunroof|Nicky Youre
+en|Until I Found You|Stephen Sanchez
+en|Glimpse of Us|Joji
+en|SLOW DANCING IN THE DARK|Joji
+en|I Like You (A Happier Song)|Post Malone
+en|Snooze|SZA
+en|Kill Bill|SZA
+en|Good Days|SZA
+en|Saturn|SZA
+en|Sure Thing|Miguel
+en|Boy's a Liar, Pt. 2|PinkPantheress
+en|Illegal|PinkPantheress
+en|Bad Habit|Steve Lacy
+en|About Damn Time|Lizzo
+en|Truth Hurts|Lizzo
+en|Cupid (Twin Version)|FIFTY FIFTY
+en|Collide|Justine Skye
+en|Cruel Summer|Taylor Swift
+en|Anti-Hero|Taylor Swift
+en|The Fate of Ophelia|Taylor Swift
+en|august|Taylor Swift
+en|cardigan|Taylor Swift
+en|Ordinary|Alex Warren
+en|Carry You Home|Alex Warren
+en|Messy|Lola Young
+en|Sailor Song|Gigi Perez
+en|That's So True|Gracie Abrams
+en|I Love You, I'm Sorry|Gracie Abrams
+en|Not Like Us|Kendrick Lamar
+en|luther|Kendrick Lamar
+en|Million Dollar Baby|Tommy Richman
+en|NOKIA|Drake
+en|Toosie Slide|Drake
+en|Somewhere Only We Know|Keane
+en|Dreams|Fleetwood Mac
+en|Mary on a Cross|Ghost
+en|Little Dark Age|MGMT
+en|The Night We Met|Lord Huron
+en|505|Arctic Monkeys
+en|I Wanna Be Yours|Arctic Monkeys
+en|Space Song|Beach House
+en|Sofia|Clairo
+en|Bags|Clairo
+en|Juna|Clairo
+en|Pretty Little Baby|Connie Francis
+en|DAISIES|Justin Bieber
+en|Peaches|Justin Bieber
+en|Yummy|Justin Bieber
+en|Golden|HUNTR/X
+en|Dracula|Tame Impala
+en|The Less I Know the Better|Tame Impala
+en|Just the Two of Us|Grover Washington, Jr.
+en|I'm Just Ken|Ryan Gosling
+en|Rockstar|DaBaby
+en|Roar|Katy Perry
+en|you should see me in a crown|Billie Eilish
+en|Build a Bitch|Bella Poarch
+en|Supalonely|BENEE
+en|Someone You Loved|Lewis Capaldi
+en|Arcade|Duncan Laurence
+en|SNAP|Rosa Linn
+en|I Ain't Worried|OneRepublic
+en|Austin|Dasha
+en|Texas Hold 'Em|Beyoncé
+en|CUFF IT|Beyoncé
+en|Rasputin|Majestic & Boney M.
+
+[heros] Films de super-héros
+marvel|Iron Man*3|Iron Man Ramin Djawadi 2008|iron man,djawadi
+marvel|Iron Man 2*2|Iron Man 2 AC/DC John Debney|iron man 2
+marvel|Iron Man 3*3|Iron Man 3 Brian Tyler|iron man 3,tyler
+marvel|Avengers*3|The Avengers Alan Silvestri 2012|avengers,silvestri
+marvel|Avengers : L'Ère d'Ultron*3|Avengers Age of Ultron Brian Tyler Danny Elfman|ultron
+marvel|Avengers : Infinity War*3|Avengers Infinity War Alan Silvestri|infinity war
+marvel|Avengers : Endgame*4|Avengers Endgame Alan Silvestri Portals|endgame,silvestri
+marvel|Captain America : First Avenger*3|Captain America The First Avenger Alan Silvestri|first avenger
+marvel|Captain America : Le Soldat de l'hiver*3|Captain America The Winter Soldier Henry Jackman|winter soldier,jackman
+marvel|Captain America : Civil War*2|Captain America Civil War Henry Jackman|civil war,jackman
+marvel|Thor*3|Thor Patrick Doyle 2011|=thor/thor (,doyle
+marvel|Thor : Le Monde des ténèbres*2|Thor The Dark World Brian Tyler|dark world,tyler
+marvel|Thor : Ragnarok*4|Thor Ragnarok Mark Mothersbaugh|ragnarok
+marvel|Black Panther*5|Black Panther soundtrack Ludwig Göransson Kendrick Lamar SZA|black panther,goransson/lamar
+marvel|Black Panther : Wakanda Forever*4|Wakanda Forever Rihanna Lift Me Up Ludwig Göransson|wakanda forever
+marvel|Les Gardiens de la Galaxie*8|Guardians of the Galaxy Awesome Mix Vol. 1 Blue Swede|guardians of the galaxy
+marvel|Les Gardiens de la Galaxie Vol. 2*6|Guardians of the Galaxy Vol. 2 Awesome Mix soundtrack|guardians of the galaxy, vol 2
+marvel|Doctor Strange*3|Doctor Strange Michael Giacchino|doctor strange,giacchino
+marvel|Ant-Man*3|Ant-Man Christophe Beck|ant-man,beck
+marvel|Captain Marvel*3|Captain Marvel Pinar Toprak|captain marvel,toprak
+marvel|Black Widow*3|Black Widow Lorne Balfe|black widow,balfe
+marvel|Shang-Chi et la Légende des dix anneaux*4|Shang-Chi and the Legend of the Ten Rings|shang-chi
+marvel|Les Éternels*3|Eternals Ramin Djawadi|eternals
+marvel|Les 4 Fantastiques : Premiers pas*3|The Fantastic Four First Steps Michael Giacchino|first steps,giacchino
+marvel|Deadpool*4|Deadpool soundtrack Junkie XL 2016|deadpool
+marvel|Deadpool 2*3|Deadpool 2 soundtrack Céline Dion Ashes|deadpool 2
+marvel|Deadpool & Wolverine*4|Deadpool & Wolverine soundtrack|deadpool & wolverine
+marvel|Blade*2|Blade 1998 soundtrack Mark Isham|=blade/blade (,isham/soundtrack
+marvel|WandaVision*5|WandaVision Kristen Anderson-Lopez Agatha All Along|wandavision
+marvel|Loki*4|Loki Natalie Holt|loki,holt
+marvel|Moon Knight*3|Moon Knight Hesham Nazih|moon knight
+marvel|Hawkeye*3|Hawkeye Rogers The Musical Christophe Beck|hawkeye
+marvel|Agatha All Along*3|Agatha All Along The Ballad of the Witches' Road|agatha all along
+spider|Spider-Man (2002)*4|Spider-Man 2002 Danny Elfman main title|spider-man,elfman
+spider|Spider-Man 2*3|Spider-Man 2 Danny Elfman 2004|spider-man 2,elfman
+spider|Spider-Man 3*3|Spider-Man 3 soundtrack Snow Patrol|spider-man 3
+spider|The Amazing Spider-Man*3|The Amazing Spider-Man James Horner|amazing spider-man,horner
+spider|The Amazing Spider-Man 2*4|The Amazing Spider-Man 2 Hans Zimmer Pharrell|amazing spider-man 2
+spider|Spider-Man : Homecoming*3|Spider-Man Homecoming Michael Giacchino|homecoming,giacchino
+spider|Spider-Man : Far from Home*3|Spider-Man Far from Home Michael Giacchino|far from home,giacchino
+spider|Spider-Man : No Way Home*4|Spider-Man No Way Home Michael Giacchino|no way home,giacchino
+spider|Spider-Man : New Generation*5|Spider-Man Into the Spider-Verse soundtrack Post Malone|into the spider-verse
+spider|Spider-Man : Across the Spider-Verse*5|Across the Spider-Verse Metro Boomin|across the spider
+spider|Venom*3|Venom Ludwig Göransson Eminem|=venom/venom (,goransson/eminem
+mutant|X-Men*2|X-Men Michael Kamen 2000|x-men,kamen
+mutant|X-Men 2*3|X2 X-Men United John Ottman|x2/x-men,ottman
+mutant|X-Men : L'Affrontement final*3|X-Men The Last Stand John Powell|last stand,powell
+mutant|X-Men : Le Commencement*4|X-Men First Class Henry Jackman|first class,jackman
+mutant|X-Men : Days of Future Past*3|X-Men Days of Future Past John Ottman|future past,ottman
+mutant|Logan*3|Logan Marco Beltrami|=logan/logan (,beltrami
+mutant|X-Men '97*2|X-Men '97 The Newton Brothers|x-men,newton
+dc|Batman (1989)*4|Batman Danny Elfman 1989|=batman/batman (,elfman
+dc|Batman, le défi*3|Batman Returns Danny Elfman|batman returns
+dc|Batman Forever*5|Batman Forever soundtrack Seal U2|batman forever
+dc|Batman Begins*3|Batman Begins Hans Zimmer James Newton Howard|batman begins
+dc|The Dark Knight : Le Chevalier noir*5|The Dark Knight Hans Zimmer James Newton Howard|dark knight,zimmer
+dc|The Dark Knight Rises*4|The Dark Knight Rises Hans Zimmer|dark knight rises
+dc|The Batman*4|The Batman Michael Giacchino 2022|batman,giacchino
+dc|Batman (1966)*2|Batman theme 1966 Neal Hefti|=batman,hefti
+dc|Joker*4|Joker Hildur Guðnadóttir|joker,gu
+dc|Joker : Folie à deux*4|Joker Folie à Deux Lady Gaga Harlequin|folie a deux
+dc|Superman (1978)*4|Superman John Williams 1978 theme|superman,williams
+dc|Superman (2025)*4|Superman 2025 John Murphy David Fleming|superman,murphy
+dc|Man of Steel*4|Man of Steel Hans Zimmer|man of steel,zimmer
+dc|Batman v Superman*3|Batman v Superman Dawn of Justice Hans Zimmer Junkie XL|batman v superman
+dc|Wonder Woman*3|Wonder Woman Rupert Gregson-Williams|wonder woman,gregson
+dc|Wonder Woman 1984*3|Wonder Woman 1984 Hans Zimmer|wonder woman 1984
+dc|Justice League*3|Justice League Danny Elfman|justice league
+dc|Aquaman*3|Aquaman Rupert Gregson-Williams|aquaman
+dc|Suicide Squad*6|Suicide Squad The Album Heathens Twenty One Pilots|suicide squad
+dc|The Suicide Squad*3|The Suicide Squad John Murphy 2021|suicide squad,murphy
+dc|Birds of Prey*4|Birds of Prey The Album Doja Cat|birds of prey
+dc|Shazam!*3|Shazam Benjamin Wallfisch|shazam,wallfisch
+dc|The Flash*3|The Flash Benjamin Wallfisch 2023|the flash,wallfisch
+dc|Black Adam*3|Black Adam Lorne Balfe|black adam
+dc|Watchmen : Les Gardiens*5|Watchmen soundtrack 2009 Tyler Bates|watchmen
+dc|Peacemaker*3|Peacemaker Do Ya Wanna Taste It Wig Wam|peacemaker/wanna taste it
+dc|Arrow*2|Arrow Blake Neely|=arrow/arrow (,neely
+dc|Smallville|Save Me Remy Zero|=save me,remy
+autre|Les Indestructibles*4|The Incredibles Michael Giacchino|incredibles,giacchino
+autre|Kick-Ass*4|Kick-Ass soundtrack 2010|kick-ass
+autre|Hellboy*3|Hellboy Marco Beltrami 2004|hellboy
+autre|The Crow*4|The Crow soundtrack 1994 The Cure Burn|the crow
+autre|Hancock*2|Hancock John Powell|hancock,powell
+autre|Le Frelon vert*2|The Green Hornet Al Hirt James Newton Howard|green hornet
+autre|The Mask*2|The Mask soundtrack Cuban Pete Jim Carrey|=the mask/cuban pete
+autre|Les Tortues Ninja*2|Teenage Mutant Ninja Turtles 1990 soundtrack|ninja turtles
+autre|The Boys*3|The Boys Christopher Lennertz|the boys,lennertz
+autre|Umbrella Academy*3|The Umbrella Academy Gerard Way Jeff Russo|umbrella academy
+autre|Les Nouveaux Héros*3|Big Hero 6 Henry Jackman Immortals|big hero 6
+
+[horreur] Films d'horreur & Halloween
+slasher|Halloween : La Nuit des masques*3|Halloween theme John Carpenter 1978|halloween,carpenter
+slasher|Halloween (2018)*3|Halloween 2018 John Carpenter Cody Carpenter Daniel Davies|halloween,davies
+slasher|Psychose*4|Psycho Bernard Herrmann|psycho,herrmann
+slasher|Scream*3|Scream Marco Beltrami Red Right Hand|scream,beltrami/cave
+slasher|Vendredi 13*3|Friday the 13th Harry Manfredini|friday the 13th
+slasher|Les Griffes de la nuit*3|A Nightmare on Elm Street Charles Bernstein|nightmare on elm
+slasher|Saw*3|Saw Charlie Clouser Hello Zepp|=saw/saw (/zepp,clouser
+slasher|Candyman*3|Candyman Philip Glass|candyman,glass
+slasher|Massacre à la tronçonneuse*2|The Texas Chainsaw Massacre Steve Jablonsky|chainsaw massacre
+slasher|Souviens-toi… l'été dernier*3|I Know What You Did Last Summer soundtrack 1997|last summer,soundtrack/debney
+slasher|American Psycho*3|American Psycho John Cale soundtrack|american psycho
+slasher|Terrifier*3|Terrifier Paul Wiley clown cafe|terrifier
+slasher|Happy Birthdead*2|Happy Death Day Bear McCreary|happy death day
+slasher|Pearl*3|Pearl Tyler Bates Tim Williams 2022|pearl,bates
+demon|L'Exorciste*3|Tubular Bells The Exorcist Mike Oldfield theme|exorcist/=tubular bells
+demon|La Malédiction*3|The Omen Ave Satani Jerry Goldsmith|omen/ave satani,goldsmith
+demon|Rosemary's Baby*3|Rosemary's Baby Krzysztof Komeda|rosemary
+demon|Poltergeist*3|Poltergeist Jerry Goldsmith Carol Anne|poltergeist
+demon|Amityville*2|The Amityville Horror Lalo Schifrin|amityville
+demon|Shining*3|The Shining Wendy Carlos Rachel Elkind|shining,carlos/elkind
+demon|Conjuring*4|The Conjuring Joseph Bishara|conjuring,bishara
+demon|Annabelle*2|Annabelle Joseph Bishara|annabelle
+demon|La Nonne*3|The Nun Abel Korzeniowski|the nun,korzeniowski
+demon|Insidious*3|Insidious Joseph Bishara|insidious
+demon|Sinister*2|Sinister Christopher Young|sinister,young
+demon|Hérédité*3|Hereditary Colin Stetson|hereditary
+demon|Midsommar*3|Midsommar Bobby Krlic|midsommar
+demon|The Witch*3|The Witch Mark Korven|the witch,korven
+demon|Suspiria*3|Suspiria Goblin|suspiria,goblin
+demon|Suspiria (2018)*3|Suspiria Thom Yorke|suspirium/suspiria,yorke
+demon|Ring*2|The Ring Hans Zimmer 2002|=the ring/the ring (,zimmer
+demon|The Grudge*2|The Grudge Christopher Young|grudge
+demon|Carrie au bal du diable*3|Carrie Pino Donaggio|carrie,donaggio
+demon|Evil Dead*2|Evil Dead Roque Baños|evil dead
+demon|Smile*3|Smile Cristobal Tapia de Veer 2022|smile,tapia
+demon|Drag Me to Hell*2|Drag Me to Hell Christopher Young|drag me to hell
+monstre|Les Dents de la mer*4|Jaws John Williams|jaws,williams
+monstre|Alien, le huitième passager*4|Alien Jerry Goldsmith 1979|alien,goldsmith
+monstre|Aliens, le retour*3|Aliens James Horner|aliens,horner
+monstre|The Thing*3|The Thing Ennio Morricone|the thing,morricone
+monstre|Predator*3|Predator Alan Silvestri|predator,silvestri
+monstre|Ça*4|It Benjamin Wallfisch Pennywise 2017|=it/it (,wallfisch
+monstre|Sans un bruit*3|A Quiet Place Marco Beltrami|quiet place
+monstre|Get Out*3|Get Out Michael Abels Sikiliza|get out,abels
+monstre|Us*3|Us Michael Abels Anthem|=us/us (,abels
+monstre|Nope*3|Nope Michael Abels|nope,abels
+monstre|It Follows*4|It Follows Disasterpeace|follows,disasterpeace
+monstre|Fog*3|The Fog John Carpenter|the fog,carpenter
+monstre|Christine*3|Christine John Carpenter|christine,carpenter
+monstre|The Substance*3|The Substance Raffertie|substance,raffertie
+monstre|M3GAN*2|M3GAN Anthony Willis|m3gan
+monstre|La Mouche*3|The Fly Howard Shore|the fly,shore
+monstre|Hellraiser*3|Hellraiser Christopher Young|hellraiser
+monstre|King Kong*3|King Kong James Newton Howard 2005|king kong,howard
+vampire|Dracula (1992)*4|Bram Stoker's Dracula Wojciech Kilar|dracula,kilar
+vampire|Entretien avec un vampire*4|Interview with the Vampire Elliot Goldenthal|vampire,goldenthal
+vampire|Nosferatu*3|Nosferatu Robin Carolan|nosferatu
+vampire|Sinners*5|Sinners soundtrack Ludwig Göransson 2025|sinners
+vampire|Twilight*5|Twilight soundtrack Muse Paramore Carter Burwell|twilight
+vampire|Génération perdue*4|The Lost Boys soundtrack Cry Little Sister|lost boys
+vampire|Van Helsing*3|Van Helsing Alan Silvestri|van helsing
+vampire|Underworld*2|Underworld Paul Haslinger|underworld,haslinger
+vampire|Buffy contre les vampires*4|Buffy the Vampire Slayer Once More with Feeling|buffy
+vampire|Morse (Let the Right One In)*3|Let the Right One In Johan Söderqvist|right one in
+zombie|28 jours plus tard*3|28 Days Later John Murphy In the House In a Heartbeat|28 days/heartbeat,murphy
+zombie|28 ans plus tard*3|28 Years Later Young Fathers|28 years
+zombie|The Walking Dead*3|The Walking Dead theme Bear McCreary|walking dead,mccreary/soundtrack
+zombie|Resident Evil*3|Resident Evil Marilyn Manson Marco Beltrami|resident evil
+zombie|World War Z*3|World War Z Marco Beltrami|world war z
+zombie|Zombie*3|Dawn of the Dead Goblin Zombi|zombi,goblin
+zombie|The Last of Us*4|The Last of Us Gustavo Santaolalla|last of us,santaolalla
+fun|S.O.S. Fantômes*4|Ghostbusters Ray Parker Jr. 1984 soundtrack|ghostbusters
+fun|Beetlejuice*4|Beetlejuice Danny Elfman Harry Belafonte Day-O|beetlejuice
+fun|Beetlejuice Beetlejuice*3|Beetlejuice Beetlejuice Danny Elfman 2024|beetlejuice beetlejuice
+fun|La Famille Addams*3|The Addams Family theme Vic Mizzy|addams
+fun|Mercredi*4|Wednesday Danny Elfman Chris Bacon Paint It Black|wednesday,elfman/bacon
+fun|Gremlins*3|Gremlins Jerry Goldsmith|gremlins
+fun|Hocus Pocus*3|Hocus Pocus I Put a Spell on You Bette Midler|hocus pocus/spell on you,midler/debney
+fun|Sleepy Hollow*3|Sleepy Hollow Danny Elfman|sleepy hollow
+fun|Edward aux mains d'argent*4|Edward Scissorhands Danny Elfman|edward scissor
+fun|L'Étrange Noël de monsieur Jack*5|The Nightmare Before Christmas Danny Elfman This Is Halloween|nightmare before christmas
+fun|Les Noces funèbres*3|Corpse Bride Danny Elfman|corpse bride
+fun|The Rocky Horror Picture Show*5|The Rocky Horror Picture Show Time Warp|rocky horror
+fun|Thriller (Michael Jackson)|Thriller Michael Jackson|=thriller,michael jackson
+fun|Stranger Things*4|Stranger Things Kyle Dixon Michael Stein|stranger things,dixon
+fun|Scary Movie*2|Scary Movie soundtrack 2000|scary movie
+fun|Coraline*3|Coraline Bruno Coulais|coraline,coulais
+fun|Les Sorcières d'Eastwick*2|The Witches of Eastwick John Williams|eastwick
+esprit|Le Silence des agneaux*3|The Silence of the Lambs Howard Shore|silence of the lambs
+esprit|Sixième Sens*3|The Sixth Sense James Newton Howard|sixth sense
+esprit|Les Autres*3|The Others Alejandro Amenábar|the others,amenabar
+esprit|Le Village*3|The Village James Newton Howard Hilary Hahn|the village,howard
+esprit|Signes*3|Signs James Newton Howard|signs,howard
+esprit|Black Swan*3|Black Swan Clint Mansell|black swan,mansell
+esprit|Donnie Darko*3|Donnie Darko Michael Andrews Mad World|donnie darko/mad world,andrews/jules
+esprit|American Horror Story*2|American Horror Story theme|american horror story
+esprit|X-Files*3|The X-Files theme Mark Snow|x-files,snow
+esprit|Twin Peaks*3|Twin Peaks theme Angelo Badalamenti|twin peaks,badalamenti
+esprit|Crimson Peak*3|Crimson Peak Fernando Velázquez|crimson peak
+esprit|L'Orphelinat*3|El orfanato Fernando Velázquez|orfanato/orphanage
+esprit|Split*2|Split West Dylan Thordson|=split/split (,thordson
