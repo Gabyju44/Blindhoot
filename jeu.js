@@ -12,24 +12,40 @@ const nb=n=>n.toLocaleString("fr-FR");
 const MAX=40,PRET=3500,SUITE=9000;
 
 /* ---------- Règles (tournent sur l'ordi de l'owner) ---------- */
-const newGame=code=>({code,v:1,at:Date.now(),seq:1,phase:"lobby",players:[],round:0,queue:[],votes:{},set:{themes:["80"],n:10,dur:20,auto:true,fond:true,...load("bl-set")}});
+const newGame=code=>({code,v:1,at:Date.now(),seq:1,phase:"lobby",players:[],round:0,queue:[],votes:{},set:{themes:["80"],n:10,dur:20,auto:true,fond:true,niv:2,...load("bl-set")}});
 /* Un film ou une série peut avoir plusieurs extraits : chacun compte, mais le tirage ne reprend une œuvre qu'une fois toutes les autres passées */
 const dispo=set=>new Set(set.themes.flatMap(k=>THEMES[k].l.map(s=>s[1]+s[2]))).size;
 const total=set=>Math.min(set.n,dispo(set));
 
+/* Difficulté : 1 = réponses bien différentes et extraits les plus connus, 2 = réponses pièges,
+   3 = pièges les plus proches, sans le nom de l'artiste, et extraits moins connus des films et séries */
+const NIVEAUX=[[1,"Facile","Des réponses bien différentes et les extraits les plus connus."],[2,"Normal","Des réponses qui se ressemblent, pour te piéger."],[3,"Difficile","Les pièges les plus proches, sans le nom de l'artiste, et des extraits moins connus pour les films, séries et dessins animés."]];
+const niveau=set=>NIVEAUX.find(x=>x[0]===set.niv)||NIVEAUX[1];
+const nu=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/^(les?|la|the|l')\s*/,"").replace(/[^a-z0-9]/g,"");
+/* Facile : même thème, mais ni un piège prévu, ni le même artiste, ni la même saga ; pour les œuvres, un autre genre d'abord */
+function loin(k,s){
+ const non=new Set((s[7]||[]).flat().map(x=>x.split("|")[0])),arts=new Set([s[2]]),debuts=new Set([nu(s[1]).slice(0,6)]),out=[],l=mix(THEMES[k].l);
+ for(const x of[...l.filter(x=>s[6]?x[3]===s[3]:x[3]!==s[3]),...l]){if(out.length===3)break;const d=nu(x[1]).slice(0,6);
+  if(!non.has(x[1])&&!arts.has(x[2])&&!debuts.has(d)){arts.add(x[2]);debuts.add(d);out.push([x[1],x[6]?x[2]:""])}}
+ return out}
+
 /* Trois mauvaises réponses qui ressemblent à la bonne : un des jeux de pièges préparés pour cette chanson, tiré au hasard */
-function propositions(k,s){
- const lib=x=>[x[1],x[6]?x[2]:""],vu=new Set([s[1]]),out=[],pieges=mix(s[7]||[]).slice(0,1).flatMap(g=>mix(g).map(x=>x.split("|")));
+function propositions(k,s,niv=2){
+ const lib=x=>[x[1],x[6]&&niv<3?x[2]:""],vu=new Set([s[1]]),out=[],jeux=s[7]||[],pieges=niv===1?loin(k,s):(niv===3?jeux:mix(jeux)).slice(0,1).flatMap(g=>(niv===3?g:mix(g)).map(x=>x.split("|"))).map(([t,a])=>[t,niv<3?a:""]);
  for(const[t,a=""]of[...pieges,...mix(THEMES[k].l.filter(x=>x[3]===s[3])).map(lib),...mix(THEMES[k].l).map(lib)]){if(out.length===3)break;if(!vu.has(t)){vu.add(t);out.push([t,a])}}
  const o=mix([lib(s),...out]);return{o,ok:o.findIndex(x=>x[0]===s[1])}}
 
 /* Tire les chansons en alternant les thèmes ; celles déjà passées sur cet ordi reviennent en dernier */
 function tirage(set){
- const vu=load("bl-vu")||[],pile=mix(set.themes).map(k=>mix(THEMES[k].l).sort((a,b)=>vu.indexOf(a[0])-vu.indexOf(b[0])).map(s=>[k,s]));
+ const vu=load("bl-vu")||[],pile=mix(set.themes).map(k=>{
+  /* Le premier extrait d'une œuvre est le plus connu : d'abord en facile, en dernier en difficile */
+  const l=THEMES[k].l,un=new Map;for(const s of l)if(!s[6]&&!un.has(s[1]))un.set(s[1],s);
+  const apres=s=>s[6]||set.niv===2?0:set.niv===3?+(un.get(s[1])===s):+(un.get(s[1])!==s),deja=s=>+vu.includes(s[0]);
+  return mix(l).sort((a,b)=>deja(a)-deja(b)||apres(a)-apres(b)||vu.indexOf(a[0])-vu.indexOf(b[0])).map(s=>[k,s])});
  const q=[],pris=new Set,reste=pile.map(()=>[]),n=total(set);
  for(const[tas,cle]of[[pile,s=>s[1]+(s[6]?s[2]:"")],[reste,s=>s[1]+s[2]]])
   while(q.length<n&&tas.some(p=>p.length))for(const[i,p]of tas.entries()){if(q.length>=n)break;
-   while(p.length){const[k,s]=p.shift(),c=cle(s);if(!pris.has(c)){pris.add(c).add(s[1]+s[2]);q.push({k,s,...propositions(k,s)});break}if(tas===pile)reste[i].push([k,s])}}
+   while(p.length){const[k,s]=p.shift(),c=cle(s);if(!pris.has(c)){pris.add(c).add(s[1]+s[2]);q.push({k,s,...propositions(k,s,set.niv)});break}if(tas===pile)reste[i].push([k,s])}}
  return mix(q)}
 
 const points=(t,dur)=>Math.round(1000*(1-Math.min(1,Math.max(0,t/dur))/2)); // 1000 tout de suite, 500 à la dernière seconde
@@ -156,7 +172,7 @@ async function lancer(){
   const deja=new Set(G.queue.map(q=>q.s[1])),x=mix(G.set.themes.flatMap(k=>THEMES[k].l.map(s=>({k,s})))).find(x=>!deja.has(x.s[1]));
   rate=(rate||0)+1;
   if(!x||rate>4){rate=0;G.phase="lobby";err="Les extraits ne se chargent pas. Vérifie la connexion de l'ordi puis relance.";screen="game";return commit()}
-  G.queue[G.round]={...x,...propositions(x.k,x.s)};return lancer()}
+  G.queue[G.round]={...x,...propositions(x.k,x.s,G.set.niv)};return lancer()}
  rate=0;await t;if(my!==tour||!G)return;
  taire();try{son.currentTime=0;await son.play()}catch{if(my===tour){bloque=true;render()}return}
  if(my===tour)jouer()}
@@ -233,6 +249,7 @@ setup(){const s=G.set,d=dispo(s),tous=toutes(s);
  ${rayons().map(([n,l])=>`<h3>${n}</h3><div class="themes${tri?" tri":""}">${l.map(k=>{const t=THEMES[k],x=`<b>${esc(t.n)}</b><small>${t.l.length} chansons</small>`;return tri?btn("enlever",x,"",k,`aria-label="Retirer ${esc(t.n)}"`):btn("theme",x,s.themes.includes(k)?"sel":"",k,`aria-pressed="${s.themes.includes(k)}"`)}).join("")}</div>`).join("")}</section>
  <section class="col cote"><h2>Combien de chansons ?</h2><div class="nombre">${btn("moins","−","",1,`aria-label="Une chanson de moins" ${s.n<=1?"disabled":""}`)}<output>${s.n}</output>${btn("plus","+","",1,`aria-label="Une chanson de plus" ${s.n>=100?"disabled":""}`)}</div>
  <div class="puces">${[5,10,15,20,30].map(n=>btn("n",n,s.n===n?"sel":"",n)).join("")}</div>${d&&d<s.n?`<p>Il y a ${pl(d,"chanson")} dans ta sélection : la partie en aura ${d}.</p>`:""}
+ <h3>Difficulté</h3><div class="puces">${NIVEAUX.map(([v,l])=>btn("niv",l,niveau(s)[0]===v?"sel":"",v,`aria-pressed="${niveau(s)[0]===v}"`)).join("")}</div><p>${niveau(s)[2]}</p>
  <h3>Temps pour répondre</h3><div class="puces">${[10,15,20,30].map(n=>btn("dur",n+" s",s.dur===n?"sel":"",n)).join("")}</div>
  <h3>Chanson suivante</h3><div class="puces">${btn("auto","Toute seule",s.auto?"sel":"",1)}${btn("auto","Quand je clique",s.auto?"":"sel",0)}</div>
  <h3>Musique de fond</h3><div class="puces">${btn("fond","Top 50",s.fond===false?"":"sel",1)}${btn("fond","Aucune",s.fond===false?"sel":"",0)}</div>
@@ -252,7 +269,7 @@ atelier(){const mes=Object.entries(PERSO),haut=`<header><span class="marque">Bli
 lobby(){const n=G.players.length,s=G.set,local=/^(localhost|127\.|\[::1)/.test(location.hostname);
  return `${tete(listeThemes(s.themes.map(k=>THEMES[k].n)))}${alerte()}<div class="salon"><section class="invite"><div class="qr">${qr(url()+"#"+G.code)}</div><p>Scanne, ou va sur <b>${esc(url().replace(/^https?:\/\/|\/$/g,""))}</b> et tape</p><div class="code">${G.code}</div>${local?"<p><b>Adresse de test : les téléphones ne peuvent pas l'ouvrir.</b></p>":""}</section>
  <section class="col"><h2>${n?pl(n,"joueur")+(n>1?" prêts":" prêt"):"On attend les joueurs…"}</h2><div class="gens ${n>9?"serre":""}">${G.players.map(p=>btn("kick",`${av(p)}<b>${esc(p.name)}</b>`,"qui",p.id,`title="Retirer ${esc(p.name)}" aria-label="Retirer ${esc(p.name)}"`)).join("")}</div>
- <div class="bas"><p>${pl(total(s),"chanson")}, ${s.dur} s pour répondre${n?". Clique sur un joueur pour le retirer.":""}</p><div class="ligne">${btn("regler","Changer les réglages")}${btn("start","Lancer la partie","go","",n?"":"disabled")}</div></div></section></div>`},
+ <div class="bas"><p>Niveau ${niveau(s)[1].toLowerCase()}, ${pl(total(s),"chanson")}, ${s.dur} s pour répondre${n?". Clique sur un joueur pour le retirer.":""}</p><div class="ligne">${btn("regler","Changer les réglages")}${btn("start","Lancer la partie","go","",n?"":"disabled")}</div></div></section></div>`},
 ready(){return `${tete(chanson())}<div class="centre">${vinyle("",bloque?"":`<div class="chiffre" id="sec"></div>`)}${annonce(themeManche(G))}<h2>${bloque?"Le navigateur a bloqué le son":"Prêts à écouter ?"}</h2>${bloque?btn("son","Lancer la chanson","go"):""}</div>`},
 play(){const c=G.queue[G.round];return `${tete(chanson())}<div class="ecoute">${vinyle("",anneau+'<div class="chiffre" id="sec"></div>',"tourne")}<div class="ont"><h2>${c.k==="classique"?"Quel est ce morceau ?":c.s[6]||c.k==="comedie"||c.k==="enfants"?"Quelle est cette chanson ?":"D'où vient cette musique ?"}</h2><div class="petits" id="qui"></div>${btn("reveal","Révéler maintenant","mini")}</div><div class="votes" role="status"><p><b id="nb"></b><span id="nbt"></span></p><div class="tube"><i id="plein"></i></div><p><b id="reste"></b><span id="restet"></span></p></div></div>
  <div class="reps">${c.o.map((o,i)=>`<div class="rep r${i}">${forme(i)}<span><b>${esc(o[0])}</b>${o[1]?`<small>${esc(o[1])}</small>`:""}</span></div>`).join("")}</div>`},
@@ -352,7 +369,7 @@ trier(){tri=!tri;sur="";render()},enlever(k){if(visibles().length>1){sur=k;rende
 oui(){const k=sur;sur="";CACHES=[...CACHES,k];save("bl-caches",CACHES);regle(s=>s.themes=s.themes.filter(x=>x!==k))},
 remettre(k){CACHES=CACHES.filter(x=>x!==k);save("bl-caches",CACHES);regle(()=>{})},
 n(x){regle(s=>s.n=+x)},moins(){regle(s=>s.n=Math.max(1,s.n-1))},plus(){regle(s=>s.n=Math.min(100,s.n+1))},
-dur(x){regle(s=>s.dur=+x)},auto(x){regle(s=>s.auto=x==="1")},fond(x){regle(s=>s.fond=x==="1")},
+dur(x){regle(s=>s.dur=+x)},niv(x){regle(s=>s.niv=+x)},auto(x){regle(s=>s.auto=x==="1")},fond(x){regle(s=>s.fond=x==="1")},
 ouvrir(){err="";G.phase="lobby";screen="game";commit()},regler(){err="";G.phase="lobby";screen="setup";commit()},
 kick(x){sortir(+x)},start(){if(G.players.length&&G.set.themes.length){err="";demarrer()}},
 son(){taire();son.play().then(jouer).catch(()=>{})},reveal:reveler,next:suivante,pause(){fin=0;$("#auto")?.remove()},
