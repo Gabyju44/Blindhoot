@@ -36,7 +36,7 @@ Les chansons sans résultat sûr sont listées à la fin et laissées de côté.
 
 Les mauvaises réponses des thèmes musicaux sont calculées (même artiste, même genre, même époque, titre ressemblant).
 Celles des films, séries, jeux, dessins animés et comédies musicales s'écrivent dans `outils/pieges.txt`.
-Celles des films et séries par décennie, et des dessins animés par décennie ou « né en 1970 », sont calculées : œuvres du même genre et de la même décennie.
+Celles des films et séries par décennie, ainsi que des dessins animés, animes, super-héros, films d'horreur, musiques classiques et chansons pour enfants, sont calculées : œuvres du même genre et de la même décennie.
 `outils/refus.txt` écarte les morceaux qui portent le nom d'une œuvre sans en venir.
 
 ## Fichiers
