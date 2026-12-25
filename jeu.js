@@ -13,7 +13,8 @@ const MAX=40,PRET=3500,SUITE=9000;
 
 /* ---------- Règles (tournent sur l'ordi de l'owner) ---------- */
 const newGame=code=>({code,v:1,at:Date.now(),seq:1,phase:"lobby",players:[],round:0,queue:[],votes:{},set:{themes:["80"],n:10,dur:20,auto:true,fond:true,...load("bl-set")}});
-const dispo=set=>new Set(set.themes.flatMap(k=>THEMES[k].l.map(s=>s[1]+(s[6]?s[2]:"")))).size;
+/* Un film ou une série peut avoir plusieurs extraits : chacun compte, mais le tirage ne reprend une œuvre qu'une fois toutes les autres passées */
+const dispo=set=>new Set(set.themes.flatMap(k=>THEMES[k].l.map(s=>s[1]+s[2]))).size;
 const total=set=>Math.min(set.n,dispo(set));
 
 /* Trois mauvaises réponses qui ressemblent à la bonne : un des jeux de pièges préparés pour cette chanson, tiré au hasard */
@@ -25,9 +26,10 @@ function propositions(k,s){
 /* Tire les chansons en alternant les thèmes ; celles déjà passées sur cet ordi reviennent en dernier */
 function tirage(set){
  const vu=load("bl-vu")||[],pile=mix(set.themes).map(k=>mix(THEMES[k].l).sort((a,b)=>vu.indexOf(a[0])-vu.indexOf(b[0])).map(s=>[k,s]));
- const q=[],pris=new Set;
- while(q.length<total(set)&&pile.some(p=>p.length))for(const p of pile){if(q.length>=total(set))break;
-  while(p.length){const[k,s]=p.shift(),c=s[1]+(s[6]?s[2]:"");if(!pris.has(c)){pris.add(c);q.push({k,s,...propositions(k,s)});break}}}
+ const q=[],pris=new Set,reste=pile.map(()=>[]),n=total(set);
+ for(const[tas,cle]of[[pile,s=>s[1]+(s[6]?s[2]:"")],[reste,s=>s[1]+s[2]]])
+  while(q.length<n&&tas.some(p=>p.length))for(const[i,p]of tas.entries()){if(q.length>=n)break;
+   while(p.length){const[k,s]=p.shift(),c=cle(s);if(!pris.has(c)){pris.add(c).add(s[1]+s[2]);q.push({k,s,...propositions(k,s)});break}if(tas===pile)reste[i].push([k,s])}}
  return mix(q)}
 
 const points=(t,dur)=>Math.round(1000*(1-Math.min(1,Math.max(0,t/dur))/2)); // 1000 tout de suite, 500 à la dernière seconde
@@ -37,9 +39,10 @@ const classe=ps=>[...ps].sort((a,b)=>b.score-a.score||a.id-b.id);
 /* Le thème de la chanson en cours, quand la partie en mélange plusieurs */
 const themeManche=g=>g.set.themes.length>1&&["ready","play","reveal"].includes(g.phase)&&g.queue[g.round]?THEMES[g.queue[g.round].k].n:"";
 
+const toutes=set=>set.themes.length===visibles().length;
 /* Ce que voient les téléphones : la bonne réponse n'y est qu'à la révélation */
 function pub(g){
- const c=g.queue[g.round],s={v:g.v,at:Date.now(),phase:g.phase,round:g.round,total:g.queue.length||total(g.set),themes:g.set.themes.map(k=>THEMES[k].n),
+ const c=g.queue[g.round],s={v:g.v,at:Date.now(),phase:g.phase,round:g.round,total:g.queue.length||total(g.set),themes:toutes(g.set)?["Tous les thèmes"]:g.set.themes.map(k=>THEMES[k].n),
   dur:g.set.dur*1000,left:Math.max(0,fin-Date.now()),players:g.players.map(({id,name,av,score,serie})=>({id,name,av,score,serie}))};
  s.theme=themeManche(g);
  if(["play","reveal"].includes(g.phase)){s.o=c.o;s.voted=Object.keys(g.votes).map(Number)}
@@ -48,6 +51,11 @@ function pub(g){
 
 /* ---------- L'atelier : les thèmes créés par l'owner, gardés sur cet ordi ---------- */
 const PERSO=load("bl-themes")||{},MAXT=30;for(const[k,t]of Object.entries(PERSO))if(t?.l?.length)THEMES[k]=t;
+/* Les listes retirées de l'écran des réglages : cachées sur cet ordi, jamais effacées */
+let CACHES=(load("bl-caches")||[]).filter(k=>THEMES[k]),tri=false,sur="";
+const visibles=()=>Object.keys(THEMES).filter(k=>!CACHES.includes(k));
+const RAYONS=[["Époques","60 70 80 90 2000 2010 2020"],["Chansons françaises","fr60 fr70 fr80 fr90 fr2000 fr2010 fr2020 variete rockfr rap"],["Films","film f60 f70 f80 f90 f2000 f2010 f2020 comedie"],["Séries","serie s60 s70 s80 s90 s2000 s2010 s2020"],["Dessins animés et jeux","anime disney tele d60 d70 d80 d90 d2000 d2010 d2020 jeu"],["Styles","rock indie disco soul rapus electro country latino afro reggae kpop"],["Ambiances","fete ete slow duo bands noel eurovision"]].map(([n,l])=>[n,l.split(" ")]);
+const rayons=()=>{const v=visibles(),r=RAYONS.map(([n,l])=>[n,l.filter(k=>v.includes(k))]),mis=new Set(RAYONS.flatMap(x=>x[1])),a=v.filter(k=>!mis.has(k)),mes=a.filter(k=>PERSO[k]),autres=a.filter(k=>!PERSO[k]);return[["Mes thèmes",mes],...r,["Autres",autres]].filter(x=>x[1].length)};
 const EXEMPLES=["Rock français","Goldman, Balavoine et Cabrel","Chansons tristes","Rap US des années 2010 sans Drake","Génériques manga","Zouk"];
 let at={v:0,mode:"liste"},fab=0;
 const garderThemes=()=>{save("bl-themes",PERSO);return Object.keys(load("bl-themes")||{}).join()===Object.keys(PERSO).join()};
@@ -68,11 +76,12 @@ let G=null,S=null,moi=0,salon=null,run=0,fin=0,debut=0,pend=null,hostUp=true,err
 const ME=load("bl-me")||{},draft={name:ME.name||"",code:"",demande:"",nomt:""};
 if(!ME.sec)ME.sec=rid(16);if(!PELUCHES.ok(ME.av))ME.av=PELUCHES.hasard();save("bl-me",ME);
 const vue=new URLSearchParams(location.search).get("vue"); // ?vue=ordi ou ?vue=tel pour forcer l'affichage
-const TEL=vue?vue==="tel":/^#[A-Za-z0-9]{6}$/.test(location.hash)||matchMedia("(max-width:760px),(pointer:coarse) and (max-width:1100px)").matches;
+const TEL=window.TEL??(vue?vue==="tel":/^#[A-Za-z0-9]{6}$/.test(location.hash)||matchMedia("(max-width:760px),(pointer:coarse) and (max-width:1100px)").matches);
 const bar=t=>{$("#net").textContent=t};
 const statut=()=>bar(!salon?"":!salon.up?"Connexion perdue, on se reconnecte…":role==="player"&&!hostUp?"L'ordi de l'owner est déconnecté, on l'attend…":"");
 let lock;const awake=async()=>{try{if(role&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch{}};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){salon?.net.check(20e3);awake()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)reveil()});
+const reveil=()=>{salon?.sonde();awake()};for(const e of["online","pageshow","focus"])addEventListener(e,reveil);navigator.connection?.addEventListener?.("change",reveil);
 const secure=()=>{if(crypto.subtle)return true;role=null;screen="home";err="Le jeu a besoin d'une adresse en https://.";render();return false};
 
 /* ---------- Owner ---------- */
@@ -84,12 +93,13 @@ const adieu=(sec,m)=>salon.tx("/p/"+sec,JSON.stringify(m));
 async function host(resume){
  if(!secure())return;role="host";err="";screen="wait";render();const my=++run;
  const lettres=Object.keys(BROKERS);
- G=resume||newGame(lettres[essais%lettres.length]+rid(5));G.set.themes=G.set.themes.filter(k=>THEMES[k]);
+ G=resume||newGame(lettres[essais%lettres.length]+rid(5));G.set.themes=G.set.themes.filter(k=>THEMES[k]&&!CACHES.includes(k));tri=false;sur="";
  const d=await derive(G.code);if(my!==run)return;
  if(!resume)timer=setTimeout(()=>{run++;salon?.end();salon=G=null;role=null;if(++essais%lettres.length)host();else{screen="home";err="Impossible de joindre le relais de jeu. Vérifie ta connexion.";bar("");render()}},7000);
- salon=new Salon(BROKERS[G.code[0]],d,{subs:["/in"],will:["/host","0"],ondown:statut,
+ salon=new Salon(G.code[0],d,{subs:["/in","/state"], // il écoute son propre envoi pour savoir si le relais transmet
+  will:["/host","0"],ondown:statut,
   onup(){clearTimeout(timer);salon.clair("/host","1",true);statut();if(screen==="wait")screen=resume?"game":"setup";push();render()},
-  onmsg(t,x){let m;try{m=JSON.parse(x)}catch{return}if(!m||typeof m.sec!=="string"||!/^[A-Z0-9]{16}$/.test(m.sec))return;recu(m)}});
+  onmsg(t,x){if(t!=="/in")return;let m;try{m=JSON.parse(x)}catch{return}if(!m||typeof m.sec!=="string"||!/^[A-Z0-9]{16}$/.test(m.sec))return;recu(m)}});
  awake();if(resume&&["ready","play"].includes(G.phase)){screen="game";lancer()}}
 
 function recu(m){
@@ -117,7 +127,7 @@ function sortir(id){const p=G.players.find(q=>q.id===id);if(!p)return;adieu(p.se
 function demarrer(){G.queue=tirage(G.set);G.round=0;G.players.forEach(p=>{p.score=p.serie=0});save("bl-set",G.set);rangs={};lancer()}
 
 /* Le son : un seul lecteur, débloqué par le clic de l'owner */
-const son=new Audio;son.preload="auto";son.volume=(load("bl-vol")??80)/100;let bloque=false;
+const son=new Audio;son.preload="auto";son.loop=true;son.volume=(load("bl-vol")??80)/100;let bloque=false;
 const lien=s=>"https://audio-ssl.itunes.apple.com/itunes-assets/"+s[4];
 const charge=url=>new Promise((ok,ko)=>{const t=setTimeout(()=>f(ko),9000),f=g=>{clearTimeout(t);son.oncanplay=son.onerror=null;g()};son.oncanplay=()=>f(ok);son.onerror=()=>f(ko);son.src=url;son.load()});
 async function prepare(s){
@@ -126,13 +136,13 @@ async function prepare(s){
  /* L'extrait a peut-être changé d'adresse : on redemande à Apple */
  const r=await(await fetch("https://itunes.apple.com/lookup?country=FR&id="+s[0])).json(),u=r.results?.[0]?.previewUrl;
  if(!u)throw 0;await charge(u)}
-/* La musique de fond : le générique du Top 50, en boucle partout sauf pendant l'écoute. En pause, elle garde sa place. */
+/* La musique de fond : le générique du Top 50, en boucle partout sauf pendant qu'une chanson passe (écoute et réponse). En pause, elle garde sa place. */
 const fond=new Audio;fond.loop=true;fond.preload="auto";let monte=0,secours=false;
 const FOND="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/43/a3/55/43a35593-c8ca-1731-ed65-66af75fb9448/mzaf_13624185946191925591.plus.aac.p.m4a";
 fond.onerror=async()=>{if(secours)return;secours=true;try{const u=await ATELIER.extrait("d1673333267");if(u){fond.src=u;ambiance()}}catch{}}; // même titre chez Deezer
 const taire=()=>{monte=0;if(!fond.paused)fond.pause()};
 function ambiance(){
- if(role!=="host"||G&&(G.phase==="play"&&screen==="game"||G.set.fond===false))return taire();
+ if(role!=="host"||G&&(screen==="game"&&(G.phase==="play"||G.phase==="reveal"&&!son.paused)||G.set.fond===false))return taire();
  if(!fond.src)fond.src=FOND;if(fond.paused){dose();fond.play().catch(()=>{})}}
 /* Plus basse que les chansons, elle revient en douceur et s'efface au raccord de la boucle */
 function dose(){if(!fond.paused)monte=Math.min(1,monte+.08);const t=fond.currentTime,d=fond.duration||30;fond.volume=son.volume*.25*monte*Math.max(0,Math.min(1,(t+.1)/.6,(d-t)/.8))}
@@ -157,7 +167,7 @@ function reveler(){
  if(G.phase!=="play")return;const c=G.queue[G.round];
  rangs=Object.fromEntries(classe(G.players).map((p,i)=>[p.id,i]));
  for(const p of G.players){const v=G.votes[p.id];if(v&&v[0]===c.ok){v[2]=points(v[1],G.set.dur*1000);p.score+=v[2];p.serie++}else p.serie=0}
- G.phase="reveal";fin=Date.now()+SUITE;son.pause();commit()}
+ G.phase="reveal";fin=Date.now()+SUITE;commit()}
 function suivante(){if(G.phase!=="reveal")return;son.pause();if(G.round+1>=G.queue.length){G.phase="end";tour++;return commit()}G.round++;lancer()}
 function fermer(){tour++;son.pause();for(const p of G.players)salon.tx("/p/"+p.sec,JSON.stringify({non:"L'owner a fermé le salon."}));salon.tx("/state","",true);const s=salon;s.q.then(()=>s.clair("/host","",true));save("bl-host",null);quit()}
 
@@ -169,13 +179,14 @@ async function join(code){
  if(!secure())return;role="player";err="";S=null;moi=0;ME.code=code;save("bl-me",ME);screen="wait";render();
  const my=++run,d=await derive(code);if(my!==run)return;hostUp=true;joinT=Date.now();const p="/p/"+ME.sec;
  const hello=()=>salon.tx("/in",JSON.stringify({t:"join",sec:ME.sec,name:ME.name,av:ME.av}));
- salon=new Salon(BROKERS[code[0]],d,{subs:["/state","/host",p],ondown:statut,onup(){statut();hello()},
+ salon=new Salon(code[0],d,{subs:["/state","/host",p],ondown:statut,onup(){statut();hello()},
   onmsg(t,x){
    if(!x){if(t==="/state")quit("Le salon est fermé.");return}
    if(t==="/host"){hostUp=x==="1";statut();if(hostUp)hello();return}
    let m;try{m=JSON.parse(x)}catch{return}
    if(t===p){if(m.non)return quit(m.non);moi=m.id}
-   else if(Array.isArray(m.players)&&Date.now()-m.at<432e5){
+   else if(Array.isArray(m.players)&&Date.now()-m.at<1728e5){ // large : l'horloge d'un téléphone peut être déréglée
+    if(!hostUp&&m.at>(S?.at||0)&&S){hostUp=true;statut()}
     if(S&&m.v<S.v)return;
     if(!S||S.phase!==m.phase||S.round!==m.round){fin=1/0}
     fin=Math.min(fin,Date.now()+m.left);debut=fin-m.dur
@@ -183,7 +194,7 @@ async function join(code){
    if(S&&moi&&S.players.some(q=>q.id===moi)){if(pend&&(S.round!==pend.r||S.phase!=="play"||S.voted.includes(moi)))pend=null;
     if(S.phase==="reveal"&&vibre!==S.round){vibre=S.round;navigator.vibrate?.(S.votes[moi]?.[2]?[60,60,60]:200)}
     screen="game";render()}}});
- clearInterval(timer);timer=setInterval(()=>{if(!S||!moi){if(Date.now()-joinT>14e3)return quit("Aucun salon trouvé avec le code "+code+".");hello()}else if(pend)salon.tx("/in",pend.m)},2000);
+ clearInterval(timer);timer=setInterval(()=>{if(!S||!moi){if(Date.now()-joinT>25e3)return quit("Aucun salon trouvé avec le code "+code+".");hello()}else if(pend)salon.tx("/in",pend.m)},2000);
  awake()}
 let mon=null,vibre=-1,perso=false,onglet=0;
 function voter(x){if(pend||S.phase!=="play"||S.voted.includes(moi))return;
@@ -198,7 +209,7 @@ const NOMS_FORMES=["Étoile","Cœur","Éclair","Lune"];
 /* Les thèmes joués, en une ligne */
 const annonce=t=>t?`<p class="annonce"><small>Thème de la manche</small><b>${esc(t)}</b></p>`:"";
 const bandeau=(b,manche,tous)=>`<${b} class="theme${manche?" manche":""}">${esc(manche?"Thème : "+manche:listeThemes(tous))}</${b}>`;
-const listeThemes=l=>l.length===Object.keys(THEMES).length?"Tous les thèmes":l.length>4?l.slice(0,3).join(", ")+` et ${l.length-3} autres`:l.join(", ");
+const listeThemes=l=>role==="host"&&l.length>1&&toutes(G.set)?"Tous les thèmes":l.length>4?l.slice(0,3).join(", ")+` et ${l.length-3} autres`:l.join(", ");
 const forme=i=>`<svg class="f" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${FORMES[i]}</svg>`;
 const NOTE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 3.500v11.100A3.800 3.800 0 1 0 11.200 18V8.200l8-1.700v6.100a3.800 3.800 0 1 0 2.200 3.400V1z"/></svg>';
 const VISEUR='<svg class="f" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>';
@@ -217,15 +228,15 @@ home(){const r=load("bl-host"),ok=r&&r.code?.length===6&&Date.now()-r.at<432e5&&
  return `<div class="accueil"><div>${vinyle("avatars/couronne.webp","","tourne")}</div><div class="col"><h1>Blindhoot</h1><p class="gros">Lance les chansons ici, tes amis répondent sur leur téléphone. Le plus rapide prend la couronne.</p>${alerte()}
  ${btn("create","Créer un salon","go")}${ok?btn("rhost",`Reprendre le salon ${esc(r.code)}`):""}
  <p>Pour jouer, scanne le QR code du salon avec ton téléphone.</p></div></div>`},
-setup(){const s=G.set,d=dispo(s),tous=s.themes.length===Object.keys(THEMES).length;
- return `${tete("Nouveau salon")}<div class="reglage"><section class="col"><div class="ligne"><h2>Quels thèmes ?</h2><div class="ligne">${btn("atelier","Créer un thème","mini jaune")}${btn("tous",tous?"Tout décocher":"Tout mélanger","mini")}</div></div>
- <div class="themes">${Object.entries(THEMES).map(([k,t])=>btn("theme",`<b>${esc(t.n)}</b><small>${t.l.length} chansons</small>`,s.themes.includes(k)?"sel":"",k,`aria-pressed="${s.themes.includes(k)}"`)).join("")}</div></section>
+setup(){const s=G.set,d=dispo(s),tous=toutes(s);
+ return `${tete("Nouveau salon")}<div class="reglage"><section class="col"><div class="ligne"><h2>${tri?"Quelle liste retirer ?":"Quels thèmes ?"}</h2><div class="ligne">${tri?btn("trier","Terminé","mini jaune"):btn("atelier","Créer un thème","mini jaune")+btn("tous",tous?"Tout décocher":"Tout mélanger","mini")+btn("trier","Retirer des listes","mini")}</div></div>${tri?`<p>Clique sur une liste pour la retirer. Tu pourras la remettre quand tu veux.</p>${CACHES.length?`<h3>Listes retirées</h3><div class="puces">${CACHES.map(k=>btn("remettre","Remettre "+esc(THEMES[k].n),"",k)).join("")}</div>`:""}`:""}
+ ${rayons().map(([n,l])=>`<h3>${n}</h3><div class="themes${tri?" tri":""}">${l.map(k=>{const t=THEMES[k],x=`<b>${esc(t.n)}</b><small>${t.l.length} chansons</small>`;return tri?btn("enlever",x,"",k,`aria-label="Retirer ${esc(t.n)}"`):btn("theme",x,s.themes.includes(k)?"sel":"",k,`aria-pressed="${s.themes.includes(k)}"`)}).join("")}</div>`).join("")}</section>
  <section class="col cote"><h2>Combien de chansons ?</h2><div class="nombre">${btn("moins","−","",1,`aria-label="Une chanson de moins" ${s.n<=1?"disabled":""}`)}<output>${s.n}</output>${btn("plus","+","",1,`aria-label="Une chanson de plus" ${s.n>=100?"disabled":""}`)}</div>
  <div class="puces">${[5,10,15,20,30].map(n=>btn("n",n,s.n===n?"sel":"",n)).join("")}</div>${d&&d<s.n?`<p>Il y a ${pl(d,"chanson")} dans ta sélection : la partie en aura ${d}.</p>`:""}
  <h3>Temps pour répondre</h3><div class="puces">${[10,15,20,30].map(n=>btn("dur",n+" s",s.dur===n?"sel":"",n)).join("")}</div>
  <h3>Chanson suivante</h3><div class="puces">${btn("auto","Toute seule",s.auto?"sel":"",1)}${btn("auto","Quand je clique",s.auto?"":"sel",0)}</div>
  <h3>Musique de fond</h3><div class="puces">${btn("fond","Top 50",s.fond===false?"":"sel",1)}${btn("fond","Aucune",s.fond===false?"sel":"",0)}</div>
- ${btn("ouvrir",s.themes.length?"Ouvrir le salon":"Choisis un thème","go","",s.themes.length?"":"disabled")}</section></div>`},
+ ${btn("ouvrir",s.themes.length?"Ouvrir le salon":"Choisis un thème","go","",s.themes.length?"":"disabled")}</section></div>${sur?`<div class="voile"><div class="avis" role="alertdialog" aria-modal="true" aria-labelledby="avist"><h2 id="avist">Retirer « ${esc(THEMES[sur].n)} » ?</h2><p>Cette liste de ${THEMES[sur].l.length} chansons ne sera plus proposée sur cet ordi. Rien n'est effacé : tu pourras la remettre.</p><div class="ligne">${btn("garder","Non, la garder","go")}${btn("oui","Oui, la retirer","rouge")}</div></div></div>`:""}`},
 atelier(){const mes=Object.entries(PERSO),haut=`<header><span class="marque">Blindhoot</span><span class="ou">Mes thèmes</span><div>${btn("retour","Retour aux réglages","mini")}</div></header>`;
  if(at.mode==="cours")return `${haut}<div class="centre">${vinyle("","","tourne")}<h2 id="etape" role="status">${esc(at.etape)}</h2><div class="avance"><i id="avance" style="transform:scaleX(${at.part})"></i></div><p>« ${esc(at.phrase)} »</p>${btn("stopper","Annuler","txt")}</div>`;
  if(at.mode==="fini"||at.mode==="voir"){const neuf=at.mode==="fini",r=neuf?at.neuf:PERSO[at.k];
@@ -293,7 +304,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e;if(screen
 const install=()=>pose||!invite&&!ios?"":btn("install","Installer l'appli")+(aide?`<p class="alerte">Touche le bouton Partager de Safari, puis « Sur l'écran d'accueil ».</p>`:"");
 
 /* ---------- Affichage ---------- */
-let cle="";
+let cle="",dessin="";
 function render(){
  const hote=role==="host"||!role&&!TEL,E=hote?H:T,ph=hote?G?.phase:S?.phase;
  if(perso&&(role?ph!=="lobby":screen!=="home"))perso=false;
@@ -301,7 +312,9 @@ function render(){
  /* Pendant l'écoute, on ne redessine pas tout à chaque vote : le vinyle tourne sans à-coup */
  const k=screen==="game"&&["play","ready"].includes(ph)?[hote,ph,hote?G.round:S.round,bloque,quitte,hote||!!pend||S.voted?.includes(moi),hote?G.queue[G.round].s[0]:0].join():screen==="atelier"?"atelier"+at.v:"";
  if(!k||k!==cle){const a=document.activeElement,f=a?.id?"#"+a.id:a?.dataset?.a?`[data-a="${a.dataset.a}"][data-x="${a.dataset.x}"]`:"",y=scrollY;
-  app.innerHTML=screen==="wait"?attente():E[nom]();if(f)document.querySelector(f)?.focus({preventScroll:true});if(cle!==k||nom===vuAvant)scrollTo(0,nom===vuAvant?y:0)}
+  /* Un écran identique n'est pas redessiné : moins de travail pour les téléphones, et aucun toucher perdu */
+  const h=screen==="wait"?attente():E[nom]();
+  if(h!==dessin||nom!==vuAvant){app.innerHTML=dessin=h;if(f)document.querySelector(f)?.focus({preventScroll:true});if(cle!==k||nom===vuAvant)scrollTo(0,nom===vuAvant?y:0)}}
  cle=k;vuAvant=nom;
  if(hote&&ph==="play"&&screen==="game"){const n=Object.keys(G.votes).length;const m=G.players.length,r=m-n;$("#nb").textContent=n;$("#nbt").textContent=n>1?"ont voté":"a voté";$("#reste").textContent=r;$("#restet").textContent=r>1?"restants":"restant";$("#plein").style.transform=`scaleY(${m?n/m:0})`;const q=$("#qui");for(const p of G.players)if(G.votes[p.id]&&!q.querySelector(`[data-p="${p.id}"]`))q.insertAdjacentHTML("beforeend",`<span data-p="${p.id}">${av(p)}</span>`)}
  const att=!hote&&$("#att");if(att){const n=S.voted.length+(S.voted.includes(moi)?0:1),t=n>=S.players.length?"Tout le monde a répondu !":`${n} sur ${S.players.length} ${n>1?"ont":"a"} répondu`;if(att.textContent!==t)att.textContent=t}
@@ -316,7 +329,8 @@ function tic(){
   if(ph==="play"&&!r)reveler();
   else if(ph==="reveal"&&G.set.auto&&fin){const a=$("#dans");if(a)a.textContent=s;if(!r)suivante()}}}
 setInterval(tic,100);
-setInterval(()=>{if(role==="host"&&G&&screen==="game")push()},5000);
+setInterval(()=>{if(role==="host"&&G&&screen!=="wait")push()},3000);
+setInterval(()=>salon?.surveille(),1000);
 
 /* ---------- Actions ---------- */
 const regle=f=>{f(G.set);save("bl-set",G.set);commit(true)};
@@ -331,9 +345,12 @@ ajouter(){const neuf=at.mode==="fini",k=neuf?"p"+rid(8):at.k,n=nomLibre(clean(dr
  if(!neuf){PERSO[k].n=n;garderThemes();return atelier({mode:"liste",err:""})}
  PERSO[k]={n,l:at.neuf.l,note:at.neuf.note};if(!garderThemes()){delete PERSO[k];garderThemes();return atelier({err:"Il n'y a plus de place sur ce navigateur : supprime un ancien thème, puis réessaie."})}
  THEMES[k]=PERSO[k];draft.demande="";screen="setup";regle(s=>s.themes=[k])},
-oter(){if(!at.sur){atelier({sur:true});return}const k=at.k;delete PERSO[k];delete THEMES[k];garderThemes();G.queue=[];regle(s=>s.themes=s.themes.filter(x=>x!==k));atelier({mode:"liste",err:""})},
+oter(){if(!at.sur){atelier({sur:true});return}const k=at.k;CACHES=CACHES.filter(x=>x!==k);save("bl-caches",CACHES);delete PERSO[k];delete THEMES[k];garderThemes();G.queue=[];regle(s=>s.themes=s.themes.filter(x=>x!==k));atelier({mode:"liste",err:""})},
 theme(x){regle(s=>s.themes=s.themes.includes(x)?s.themes.filter(k=>k!==x):[...s.themes,x])},
-tous(){regle(s=>s.themes=s.themes.length===Object.keys(THEMES).length?[]:Object.keys(THEMES))},
+tous(){regle(s=>s.themes=toutes(s)?[]:visibles())},
+trier(){tri=!tri;sur="";render()},enlever(k){if(visibles().length>1){sur=k;render();$('[data-a="garder"]').focus()}},garder(){sur="";render()},
+oui(){const k=sur;sur="";CACHES=[...CACHES,k];save("bl-caches",CACHES);regle(s=>s.themes=s.themes.filter(x=>x!==k))},
+remettre(k){CACHES=CACHES.filter(x=>x!==k);save("bl-caches",CACHES);regle(()=>{})},
 n(x){regle(s=>s.n=+x)},moins(){regle(s=>s.n=Math.max(1,s.n-1))},plus(){regle(s=>s.n=Math.min(100,s.n+1))},
 dur(x){regle(s=>s.dur=+x)},auto(x){regle(s=>s.auto=x==="1")},fond(x){regle(s=>s.fond=x==="1")},
 ouvrir(){err="";G.phase="lobby";screen="game";commit()},regler(){err="";G.phase="lobby";screen="setup";commit()},
@@ -346,7 +363,7 @@ leave(){salon.tx("/in",JSON.stringify({t:"leave",sec:ME.sec}));quit()},annuler()
 install(){if(invite){invite.prompt();invite=null}else aide=true;render()},scan(){scanner()}};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.x)});
 app.addEventListener("input",e=>{const t=e.target;if(t.id==="vol"){son.volume=t.value/100;save("bl-vol",+t.value)}else if(t.id in draft)draft[t.id]=t.value});
-app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("#name,#code")){e.target.blur();if(e.target.id==="code"||draft.code)A.join()}});
+app.addEventListener("keydown",e=>{if(e.key==="Escape"&&sur)return A.garder();if(e.key==="Enter"&&e.target.matches("#name,#code")){e.target.blur();if(e.target.id==="code"||draft.code)A.join()}});
 
 /* Scanner : caméra arrière, lecteur du téléphone s'il existe, sinon jsQR (iPhone) */
 const boite=$("#scan"),oeil=boite.querySelector("video"),dit=t=>{boite.querySelector("p").textContent=t};let flux=null,vise=0;

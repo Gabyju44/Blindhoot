@@ -19,7 +19,11 @@ Puis http://localhost:8123. Les téléphones ne peuvent pas ouvrir cette adresse
 ## Créer un thème depuis le jeu
 
 Sur l'ordi, dans les réglages du salon : « Créer un thème ». On décrit ce qu'on veut écouter ; `atelier.js` cherche les chansons
-dans le catalogue public de Deezer (au moins 50) et prépare les réponses pièges. Ces thèmes restent dans le navigateur de l'ordi.
+dans le catalogue public de Deezer (au moins 100) et prépare les réponses pièges. Ces thèmes restent dans le navigateur de l'ordi.
+
+## Retirer une liste
+
+Même écran, « Retirer des listes » : cliquer sur une liste, puis confirmer. Rien n'est effacé, la liste est seulement masquée sur cet ordi et peut être remise.
 
 ## Ajouter des chansons ou un thème pour tout le monde
 
@@ -32,12 +36,14 @@ Les chansons sans résultat sûr sont listées à la fin et laissées de côté.
 
 Les mauvaises réponses des thèmes musicaux sont calculées (même artiste, même genre, même époque, titre ressemblant).
 Celles des films, séries, jeux, dessins animés et comédies musicales s'écrivent dans `outils/pieges.txt`.
+Celles des films et séries par décennie, et des dessins animés par décennie ou « né en 1970 », sont calculées : œuvres du même genre et de la même décennie.
+`outils/refus.txt` écarte les morceaux qui portent le nom d'une œuvre sans en venir.
 
 ## Fichiers
 
 - `jeu.js` : règles, écrans de l'ordi et du téléphone
 - `peluches.js` : avatars peluche (animaux, couleurs, regards, accessoires)
-- `reseau.js` : relais MQTT chiffré, repris de Rank Lord
+- `reseau.js` : relais MQTT chiffrés, deux à la fois : si l'un tombe ou devient muet, l'autre continue
 - `chansons.js` : catalogue généré
 - `atelier.js` : thèmes créés depuis le jeu, à partir d'une phrase
 - `style.css`, `index.html`, `manifest.webmanifest`, `sw.js` : page et appli installable

@@ -2,7 +2,7 @@
    Même format que chansons.js : [id, titre, artiste, groupe, extrait, pochette, 1, jeux de pièges]
    Les adresses d'extraits de Deezer expirent : on garde l'id, et le jeu redemande l'adresse au moment de jouer. */
 const ATELIER=(()=>{
-const MIN=50,CIBLE=60,MAXI=100;
+const MIN=100,CIBLE=110,MAXI=150;
 class Souci extends Error{}
 
 /* ---------- Deezer (JSONP : son API n'autorise pas fetch depuis une page) ---------- */
@@ -108,7 +108,7 @@ async function parPlaylists(d,avance){
   /* Demande trop précise : on retire un mot à la fois */
   if(d.garde.length>2)for(let i=0;i<d.garde.length&&autres.length<12;i++)autres.push(...await playlists(d.garde.filter((_,j)=>j!==i)));
   pl.push(...autres.filter(p=>!deja.has(p.id)&&deja.add(p.id)).map(p=>({...p,s:p.s*.6})))}
- pl=pl.slice(0,20);if(!pl.length)return[];
+ pl=pl.slice(0,25);if(!pl.length)return[];
  const lots=await chacun(pl,async p=>{const l=((await dz(`playlist/${p.id}/tracks?limit=200`)).data||[]).map(net).filter(Boolean),vu=new Set;
   /* Une chanson répétée dans la même playlist ne compte qu'une fois */
   return l.filter(s=>{const k=coeur(s.t)+s.aid;return!vu.has(k)&&vu.add(k)}).map(s=>({...s,c:p.s}))},avance);
@@ -157,7 +157,7 @@ async function creer(phrase,dire=()=>{},vit=()=>true){
   const l=(await parArtistes(arts,d.sauf)).sort((a,b)=>b.r-a.r);choix=choisir(l,d.n,Math.ceil(d.n/arts.length));
   if(choix.length<MIN){ // pas assez de chansons : on complète avec des artistes proches
    const eus=choix.length,pr=(await chacun(arts,async a=>(await dz(`artist/${a.id}/related?limit=12`)).data||[])).flat().slice(0,16);
-   const sup=tasser((await chacun(pr,a=>tete(a.id,25))).flat(),d.sauf).sort((a,b)=>b.r-a.r),ids=new Set(choix.map(s=>coeur(s.t)));
+   const sup=tasser((await chacun(pr,a=>tete(a.id,40))).flat(),d.sauf).sort((a,b)=>b.r-a.r),ids=new Set(choix.map(s=>coeur(s.t)));
    choix.push(...choisir(sup.filter(s=>!ids.has(coeur(s.t))),d.n-choix.length,4));entreEux=false;
    note=`Il n'y a que ${eus} chansons avec extrait pour ${arts.map(a=>a.name).join(", ")} : j'ai complété avec des artistes proches.`}
  }else{
@@ -167,8 +167,8 @@ async function creer(phrase,dire=()=>{},vit=()=>true){
   if(choix.length<MIN&&large.join()!==d.garde.join()){const deja=new Set(l.map(s=>coeur(s.t)+s.aid));l=[...l,...(await parPlaylists({...d,garde:large.join(" ").split(" ")},x=>etape("J'élargis la recherche",.35+x*.03))).filter(s=>!deja.has(coeur(s.t)+s.aid))];choix=choisir(l,d.n,4);
    if(choix.length>=MIN)note="Peu de chansons de cette année précise : j'ai élargi à la décennie."}
   if(choix.length&&choix.length<MIN){ // on complète avec les artistes les plus présents du thème
-   const f={};for(const s of l)f[s.aid]=(f[s.aid]||0)+s.c;const ids=Object.keys(f).sort((a,b)=>f[b]-f[a]).slice(0,20).map(Number);
-   const sup=(await chacun(ids,a=>tete(a,15))).flat(),k=new Set(l.map(s=>coeur(s.t)+s.aid));l=[...l,...tasser(sup,d.sauf).filter(s=>!k.has(coeur(s.t)+s.aid)).sort((a,b)=>b.r-a.r)];choix=choisir(l,d.n,4);
+   const f={};for(const s of l)f[s.aid]=(f[s.aid]||0)+s.c;const ids=Object.keys(f).sort((a,b)=>f[b]-f[a]).slice(0,40).map(Number);
+   const sup=(await chacun(ids,a=>tete(a,25))).flat(),k=new Set(l.map(s=>coeur(s.t)+s.aid));l=[...l,...tasser(sup,d.sauf).filter(s=>!k.has(coeur(s.t)+s.aid)).sort((a,b)=>b.r-a.r)];choix=choisir(l,d.n,4);
    note="Peu de chansons correspondent exactement : j'ai complété avec d'autres titres des mêmes artistes."}}
  if(choix.length<MIN)throw new Souci(choix.length?`Je n'ai trouvé que ${choix.length} chansons, il en faut ${MIN}. Essaie une demande plus large.`:"Je n'ai rien trouvé pour cette demande. Essaie avec moins de mots : un style, une époque ou un artiste.");
 

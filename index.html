@@ -16,10 +16,12 @@
 </head><body>
 <div id="net" role="status"></div><main id="app"></main>
 <dialog id="scan" aria-labelledby="scant"><h2 id="scant">Scanne le QR code</h2><div class="viseur"><video playsinline muted></video></div><p role="status"></p><button type="button">Fermer</button></dialog>
-<script src="qrcode.js"></script>
+<script>
+/* ?vue=ordi ou ?vue=tel force l'affichage. Un téléphone ne télécharge pas les listes de chansons : l'ordi lui envoie tout. */
+var TEL=(v=>v?v==="tel":/^#[A-Za-z0-9]{6}$/.test(location.hash)||matchMedia("(max-width:760px),(pointer:coarse) and (max-width:1100px)").matches)(new URLSearchParams(location.search).get("vue"));
+if(TEL)window.THEMES={};else for(const f of["qrcode","chansons","atelier"])document.write('<script src="'+f+'.js"><\/script>');
+</script>
 <script src="peluches.js"></script>
-<script src="chansons.js"></script>
 <script src="reseau.js"></script>
-<script src="atelier.js"></script>
 <script src="jeu.js"></script>
 </body></html>
