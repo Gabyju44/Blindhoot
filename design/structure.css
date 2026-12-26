@@ -53,7 +53,7 @@ label{font-weight:600;display:grid;gap:6px}
 
 /* ===== Ordi ===== */
 .ordi main{min-height:100%;padding:18px clamp(20px,3vw,48px) 28px;display:flex;flex-direction:column;gap:20px;font-size:18px}
-header{display:flex;align-items:center;gap:20px;min-height:48px}header>div{margin-left:auto;display:flex;align-items:center;gap:18px}
+header{display:flex;align-items:center;gap:20px;min-height:48px}header>div{margin-left:auto;display:flex;align-items:center;gap:18px}header>*,header>div>*{flex:none;white-space:nowrap}header>.theme{flex:0 1 auto;min-width:0;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow:clip;overflow-clip-margin:content-box}
 .marque{font-size:26px}.ou,.rappel{font-weight:600}.vol{display:flex;align-items:center;gap:10px}.vol input{width:120px;min-height:44px;padding:0;accent-color:var(--accent)}
 .accueil{flex:1;display:grid;grid-template-columns:auto minmax(0,520px);gap:clamp(32px,6vw,96px);align-items:center;justify-content:center;--t:min(42vw,64vh)}
 .accueil h1{font-size:clamp(60px,8vw,112px)}.accueil .col{gap:20px}.accueil button{justify-self:start}
