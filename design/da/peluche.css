@@ -1,0 +1,31 @@
+/* PELUCHE : tout est en feutrine cousue, comme les avatars */
+:root{color-scheme:light;
+ --titre:Sniglet,"Arial Rounded MT Bold",sans-serif;--corps:Nunito,system-ui,sans-serif;--gras-titre:800;
+ --fond:#ffb7cf;--clair:#4d1230;
+ --fonce:#fff4e6;--sur-fonce:#4d1230;
+ --accent:#d4234f;--sur-accent:#fff;--accent-ombre:#8f0f31;
+ --papier:#fff4e6;--encre:#4d1230;
+ --vif:#b3123c;--jauge:#d4234f;--gain:#b3123c;--gain-accent:#fff;
+ --c0:#ff9b78;--c1:#86cdf5;--c2:#ffd466;--c3:#b7e08a;
+ --fil:#4d123066;--ombre-tissu:0 3px 0 #0000001f,0 8px 16px #8f0f3126}
+body{background:radial-gradient(circle,#ffd3e1 0 9px,#fff0 10px) 0 0/72px 72px,radial-gradient(circle,#ffa2c0 0 9px,#fff0 10px) 36px 36px/72px 72px,var(--fond);font-weight:500}
+/* Les boutons sont des pièces de tissu avec leur couture */
+button,.rep,.invite,.carte,.table li,.patiente,.gagne,.perdu,.compte li,.avis,.titres{position:relative;box-shadow:var(--ombre-tissu);border-radius:22px}
+.mini{border-radius:18px}
+button::after,.rep::after,.invite::after,.carte::after,.patiente::after,.gagne::after,.perdu::after,.avis::after{content:"";position:absolute;inset:5px;border:2px dashed var(--fil);border-radius:inherit;border-radius:17px;pointer-events:none}
+button.go::after,button.sel::after,button.jaune::after,.gagne::after,button.rouge::after{border-color:#ffffffa6}
+button.go{box-shadow:0 5px 0 var(--accent-ombre),0 12px 18px #8f0f3140}
+button.txt,.mapeluche{box-shadow:none;border-radius:12px}button.txt::after,.mapeluche::after,.options button::after{display:none}
+.rep,.choix button{border-radius:30px}.rep::after,.choix button::after{inset:7px;border-width:3px;border-radius:23px}
+.invite{border-radius:38px}.invite::after{inset:9px;border-width:3px;border-radius:29px}
+.accueil h1,.hero h1{color:var(--accent);text-shadow:0 3px 0 #fff4e6,3px 0 0 #fff4e6,-3px 0 0 #fff4e6,0 -3px 0 #fff4e6,0 8px 0 #8f0f3133}
+/* Le disque devient un coussin rond */
+.disque{background:repeating-radial-gradient(#0000 0 15px,#ffffff70 16px 17px,#0000 18px 26px),radial-gradient(circle at 34% 28%,#ff7d9f,#d4234f 72%);box-shadow:inset 0 -14px 26px #8f0f3180,0 10px 22px #8f0f3150}
+.disque::before{content:"";position:absolute;inset:4%;border:4px dashed #ffffffb0;border-radius:50%}
+.rond{background:#fff4e6;color:var(--accent);box-shadow:0 0 0 5px #ffd466;z-index:1}.chiffre{color:var(--accent);z-index:2}
+.anneau circle{stroke:#fff4e6}.anneau #arc{stroke:#d4234f}
+.tube,.jauge,.avance{border:3px solid #fff4e6;background:#ffe0ea}.jauge{height:18px;border-radius:9px}
+.theme,.tel .theme{border-radius:20px;background:#fff4e6}.theme.manche{background:var(--accent)}
+.compte .non{opacity:.75}.pod i{border-radius:26px 26px 0 0;box-shadow:inset 0 0 0 5px #fff4e6}.p2 i{background:#86cdf5}.p3 i{background:#ffd466}
+.tel input,.atelier input,.atelier textarea{border:3px solid #fff;border-radius:20px}
+#scan{background:#ffb7cf}

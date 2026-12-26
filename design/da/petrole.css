@@ -1,0 +1,9 @@
+/* PÉTROLE : la direction artistique d'origine */
+:root{color-scheme:light;
+ --titre:"Lilita One",Outfit,sans-serif;--corps:Outfit,system-ui,sans-serif;
+ --fond:#0a6a6c;--clair:#fff;            /* le fond et le texte posé dessus */
+ --fonce:#064447;--sur-fonce:#fff;       /* boutons simples, panneaux */
+ --accent:#ffe04d;--sur-accent:#04262b;--accent-ombre:#c79a00; /* gros boutons, sélection */
+ --papier:#fff;--encre:#04262b;          /* cartes claires, champs, classement */
+ --vif:#ffe04d;--jauge:#fff;--gain:#0a6a6c; /* grand titre de manche, temps, points gagnés */
+ --c0:#ff8370;--c1:#62caff;--c2:#ffe04d;--c3:#dcb0ff} /* les quatre réponses */

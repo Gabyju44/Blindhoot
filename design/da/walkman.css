@@ -1,0 +1,42 @@
+/* WALKMAN : cassette, touches en plastique, étiquettes écrites au feutre */
+:root{color-scheme:dark;
+ --titre:"Permanent Marker","Comic Sans MS",cursive;--corps:Rubik,system-ui,sans-serif;
+ --fond:#2558c9;--clair:#fff;
+ --fonce:#122a63;--sur-fonce:#fff;
+ --accent:#ff7a1f;--sur-accent:#1a0d02;--accent-ombre:#a84300;
+ --papier:#fff;--encre:#101d3f;
+ --vif:#ffd35c;--jauge:#ff7a1f;--gain:#1d47a8;
+ --c0:#ff8f7a;--c1:#7fd6ff;--c2:#ffd84a;--c3:#b9e67d;
+ --lignes:repeating-linear-gradient(#0000 0 27px,#9db9ee 27px 28px)}
+/* Coque bleue métallisée, coupée d'une bande argent */
+body{background:linear-gradient(115deg,#ffffff1f,#fff0 30% 62%,#ffffff17) fixed,linear-gradient(#2e66de,#1c47aa) fixed}
+h1,h2{line-height:1.15}.marque{color:#ffd35c;transform:rotate(-2deg)}
+.accueil h1,.hero h1{color:#fff;transform:rotate(-3deg);transform-origin:0 50%}.hero h1{transform-origin:50% 50%}
+/* Touches du lecteur */
+button{border-radius:8px;background:linear-gradient(#24427f,#122a63);box-shadow:inset 0 1px 0 #ffffff59,0 4px 0 #0a1a40}
+button:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #ffffff33,0 1px 0 #0a1a40}
+button.go,button.sel,button.jaune{background:linear-gradient(#ff9442,#fb6c0c);color:var(--sur-accent)}button.go{box-shadow:inset 0 2px 0 #ffd0a6,0 6px 0 var(--accent-ombre)}button.sel,button.jaune{box-shadow:inset 0 3px 5px #7a2d0080}
+button.txt,.mapeluche{background:none;box-shadow:none}button.rouge{background:#d8344f}
+/* Étiquettes en papier ligné */
+.invite,.carte,.table li,.tel input,.atelier input,.atelier textarea{border-radius:6px}
+.invite{background:linear-gradient(#ff7a1f 0 12px,#ffd35c 12px 22px,#0000 22px),#fff;padding-top:42px;box-shadow:0 8px 0 #0a1a4066}
+.table li>b,.table strong,.table span{line-height:1.15}.carte{background:linear-gradient(#ff7a1f 0 8px,#0000 8px),var(--lignes),#fff;padding-top:22px}
+/* Le vinyle devient une cassette : la bande passe d'une bobine à l'autre pendant l'écoute */
+.vinyle .disque{inset:17% 0;border-radius:18px;background:linear-gradient(#ff7a1f,#ff7a1f) 50% 27%/84% 5% no-repeat,linear-gradient(#ffd35c,#ffd35c) 50% 33%/84% 5% no-repeat,linear-gradient(#fff,#fff) 50% 26%/84% 60% no-repeat,linear-gradient(#26314f,#141c33);box-shadow:inset 0 2px 0 #ffffff40,0 12px 0 #0a1a4055}
+.vinyle .disque{animation:none}
+.vinyle:not(.sol .vinyle) .disque{--g:calc(.62 + .38*var(--reste,.75));--e:calc(1.38 - .38*var(--reste,.75))}
+.disque::before,.disque::after{content:"";position:absolute;top:36%;width:27%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#141c33 0 8%,#fff 8% 16.600%,#141c33 16.600% 25%,#fff 25% 33.300%,#141c33 33.300% 41.600%,#fff 41.600% 50%,#141c33 50% 58.300%,#fff 58.300% 66.600%,#141c33 66.600% 75%,#fff 75% 83.300%,#141c33 83.300% 91.600%,#fff 91.600%) 50%/46% 46% no-repeat,radial-gradient(circle,#fff 0 34%,#4a2a18 35% 68%,#0000 69%)}
+.disque::before{left:15%;scale:var(--g,1)}.disque::after{right:15%;scale:var(--e,1)}
+.tourne .disque::before,.tourne .disque::after{animation:tour 3.6s linear infinite}
+.vinyle .rond{width:22%;margin-top:4%;border-radius:6px;background:#fff;color:#101d3f;aspect-ratio:1}
+.accueil .rond{visibility:visible}.anneau{display:none}.vinyle .chiffre{color:#101d3f;padding-top:3%;font-size:calc(var(--t,300px)*.17);font-family:var(--corps);font-weight:700;font-variant-numeric:tabular-nums}
+.sol .vinyle .disque{inset:4%;border-radius:8px;background:#141c33}.sol .disque::before,.sol .disque::after{display:none}.sol .vinyle .rond{width:92%;margin:0;border-radius:4px}.sol .rond svg{width:36%}
+.rep,.choix button{border-radius:10px;background:linear-gradient(#fff8,#fff0 40%),var(--c);box-shadow:inset 0 2px 0 #fff9,0 6px 0 #0a1a40}.choix button:active{transform:translateY(5px)}
+.compte li,.theme,.mienne{border-radius:6px}.theme.manche{background:#ffd35c;color:#101d3f}
+.patiente,.perdu,.gagne,.avis{border-radius:12px}.gagne{background:#ffd35c;color:#101d3f}
+.tube,.jauge,.avance{border-radius:4px;box-shadow:inset 0 2px 4px #0006}.tube i{background:repeating-linear-gradient(#0000 0 9px,#122a63 9px 12px),linear-gradient(#ff5a3c,#ffd35c 40%,#8fe06a)}
+.pod i{border-radius:6px 6px 0 0}.p1 i{background:#ff7a1f}.p2 i{background:#fff}.p3 i{background:#7fd6ff}#scan{background:#1c47aa;border-radius:12px}
+
+.vinyle:has(.chiffre) .rond{visibility:hidden}.vinyle:has(.chiffre) .disque::before{left:11%}.vinyle:has(.chiffre) .disque::after{right:11%}
+.vinyle .chiffre{inset:43% 37% 36%;padding:0;border-radius:6px;background:#101d3f;color:#ffd35c}
+:root{--gain-accent:#1a0d02}button.mini,.qui{border-radius:8px}

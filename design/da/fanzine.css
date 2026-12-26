@@ -1,0 +1,39 @@
+/* FANZINE : affiche de concert photocopiée, deux encres mal calées, papier découpé */
+:root{color-scheme:light;
+ --titre:Anton,Impact,sans-serif;--corps:Archivo,system-ui,sans-serif;
+ --fond:#fff;--clair:#111;
+ --fonce:#fff;--sur-fonce:#111;
+ --accent:#ff4a86;--sur-accent:#111;--accent-ombre:#111;
+ --papier:#fff;--encre:#111;
+ --vif:#111;--jauge:#ff4a86;--gain:#1b3fd1;--gain-accent:#111;
+ --c0:#ff7aa8;--c1:#6db4ff;--c2:#ffe500;--c3:#5fdc8c;
+ --trait:3px solid #111}
+/* Trame d'imprimerie : gros points roses et bleus */
+body{background:radial-gradient(circle at 100% 0,#fff0 0 30%,#fff 62%),radial-gradient(circle,#ff4a86 0 5px,#fff0 5.600px) 0 0/16px 16px,#fff}
+.tel{background:radial-gradient(circle at 100% 0,#fff0 0 22%,#fff 50%),radial-gradient(circle,#ff4a86 0 4px,#fff0 4.600px) 0 0/13px 13px,#fff}
+h1,h2,h3,.marque,.code,.points,.annonce b{text-transform:uppercase;letter-spacing:.01em}h1,h2{line-height:1.12}
+.accueil h1,.hero h1,.final h1,.milieu h1,.annonce b{text-shadow:.045em .045em 0 #ff4a86,-.035em -.02em 0 #6db4ff}
+.accueil h1{font-size:clamp(72px,10vw,142px)}
+button,.rep,.invite,.carte,.table li,.compte li,.theme,.patiente,.gagne,.perdu,.mienne,.avis,.titres,.alerte,.tel input,.atelier input,.atelier textarea,.viseur::after{border-radius:0;border:var(--trait)}
+button.go{font:400 23px var(--titre);text-transform:uppercase;letter-spacing:.03em;box-shadow:6px 6px 0 #111}button.go:active{transform:translate(5px,5px);box-shadow:1px 1px 0 #111}
+button.sel,button.jaune{background:#ffe500;color:#111}button.txt,.mapeluche{border:0;background:none}
+.themes button.sel{box-shadow:5px 5px 0 #111}
+.marque,h3{background:#111;color:#fff;padding:4px 10px;transform:rotate(-1.5deg);justify-self:start}
+/* Papiers scotchés un peu de travers */
+.invite{transform:rotate(-1.5deg);box-shadow:9px 9px 0 #6db4ff}.carte{transform:rotate(1.2deg);box-shadow:6px 6px 0 #111}
+.rep{box-shadow:6px 6px 0 #111}.rep b{font:400 1.12em/1.15 var(--titre);text-transform:uppercase}.reps{gap:20px;padding:0 8px 8px 0}
+.theme.manche{background:#111;color:#fff;transform:rotate(1deg)}.tel .theme.manche{transform:none}
+.disque{background:radial-gradient(circle,#111 0 42%,#fff0 42.500%),repeating-radial-gradient(#111 0 7px,#fff 7.500px 9px);border:4px solid #111;box-shadow:12px 10px 0 #6db4ff}
+.rond{background:#ff4a86;color:#111;border-radius:50%;border:4px solid #111}.vinyle .chiffre{color:#111}
+.anneau circle{stroke:#fff;stroke-width:5}.anneau #arc{stroke:#ff4a86}
+.tube,.jauge,.avance{border:var(--trait);border-radius:0;background:#fff}.jauge{height:20px}.tube i{background:#ff4a86}
+.compte .non{background:#fff;color:#111}.compte .non .f{opacity:.45}
+.table .moi,.e-reveal .table li:first-child{background:#ffe500}
+.perdu{background:#6db4ff}.gagne{background:#ffe500}.patiente{background:radial-gradient(circle,#ffd3e0 0 4px,#fff0 4.600px) 0 0/14px 14px,#fff}
+.pod i{border:var(--trait);border-bottom:0;border-radius:0}.p1 i{background:#ffe500}.p2 i{background:#6db4ff}.p3 i{background:#ff7aa8}
+.qr{border:0}.options i{border:var(--trait)}#scan{border:var(--trait);border-radius:0;background:#fff}button.rouge{background:#d11f35}
+
+.ou,.rappel,.vol,.ordi .votes,.haut{background:#fff;padding:4px 10px}.haut{border:var(--trait)}
+/* Les textes gardent un fond blanc quand ils passent sur la trame */
+.accueil p,.bas p,.pod b,.pod span,.fin span,.hero p,.note,.milieu>p,.milieu>h2,.tel label{background:#fff;padding:2px 8px}.gagne>p,.perdu>p,.patiente>p{background:none}
+.reglage .cote{background:#fff;border:var(--trait);padding:16px}button.mini,.qui{border-radius:0}.choix button{border-radius:0}

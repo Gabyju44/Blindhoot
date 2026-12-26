@@ -1,0 +1,35 @@
+/* SEVENTIES : pochette de disque 1974, arcs-en-ciel bruns et orange, lettres rebondies */
+:root{color-scheme:light;
+ --titre:Shrikhand,"Cooper Black",serif;--corps:Jost,system-ui,sans-serif;
+ --fond:#f5a623;--clair:#3f1606;
+ --fonce:#5b220c;--sur-fonce:#ffe9c4;
+ --accent:#c5340f;--sur-accent:#fff1d6;--accent-ombre:#7c1c04;
+ --papier:#ffefd2;--encre:#3f1606;
+ --vif:#8f2106;--jauge:#c5340f;--gain:#a82a0a;--gain-accent:#ffe9c4;
+ --c0:#ff8a5c;--c1:#7cc9b8;--c2:#ffdc73;--c3:#f3a9b5;
+ --arcs:#0000 0 34%,#ffefd2 34.200% 41%,#e8622a 41.200% 48%,#c5340f 48.200% 55%,#7c2a10 55.200% 62%,#0000 62.200%}
+/* Grands arcs dans les coins */
+body{background:radial-gradient(circle at 100% 100%,var(--arcs)) 100% 100%/min(78vh,60vw) min(78vh,60vw) no-repeat fixed,radial-gradient(circle at 0 0,var(--arcs)) 0 0/min(46vh,36vw) min(46vh,36vw) no-repeat fixed,#f5a623}
+.e-setup,.e-atelier,.e-perso{background:#f5a623}
+.e-play.ordi,.e-reveal.ordi,.e-lobby.ordi,.e-end.ordi{background:radial-gradient(circle at 100% 0,var(--arcs)) 100% 0/52vh 52vh no-repeat fixed,#f5a623}
+h1,h2,h3,.marque{letter-spacing:0;line-height:1.12}.accueil h1,.hero h1,.final h1{color:#c5340f;text-shadow:3px 3px 0 #ffefd2,6px 6px 0 #7c2a10}
+body{font-size:18px}
+button{border-radius:30px;padding-inline:22px}.themes button{border-radius:22px}
+button.go{border-radius:40px;box-shadow:0 0 0 4px #ffefd2,0 0 0 8px #7c2a10}button.go:active{box-shadow:0 0 0 4px #ffefd2,0 0 0 5px #7c2a10}
+.cote .go,.accueil .go,.tel .go{margin:8px}
+/* Sur les arcs, les textes ont leur propre carton */
+.ecoute .votes,.vol,.rappel{background:#ffefd2;border-radius:24px;padding:4px 14px}.ecoute .votes{padding:16px 10px;width:124px}
+.accueil .col{background:#ffefd2;border-radius:46px;padding:36px 40px}
+.tel .hero{background:#ffefd2;border-radius:40px;padding:20px 16px}
+.disque{background:repeating-radial-gradient(#0000 0 5px,#ffffff14 6px 7px),radial-gradient(circle,#3f1606 0 32%,#7c2a10 32.500% 42%,#c5340f 42.500% 50%,#e8622a 50.500% 58%,#3f1606 58.500%)}
+.rond{background:#ffdc73;color:#7c1c04}.vinyle .chiffre{color:#7c1c04}.anneau circle{stroke:#ffefd2;stroke-width:5}.anneau #arc{stroke:#c5340f}
+.rep,.choix button{border-radius:50px}.choix button:nth-child(1){border-radius:90px 24px 24px}.choix button:nth-child(2){border-radius:24px 90px 24px 24px}.choix button:nth-child(3){border-radius:24px 24px 24px 90px}.choix button:nth-child(4){border-radius:24px 24px 90px}
+.rep{border:5px solid #ffefd2;padding-inline:34px}.invite{border-radius:200px 200px 34px 34px;padding-top:74px}
+.table li{border-radius:30px;padding-right:22px}.carte{border-radius:30px}.patiente,.gagne,.perdu{border-radius:200px 200px 34px 34px;padding-top:44px}
+.gagne{background:#ffdc73;color:#3f1606}.gagne h1{color:#a82a0a}.theme,.tel .theme{border-radius:20px}
+.pod i{border-radius:90px 90px 0 0;padding-top:22px}.p1 i{background:#c5340f}.p2 i{background:#ffefd2}.p3 i{background:#7cc9b8}
+.tel input{border-radius:30px;padding-inline:22px}#scan{background:#f5a623;border-radius:40px}.annonce b{color:#8f2106}
+.jauge,.tube,.avance{background:#ffefd2}
+
+.tel{background:#f5a623}
+.accueil h1{font-size:clamp(50px,6vw,84px)}

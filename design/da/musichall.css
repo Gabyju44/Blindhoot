@@ -1,0 +1,64 @@
+/* MUSIC-HALL : rideau rouge, dorures et ampoules de loge */
+:root{color-scheme:dark;
+ --titre:Limelight,Georgia,serif;--corps:Poppins,system-ui,sans-serif;
+ --fond:#8c1022;--clair:#fff3d9;
+ --fonce:#4a0612;--sur-fonce:#fff3d9;
+ --accent:#ffc94a;--sur-accent:#3a0610;--accent-ombre:#a86a00;
+ --papier:#fff3d9;--encre:#3a0610;
+ --vif:#ffd978;--jauge:#ffc94a;--gain:#8c1022;
+ --c0:#ff9a5c;--c1:#7fd0e8;--c2:#ffd65c;--c3:#a9dba0;
+ --ampoules:radial-gradient(circle,#fffbe6 0 2.500px,#ffc94a 3.500px 4.500px,#ffc94a00 8px)}
+/* Rideau plissé, poursuite et plancher de scène */
+body{background:radial-gradient(ellipse 60% 75% at 50% 34%,#ffdf9a3d,#ffdf9a00 70%),linear-gradient(#2a020a99,#2a020a00 22% 70%,#2a020aa6),url(musichall/rideau.webp) 50% 0/auto 100% repeat-x,#6d0b1a;background-attachment:fixed}
+h1,h2,.marque{letter-spacing:.01em}.accueil h1,.hero h1,.final h1{color:#ffd978;text-shadow:0 3px 0 #a86a00,0 7px 14px #0008}
+button{border-radius:12px;box-shadow:inset 0 0 0 1.500px #ffc94a66}
+button.go{border-radius:34px;background:linear-gradient(#ffe08c,#f7b52e);box-shadow:0 5px 0 var(--accent-ombre),inset 0 2px 0 #fff6d8;padding-inline:34px}
+button.sel,button.jaune{background:linear-gradient(#ffe08c,#f7b52e);box-shadow:none}button.txt,.mapeluche{box-shadow:none}
+/* Cadres à ampoules */
+.invite,.carte,.annonce b,.patiente,.gagne,.perdu,.avis{position:relative}
+.invite,.gagne,.perdu,.patiente,.avis{border:16px solid #4a0612;border-radius:26px;box-shadow:0 0 0 3px #ffc94a}
+.invite::before,.gagne::before,.perdu::before,.patiente::before,.avis::before{content:"";position:absolute;inset:-16px;border-radius:26px;pointer-events:none;background:var(--ampoules) 0 0/22px 16px repeat-x,var(--ampoules) 0 100%/22px 16px repeat-x,var(--ampoules) 0 0/16px 22px repeat-y,var(--ampoules) 100% 0/16px 22px repeat-y}
+.rep,.choix button{border-radius:18px;box-shadow:0 0 0 3px #4a0612,0 0 0 6px #ffc94a}.reps{gap:24px;padding:6px}.choix{gap:20px;padding:6px}
+.disque{box-shadow:0 0 0 7px #ffc94a,0 0 0 10px #a86a00,0 18px 34px #0007}.tourne .disque{inset:7%}
+.rond{background:linear-gradient(#ffe08c,#f7b52e)}
+.anneau circle{stroke:#4a0612;stroke-width:5}.anneau #arc{stroke:#fff3d9;stroke-dasharray:1}
+.table li{border-radius:10px;border-left:6px solid #ffc94a}.table .moi,.e-reveal .table li:first-child{background:linear-gradient(#ffe08c,#f7b52e)}
+.theme,.tel .theme{border-radius:20px;box-shadow:inset 0 0 0 1.500px #ffc94a}
+.tube,.jauge,.avance{box-shadow:0 0 0 2px #ffc94a}.reglage h3{color:#ffd978}
+.gagne{background:#fff3d9;color:#3a0610}.p1 i{background:linear-gradient(#ffe08c,#f7b52e)}.p2 i{background:#fff3d9}.p3 i{background:#e58b4a}.pod i{border-radius:0}
+.final,.accueil{isolation:isolate}#scan{background:#6d0b1a;box-shadow:0 0 0 3px #ffc94a}
+.tel input,.atelier input,.atelier textarea{border-radius:12px;box-shadow:0 0 0 2px #ffc94a}
+.gagne .carte{box-shadow:0 0 0 2px #c98a10}
+
+/* ===== Les décors : un par catégorie de thèmes (images dans design/da/musichall/) =====
+   body[data-cat] vaut epoques, france, films, series, dessins, styles, ambiances, ou rien (rideau rouge) */
+body:not([data-cat=""])[data-cat]{--decor:none;background:url(musichall/feston.webp) 50% -8px/200px 124px repeat-x fixed,linear-gradient(var(--voile,#0000),var(--voile,#0000)) fixed,var(--decor) 50% 100%/cover no-repeat fixed,#1b1612}
+.tel:not([data-cat=""])[data-cat]{background-position:50% -84px,0 0,88.7% 100%,0 0}
+.tel:not([data-cat=""])[data-cat]{background-image:url(musichall/feston.webp),linear-gradient(var(--voile,#0006),var(--voile,#0008)),var(--decor)}
+body[data-cat=films]{--decor:url(musichall/films.webp)!important}
+body[data-cat=series]{--decor:url(musichall/series.webp)!important}
+body[data-cat=dessins]{--decor:url(musichall/dessins.webp)!important}
+body[data-cat=epoques]{--decor:url(musichall/epoques.webp)!important}
+body[data-cat=france]{--decor:url(musichall/france.webp)!important}
+body[data-cat=styles]{--decor:url(musichall/styles.webp)!important}
+body[data-cat=ambiances]{--decor:url(musichall/ambiances.webp)!important}
+/* Le rideau s'ouvre sur le décor au début de chaque manche, puis reste sur les côtés */
+body:not([data-cat=""])[data-cat]::before,body:not([data-cat=""])[data-cat]::after{content:"";position:fixed;z-index:-1;top:0;bottom:0;left:0;width:calc(50% + 4px);pointer-events:none;border-right:7px solid #c98f2e;
+ background:url(musichall/rideau.webp) 100% 0/auto 100% repeat-x,#6d0b1a;box-shadow:0 0 30px #000a;transform:translateX(calc(-100% + 15px))}
+body:not([data-cat=""])[data-cat]::after{left:auto;right:0;transform:scaleX(-1) translateX(calc(-100% + 15px))}
+body.e-ready[data-cat]::before{animation:rideau 1.500s .35s cubic-bezier(.6,0,.2,1) backwards}
+body.e-ready[data-cat]::after{animation:rideau2 1.500s .35s cubic-bezier(.6,0,.2,1) backwards}
+@keyframes rideau{from{transform:none}}@keyframes rideau2{from{transform:scaleX(-1)}}
+[data-cat]:not([data-cat=""]) :is(h1,h2,.gros,header,.votes,.haut,.annonce,.bas p,.fin span){text-shadow:0 1px 3px #000c,0 0 14px #0009}
+body[data-cat]:not([data-cat=""]) :is(main .gagne,main .gagne *,button,.theme,.table *){text-shadow:none}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+.ordi:not([data-cat=""])[data-cat] header{margin-bottom:18px}
+[data-cat]:not([data-cat=""]) :is(.annonce,.bas p,.fin span,.milieu>.gros){background:#1c0509c9;border-radius:14px;padding:8px 18px}
+.ordi:not([data-cat=""])[data-cat] .centre>h2{background:#1c0509c9;border-radius:14px;padding:8px 18px;font-size:26px}
+.ordi:not([data-cat=""])[data-cat] .centre{gap:16px}
+[data-cat]:not([data-cat=""]) :is(.gagne,.perdu,.patiente)>.gros{background:none;padding:0}
+.tel:not([data-cat=""])[data-cat]{background-attachment:scroll}
+/* Le zéro de Limelight ressemble à un demi-cercle : les nombres et les codes prennent la police simple */
+.chiffre,.code,.points,.table strong,.table li>b,.compte b,.votes b,.haut strong,.nombre output,.tel .gcode,.pod i{font-family:var(--corps);font-weight:700}
+/* La lumière de scène baisse quand les textes arrivent ; pleine lumière au lever du rideau */
+.ordi.e-play,.ordi.e-lobby{--voile:#0006}.ordi.e-reveal,.ordi.e-end{--voile:#0009}.tel{--voile:#000a}.tel.e-ready{--voile:#0007}
