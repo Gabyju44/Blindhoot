@@ -171,14 +171,26 @@ async function prepare(s){
  /* L'extrait a peut-être changé d'adresse : on redemande à Apple */
  const r=await(await fetch("https://itunes.apple.com/lookup?country=FR&id="+s[0])).json(),u=r.results?.[0]?.previewUrl;
  if(!u)throw 0;await charge(u)}
-/* La musique de fond : le générique du Top 50, en boucle partout sauf pendant qu'une chanson passe (écoute et réponse). En pause, elle garde sa place. */
-const fond=new Audio;fond.loop=true;fond.preload="auto";let monte=0,secours=false;
-const FOND="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/43/a3/55/43a35593-c8ca-1731-ed65-66af75fb9448/mzaf_13624185946191925591.plus.aac.p.m4a";
-fond.onerror=async()=>{if(secours)return;secours=true;try{const u=await ATELIER.extrait("d1673333267");if(u){fond.src=u;ambiance()}}catch{}}; // même titre chez Deezer
+/* La musique de fond, en boucle partout sauf pendant qu'une chanson passe (écoute et réponse). En pause, elle garde sa place.
+   Pour en ajouter une : [clé, nom, morceau, extrait Apple, même titre chez Deezer si Apple ne répond pas]. Que des instrumentaux qui ne sont pas des réponses du jeu. */
+const FONDS=[
+["top50","Top 50","Le générique du Top 50.","AudioPreview126/v4/43/a3/55/43a35593-c8ca-1731-ed65-66af75fb9448/mzaf_13624185946191925591.plus.aac.p.m4a","1673333267"],
+["tele","Jeu télé","Le générique de Questions pour un champion.","AudioPreview62/v4/a1/56/9e/a1569e2d-f5b0-d1ac-69db-aca90736130c/mzaf_822902261257212668.plus.aac.p.m4a","71380369"],
+["cabaret","Cabaret","The Entertainer, de Scott Joplin, au piano.","AudioPreview211/v4/13/1a/b5/131ab55c-aaa8-4af5-d96c-85a0512f689a/mzaf_15054894448054028062.plus.aac.p.m4a","143889612"],
+["funk","Funk","Cissy Strut, de The Meters.","AudioPreview211/v4/7e/f6/26/7ef626be-79a4-fc68-928a-3da249ed062e/mzaf_16705754565630302660.plus.aac.p.m4a","735862"],
+["bossa","Bossa nova","Soul Bossa Nova, de Quincy Jones.","AudioPreview221/v4/1d/2b/1e/1d2b1e7f-572d-7fbb-3047-1901e4694a82/mzaf_7184392200929826505.plus.aac.p.m4a","2507005"],
+["electro","Électro rétro","Popcorn, de Hot Butter.","AudioPreview115/v4/a0/e5/90/a0e590ad-30d6-3857-656d-9f786327163f/mzaf_1086148281360802273.plus.aac.p.m4a","108312306"],
+["surf","Surf rock","Walk, Don't Run, de The Ventures.","AudioPreview211/v4/43/a4/0b/43a40ba4-0cdc-eda8-a761-373a7ad477c8/mzaf_12041019832176519106.plus.aac.p.m4a","3998619"],
+["rigolo","Rigolo","Spanish Flea, de Herb Alpert.","AudioPreview211/v4/9f/07/10/9f071044-ff94-66f5-5703-4506e1a78a6e/mzaf_10917745685248839014.plus.aac.p.m4a","1035133632"]];
+/* Les anciens réglages gardaient seulement oui ou non : oui = Top 50 */
+const fondDe=set=>!set||set.fond===true||set.fond===undefined?FONDS[0]:FONDS.find(f=>f[0]===set.fond)||null;
+const fond=new Audio;fond.loop=true;fond.preload="auto";let monte=0,secours=false,enCours=null;
+fond.onerror=async()=>{if(secours||!enCours)return;secours=true;const f=enCours;try{const u=await ATELIER.extrait("d"+f[4]);if(u&&f===enCours){fond.src=u;ambiance()}}catch{}};
 const taire=()=>{monte=0;if(!fond.paused)fond.pause()};
 function ambiance(){
- if(role!=="host"||G&&(screen==="game"&&(["play","podium"].includes(G.phase)||G.phase==="reveal"&&!son.paused)||G.set.fond===false))return taire();
- if(!fond.src)fond.src=FOND;if(fond.paused){dose();fond.play().catch(()=>{})}}
+ if(role!=="host"||G&&(screen==="game"&&(["play","podium"].includes(G.phase)||G.phase==="reveal"&&!son.paused)))return taire();
+ const f=fondDe(G?.set||load("bl-set")||{});if(!f)return taire();
+ if(f!==enCours){enCours=f;secours=false;monte=0;fond.src="https://audio-ssl.itunes.apple.com/itunes-assets/"+f[3]}if(fond.paused){dose();fond.play().catch(()=>{})}}
 /* Plus basse que les chansons, elle revient en douceur et s'efface au raccord de la boucle */
 function dose(){if(!fond.paused)monte=Math.min(1,monte+.08);const t=fond.currentTime,d=fond.duration||30;fond.volume=son.volume*.25*monte*Math.max(0,Math.min(1,(t+.1)/.6,(d-t)/.8))}
 setInterval(dose,100);
@@ -276,7 +288,7 @@ const telM=()=>({moi:fiche(mien()),manche:S.theme,themes:S.themes,numero:S.round
 const MODELES={
 ordi:{
 home(){const o=occupes.split(",");return{erreur:err,salons:salons().map(g=>({code:g.code,themes:noms({themes:g.set.themes.filter(k=>THEMES[k])}),joueurs:g.players.length,numero:g.round+1,total:g.queue.length,phase:g.phase,il:Date.now()-g.at,ouvert:o.includes("bl-"+g.code),sur:efface===g.code}))}},
-setup(){const s=G.set;return{...salonM(),n:s.n,dur:s.dur,auto:s.auto,fond:s.fond!==false,dispo:dispo(s),tous:toutes(s),pret:s.themes.length>0,niveaux:NIVEAUX,niveau:niveau(s),
+setup(){const s=G.set;return{...salonM(),n:s.n,dur:s.dur,auto:s.auto,fond:fondDe(s)?.[0]||"",fonds:FONDS.map(([k,nom,morceau])=>({k,nom,morceau})),dispo:dispo(s),tous:toutes(s),pret:s.themes.length>0,niveaux:NIVEAUX,niveau:niveau(s),
  tri,retirees:CACHES.map(liste),confirme:sur?liste(sur):null,rayons:rayons().map(([nom,l])=>({nom,listes:l.map(k=>({...liste(k),sel:s.themes.includes(k)}))}))}},
 atelier(){const r=at.mode==="fini"?at.neuf:at.mode==="voir"?PERSO[at.k]:null;
  return{mode:at.mode,erreur:at.err,etape:at.etape,part:at.part,phrase:at.phrase,demande:draft.demande,nom:draft.nomt,sur:at.sur,liste:at.liste,min:ATELIER.MIN,note:r?.note,surs:at.mode==="fini"&&r.surs<r.l.length?r.surs:0,ia:{prete:IA.prete,essai:essaiCle,cle:draft.cleia},chansons:r?.l.map(s=>({titre:s[1],detail:s[2]})),mes:Object.keys(PERSO).map(liste)}},
@@ -319,7 +331,8 @@ function render(){
  if(!k||k!==cle){const a=document.activeElement,f=a?.id?"#"+a.id:a?.dataset?.a?`[data-a="${a.dataset.a}"][data-x="${a.dataset.x}"]`:"",y=scrollY;
   /* Un écran identique n'est pas redessiné : moins de travail pour les téléphones, et aucun toucher perdu */
   const h=ECRANS[cote][nom](MODELES[cote][nom]());
-  if(h!==dessin||nom!==vuAvant){app.innerHTML=dessin=h;if(f)document.querySelector(f)?.focus({preventScroll:true});if(cle!==k||nom===vuAvant)scrollTo(0,nom===vuAvant?y:0)}}
+  if(h!==dessin||nom!==vuAvant){const D=()=>app.querySelectorAll("[data-defile]"),ou=nom===vuAvant?Object.fromEntries([...D()].map(e=>[e.dataset.defile,e.scrollTop])):{}; // colonnes qui défilent seules : elles restent où elles étaient
+   app.innerHTML=dessin=h;for(const e of D())e.scrollTop=ou[e.dataset.defile]||0;if(f)document.querySelector(f)?.focus({preventScroll:true});scrollTo(0,nom===vuAvant?y:0)}}
  cle=k;vuAvant=nom;
  if(screen==="game"&&ph==="play"){if(hote)ECRANS.vif.votes({joueurs:G.players.length,ont:G.players.filter(p=>G.votes[p.id]).map(fiche)});
   else if(pend||S.voted.includes(moi))ECRANS.vif.attente({n:S.voted.length+(S.voted.includes(moi)?0:1),joueurs:S.players.length})}
@@ -362,7 +375,7 @@ trier(){tri=!tri;sur="";render()},enlever(k){if(visibles().length>1){sur=k;rende
 oui(){const k=sur;sur="";CACHES=[...CACHES,k];save("bl-caches",CACHES);regle(s=>s.themes=s.themes.filter(x=>x!==k))},
 remettre(k){CACHES=CACHES.filter(x=>x!==k);save("bl-caches",CACHES);regle(()=>{})},
 n(x){regle(s=>s.n=+x)},moins(){regle(s=>s.n=Math.max(1,s.n-1))},plus(){regle(s=>s.n=Math.min(100,s.n+1))},
-dur(x){regle(s=>s.dur=+x)},niv(x){regle(s=>s.niv=+x)},auto(x){regle(s=>s.auto=x==="1")},fond(x){regle(s=>s.fond=x==="1")},
+dur(x){regle(s=>s.dur=+x)},niv(x){regle(s=>s.niv=+x)},auto(x){regle(s=>s.auto=x==="1")},fond(x){regle(s=>s.fond=x||false)},
 ouvrir(){err="";G.phase="lobby";screen="game";commit()},regler(){err="";G.phase="lobby";screen="setup";commit()},
 kick(x){sortir(+x)},start(){if(G.players.length&&G.set.themes.length){err="";demarrer()}},
 son(){taire();son.play().then(jouer).catch(()=>{})},reveal:reveler,next:suivante,pause(){fin=0;ECRANS.vif.pause()},
