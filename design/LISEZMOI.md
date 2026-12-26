@@ -37,7 +37,7 @@ Dans `da.js`, remplacer le nom : `const DA_ACTIVE="peluche";`
 | `--gain`, `--gain-accent` | Points gagnés, et les mêmes sur la première ligne |
 | `--c0` à `--c3` | Les quatre réponses (étoile, cœur, éclair, lune) |
 
-`body` porte `ordi` ou `tel`, et l'écran en cours : `e-home`, `e-setup`, `e-atelier`, `e-lobby`, `e-ready`, `e-play`, `e-reveal`, `e-end`, `e-perso`, `e-wait`.
+`body` porte `ordi` ou `tel`, et l'écran en cours : `e-home`, `e-setup`, `e-atelier`, `e-lobby`, `e-ready`, `e-play`, `e-reveal`, `e-podium`, `e-end`, `e-perso`, `e-wait`.
 `body` porte aussi `data-cat`, la catégorie de la chanson en cours : `epoques`, `france`, `films`, `series`, `dessins`, `styles`, `ambiances`, ou rien si les thèmes sont mélangés ou créés par toi. Music-hall s'en sert pour changer de décor : remplacer un fichier de `da/musichall/` change ce décor.
 Pendant l'écoute, `--reste` va de 1 à 0 sur `.vinyle` : c'est la part de temps restante.
 
@@ -47,6 +47,6 @@ Dans `ecrans.js`, chaque écran est une fonction qui reçoit `d` et renvoie du H
 
 À garder pour que le jeu continue de marcher :
 - `data-a` et `data-x` sur les boutons : c'est ce qui dit au moteur quoi faire ;
-- les `id` des champs : `name`, `code`, `vol`, `demande`, `nomt` ;
-- les `id` lus par `vif`, en bas de `ecrans.js` (secondes, votes, jauges) ;
+- les `id` des champs : `name`, `code`, `vol`, `demande`, `nomt`, `cleia` ;
+- les `id` lus par `vif`, en bas de `ecrans.js` (secondes, votes, jauges), et les classes `cere`, `foule`, `ciel`, `faisceau`, `halo` de la révélation du podium ;
 - `esc(...)` autour de tout ce qui vient des joueurs ou des chansons.

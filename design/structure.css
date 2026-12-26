@@ -46,10 +46,33 @@ label{font-weight:600;display:grid;gap:6px}
 
 /* Podium */
 .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;text-align:center;width:min(720px,100%);margin:auto}
-.pod>div{display:grid;justify-items:center;gap:2px;line-height:1.2;overflow-wrap:anywhere;animation:monte .5s backwards}.pod .av{width:132px;height:132px;margin-bottom:2px}
+.pod>div{display:grid;justify-items:center;gap:2px;line-height:1.2;overflow-wrap:anywhere}.pod .av{width:132px;height:132px;margin-bottom:2px}
 .pod b{font-size:22px}.pod i{font:400 46px/1 var(--titre);width:100%;margin-top:8px;padding-top:14px;border-radius:14px 14px 0 0;color:var(--encre)}
 .p1 i{height:150px;background:var(--accent);color:var(--sur-accent)}.p2 i{height:104px;background:var(--papier)}.p3 i{height:74px;background:var(--c0)}
-.pod .p1{animation-delay:1.1s}.pod .p2{animation-delay:.6s}.pod .p3{animation-delay:.1s}@keyframes monte{from{transform:translateY(60px);opacity:0}}
+
+/* La révélation : la salle est noire, deux poursuites cherchent les gagnants */
+.ordi.e-podium{--voile:#0a0206d9}.ordi.e-podium main::before{content:"";position:fixed;inset:0;z-index:-1;background:#0a0206cc}
+.e-podium header{position:relative;z-index:4}
+.cere{flex:1;position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:14px;text-align:center}
+.cere h1{font-size:clamp(38px,5vw,72px);min-height:1.1em;position:relative;z-index:3}.plateau{position:relative;display:grid;align-items:end;width:min(760px,100%)}
+.cere .chiffre{font-size:min(38vh,300px);color:var(--vif);z-index:3}
+.cere .pod>div{transform:translateY(46px);opacity:0;visibility:hidden}.cere .pod i{transform:scaleY(0);transform-origin:50% 100%}
+.cere[data-vu="3"] .p3,.cere[data-vu="2"] :is(.p2,.p3),.cere[data-vu="1"] .pod>div{transform:none;opacity:1;visibility:visible;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.cere[data-vu="3"] .p3 i,.cere[data-vu="2"] :is(.p2,.p3) i,.cere[data-vu="1"] .pod i{transform:none;transition:transform .45s cubic-bezier(.2,.9,.4,1)}
+.foule{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;min-height:96px}.foule .av{width:88px;height:88px}
+.foule span{filter:brightness(.1);transition:filter .35s,opacity .3s,transform .3s}.foule .vise{filter:brightness(.9);transform:translateY(-8px)}.foule .parti{opacity:0;transform:translateY(-60px)}
+.ciel{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.faisceau{position:absolute;top:-40px;left:12%;width:44vh;margin-left:-22vh;height:170vh;transform-origin:50% 0;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);background:linear-gradient(#fff3cfb0,#fff3cf38 45%,#fff3cf00 75%);transition:transform .58s cubic-bezier(.45,0,.3,1)}.faisceau:last-of-type,.faisceau+.faisceau{left:88%}
+.halo{position:absolute;left:-110px;top:-110px;width:220px;height:220px;border-radius:50%;background:radial-gradient(#fff3cf66,#fff3cf1f 55%,#fff3cf00 70%);transform:translate(50vw,120vh);transition:transform .58s cubic-bezier(.45,0,.3,1)}
+.confetti{position:absolute;top:-24px;width:11px;height:18px;border-radius:2px;animation:tombe 3s linear infinite}@keyframes tombe{to{transform:translate(40px,108vh) rotate(720deg)}}
+@media(max-height:820px){.cere .pod .av{width:104px;height:104px}.cere .p1 i{height:118px}.cere .p2 i{height:80px}.cere .p3 i{height:56px}.cere .pod i{font-size:36px;padding-top:10px}.foule .av{width:66px;height:66px}.foule{min-height:72px}}
+@media(prefers-reduced-motion:reduce){.faisceau,.halo,.cere *{transition:none!important}.confetti{display:none}}
+/* Les salons gardés, sur l'accueil */
+.anciens h2{font-size:26px}.anciens ul{display:grid;gap:8px;max-height:38vh;overflow-y:auto}.anciens li{display:flex;align-items:center;gap:10px;background:var(--fonce);color:var(--sur-fonce);border-radius:16px;padding:10px 12px 10px 18px}.anciens li>div{flex:1;display:grid;line-height:1.25}.anciens b{font-size:20px;letter-spacing:.06em}.anciens span{overflow-wrap:anywhere}.anciens small{font-size:15px}.anciens em{font-style:normal;font-weight:600;text-align:right;font-size:15px}.anciens button{flex:none}
+.egal li:first-child{background:var(--papier)!important;color:var(--encre)!important}.egal li:first-child em{color:var(--gain)!important}
+/* Relier l'IA */
+.relie{background:var(--fonce);color:var(--sur-fonce);border-radius:20px;padding:20px}.relie h2{font-size:26px}.relie ol{list-style:decimal;padding-left:22px;display:grid;gap:4px}.relie a{color:inherit;font-weight:700}
+.avis .col{justify-items:stretch}
 
 /* ===== Ordi ===== */
 .ordi main{min-height:100%;padding:18px clamp(20px,3vw,48px) 28px;display:flex;flex-direction:column;gap:20px;font-size:18px}
