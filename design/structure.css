@@ -86,7 +86,9 @@ header{display:flex;align-items:center;gap:20px;min-height:48px}header>div{margi
 .reglage .ligne{justify-content:space-between}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}
 .themes button{display:grid;gap:2px;text-align:left;align-content:center;min-height:64px;padding:8px 14px}.themes b{font:400 19px/1.1 var(--titre)}.themes small{font-weight:400;font-size:14px}.cote{align-self:start;position:sticky;top:16px}
-.cote .go{margin-top:12px}.nombre{display:flex;align-items:center;gap:12px}.nombre output{flex:1;text-align:center;font:400 76px/1 var(--titre)}.nombre button{width:60px;height:60px;font-size:28px;padding:0}
+/* La barre du bouton reste collée en bas de l'écran pendant qu'on choisit */
+.lancer{position:sticky;bottom:0;z-index:3;margin:0 calc(-1*clamp(20px,3vw,48px)) -28px;padding:12px clamp(20px,3vw,48px) 16px;display:flex;align-items:center;justify-content:flex-end;gap:12px 28px;background:var(--fonce);color:var(--sur-fonce);box-shadow:0 -6px 20px #0006}.lancer p{margin:0;flex:1;min-width:0}.lancer p b{display:block}.lancer .go{flex:none}html:has(.lancer){scroll-padding-bottom:110px}
+.nombre{display:flex;align-items:center;gap:12px}.nombre output{flex:1;text-align:center;font:400 76px/1 var(--titre)}.nombre button{width:60px;height:60px;font-size:28px;padding:0}
 .puces{display:flex;gap:8px;flex-wrap:wrap}.puces button{flex:1;padding-inline:8px;white-space:nowrap}
 .salon{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:stretch}
 .invite{background:var(--papier);color:var(--encre);border-radius:28px;padding:22px 26px;text-align:center;display:grid;gap:8px;align-content:center;justify-items:center;width:min(400px,36vw)}
@@ -156,3 +158,7 @@ button.jaune{background:var(--accent);color:var(--sur-accent)}
 .themes.tri button{border-color:#ff8a8a}.themes.tri small::after{content:" · retirer"}.reglage h3{margin-top:4px}
 .voile{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:#04282acc}.avis{display:grid;gap:14px;max-width:520px;padding:26px;border-radius:24px;background:var(--fonce);color:var(--sur-fonce)}
 button.rouge{background:#d8344f;color:#fff}
+/* Réglages sur grand écran : les thèmes et les réglages défilent chacun de leur côté */
+@media(min-width:901px){.ordi.e-setup main{height:100vh;height:100dvh;min-height:0}.reglage{min-height:0;grid-template-rows:minmax(0,1fr);gap:28px;margin-bottom:-20px}
+.reglage>section{position:static;align-self:stretch;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 20px 4px;scrollbar-width:thin;scrollbar-color:var(--accent) #0000}.reglage>section>*{flex:none}.reglage>.cote{padding-left:28px;border-left:2px solid var(--accent)}.reglage{grid-template-columns:minmax(0,1fr) 384px}}
+.puces.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.puces.trois button{padding-inline:4px;font-size:15px}

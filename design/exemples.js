@@ -17,7 +17,7 @@ ambiances:["Tubes de l'été","chanson",[["Macarena","Los del Río"],["Despacito
 return{
 ordi:{
 home:{erreur:"",salons:[{code:"BK7M2Q",themes:["Années 80","Disney"],joueurs:6,numero:4,total:10,phase:"reveal",il:12e5,ouvert:false,sur:false},{code:"AX3PTW",themes:["Rock"],joueurs:3,numero:1,total:10,phase:"play",il:3e3,ouvert:true,sur:false}]},
-setup:{...base,partie:false,n:10,dur:20,auto:true,fond:true,dispo:400,tous:false,pret:true,tri:false,retirees:[],confirme:null,niveaux:[[1,"Facile",""],[2,"Normal",""],[3,"Difficile",""]],niveau:[2,"Normal","Des réponses qui se ressemblent, pour te piéger."],
+setup:{...base,partie:false,n:10,dur:20,auto:true,fond:"top50",fonds:[{k:"top50",nom:"Top 50",morceau:"Le générique du Top 50."},{k:"tele",nom:"Jeu télé",morceau:""},{k:"cabaret",nom:"Cabaret",morceau:""},{k:"funk",nom:"Funk",morceau:""}],dispo:400,tous:false,pret:true,tri:false,retirees:[],confirme:null,niveaux:[[1,"Facile",""],[2,"Normal",""],[3,"Difficile",""]],niveau:[2,"Normal","Des réponses qui se ressemblent, pour te piéger."],
  rayons:[{nom:"Époques",listes:L([["Années 60",126],["Années 70",148],["Années 80",136],["Années 90",141],["Années 2000",137],["Années 2010",136]],["Années 80"])},{nom:"Films et séries",listes:L([["Films",263],["Films de super-héros",274],["Séries",240],["Comédies musicales",134]],["Films"])},{nom:"Dessins animés et jeux",listes:L([["Dessins animés",176],["Disney",150],["Animes japonais",183],["Jeux vidéo",190]],["Dessins animés"])}]},
 lobby:{...base,partie:false,joueurs:J,url:"https://gabyju44.github.io/Blindhoot/",local:false,total:10,dur:20,niveau:"Normal"},
 ready:{...base,bloque:false},
