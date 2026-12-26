@@ -62,3 +62,4 @@ body[data-cat]:not([data-cat=""]) :is(main .gagne,main .gagne *,button,.theme,.t
 .chiffre,.code,.points,.table strong,.table li>b,.compte b,.votes b,.haut strong,.nombre output,.tel .gcode,.pod i{font-family:var(--corps);font-weight:700}
 /* La lumière de scène baisse quand les textes arrivent ; pleine lumière au lever du rideau */
 .ordi.e-play,.ordi.e-lobby{--voile:#0006}.ordi.e-reveal,.ordi.e-end{--voile:#0009}.tel{--voile:#000a}.tel.e-ready{--voile:#0007}
+.voile{background:#1c0509d9}
