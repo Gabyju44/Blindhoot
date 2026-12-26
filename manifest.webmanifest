@@ -10,8 +10,8 @@
  "background_color": "#8c1022",
  "theme_color": "#8c1022",
  "icons": [
-  {"src": "icones/blindhoot-192.png", "sizes": "192x192", "type": "image/png"},
-  {"src": "icones/blindhoot-512.png", "sizes": "512x512", "type": "image/png"},
-  {"src": "icones/blindhoot-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {"src": "icones/vinyle-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icones/vinyle-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icones/vinyle-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
  ]
 }
