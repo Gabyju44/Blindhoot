@@ -32,8 +32,10 @@ const titre=t=>{let s=String(t).replace(/\|/g," ").replace(/\s*[(\[](?:feat|ft|a
  for(let i=0;i<3;i++)s=s.replace(/\s*[(\[]([^()\[\]]*)[)\]]\s*$/,(m,x)=>EXTRA.test(x)?"":m).replace(/\s+[-–]\s+([^-–]+)$/,(m,x)=>EXTRA.test(x)?"":m);
  return s.trim()};
 const coeur=t=>nu(t.replace(/[(\[].*?[)\]]/g," ").trim()||t);
+/* Une seule lettre ajoutée, retirée ou changée (c est le plus court) */
+const uneLettre=(c,l)=>{if(l.length-c.length>1)return false;let i=0;while(i<c.length&&c[i]===l[i])i++;return c.slice(i+(c.length===l.length))===l.slice(i+1)};
 /* Deux titres trop proches pour qu'un joueur puisse trancher */
-const meme=(a,b)=>{const x=coeur(a),y=coeur(b);if(x===y)return true;const[c,l]=x.length<y.length?[x,y]:[y,x];if(c.length>5&&l.startsWith(c))return true;
+const meme=(a,b)=>{const x=coeur(a),y=coeur(b);if(x===y)return true;const[c,l]=x.length<y.length?[x,y]:[y,x];if(c.length>5&&(l.startsWith(c)||uneLettre(c,l)))return true;
  if(c.length<9)return false;const p=tri(c),q=tri(l);let n=0;for(const k of p)if(q.has(k))n++;return 2*n/(p.size+q.size)>.8}; // une faute de frappe près
 const trois=new Map,tri=t=>{if(!trois.has(t)){const s="^"+mots(t).join(" ")+"$",e=new Set;for(let i=0;i<s.length-2;i++)e.add(s.slice(i,i+3));trois.set(t,e)}return trois.get(t)};
 const proche=(a,b)=>{const x=tri(a),y=tri(b);let n=0;for(const k of x)if(y.has(k))n++;
@@ -189,4 +191,5 @@ async function creer(phrase,dire=()=>{},vit=()=>true){
 
 /* L'adresse du moment pour écouter un extrait */
 const extrait=async id=>(await dz("track/"+String(id).slice(1))).preview;
-return{creer,extrait,MIN,Souci,comprendre}})();
+/* Le reste sert aussi à ia.js */
+return{creer,extrait,MIN,MAXI,Souci,comprendre,nu,mots,coeur,meme,titre,net,dz,chacun,pieger,REJET,CRU}})();

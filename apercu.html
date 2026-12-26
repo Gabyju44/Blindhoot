@@ -38,8 +38,8 @@ const DA=[
 ["musichall","Music-hall","Limelight","#8c1022","Un soir de spectacle : rideau rouge, dorures et cadres à ampoules. Le plus proche d'un jeu télévisé."],
 ["seventies","Seventies","Shrikhand","#f5a623","Une pochette de disque de 1974 : arcs bruns et orange, lettres rebondies, formes arrondies. Le plus chaud."],
 ["walkman","Walkman","Permanent Marker","#2558c9","Le vinyle devient une cassette dont la bande défile pendant l'écoute. Touches en plastique et étiquettes au feutre."]];
-const PC=[["play","Écoute"],["reveal","Résultat"],["lobby","Salon"],["home","Accueil"],["setup","Réglages"],["end","Podium"]];
-const TEL=[["play","Réponse"],["attente","Attente"],["reveal","Bonne réponse"],["rate","Mauvaise réponse"],["home","Accueil"],["perso","Peluche"],["lobby","Salon"],["end","Podium"]];
+const PC=[["play","Écoute"],["reveal","Résultat"],["lobby","Salon"],["home","Accueil"],["setup","Réglages"],["podium","Révélation"],["end","Podium"]];
+const TEL=[["play","Réponse"],["attente","Attente"],["reveal","Bonne réponse"],["rate","Mauvaise réponse"],["home","Accueil"],["perso","Peluche"],["lobby","Salon"],["podium","Révélation"],["end","Podium"]];
 const $=i=>document.getElementById(i);let da="",ec="play";
 const vue=(n,cote,e,t)=>`<div class="vue ${cote==="tel"?"t":""}" data-w="${cote==="tel"?390:1280}" style="aspect-ratio:${cote==="tel"?"390/800":"1280/760"}"><iframe src="ecran.html?da=${n}&cote=${cote}&e=${e}" title="${t}" tabindex="-1" width="${cote==="tel"?390:1280}" height="${cote==="tel"?800:760}"></iframe></div>`;
 const taille=v=>{v.firstChild.style.transform=`scale(${v.clientWidth/v.dataset.w})`};

@@ -60,7 +60,7 @@ function pub(g){
  const c=g.queue[g.round],s={v:g.v,at:Date.now(),phase:g.phase,round:g.round,total:g.queue.length||total(g.set),themes:toutes(g.set)?["Tous les thèmes"]:g.set.themes.map(k=>THEMES[k].n),
   dur:g.set.dur*1000,left:Math.max(0,fin-Date.now()),players:g.players.map(({id,name,av,score,serie})=>({id,name,av,score,serie}))};
  s.theme=themeManche(g);s.cat=categorie(g);
- if(["play","reveal"].includes(g.phase)){s.o=c.o;s.voted=Object.keys(g.votes).map(Number)}
+ if(["play","reveal"].includes(g.phase)){s.o=c.o;s.der=g.round+1>=g.queue.length;s.voted=Object.keys(g.votes).map(Number)}
  if(g.phase==="reveal"){s.ok=c.ok;s.votes=g.votes;s.detail=c.s[2];s.oeuvre=!c.s[6]}
  return s}
 
@@ -73,22 +73,26 @@ const RAYONS=[["Époques","epoques","60 70 80 90 2000 2010 2020"],["Chansons fra
 /* La catégorie à montrer en décor : celle de la chanson en cours, sinon celle des thèmes choisis s'ils sont tous de la même */
 const categorie=g=>{const c=k=>RAYONS.find(r=>r[1].includes(k))?.[2]||"",m=["ready","play","reveal"].includes(g.phase)&&g.queue[g.round],l=new Set((m?[m.k]:g.set.themes).map(c));return l.size===1?[...l][0]:""};
 const rayons=()=>{const v=visibles(),r=RAYONS.map(([n,l])=>[n,l.filter(k=>v.includes(k))]),mis=new Set(RAYONS.flatMap(x=>x[1])),a=v.filter(k=>!mis.has(k)),mes=a.filter(k=>PERSO[k]),autres=a.filter(k=>!PERSO[k]);return[["Mes thèmes",mes],...r,["Autres",autres]].filter(x=>x[1].length)};
-let at={v:0,mode:"liste"},fab=0;
+let at={v:0,mode:"liste"},fab=0,essaiCle=false;
 const garderThemes=()=>{save("bl-themes",PERSO);return Object.keys(load("bl-themes")||{}).join()===Object.keys(PERSO).join()};
 const atelier=o=>{Object.assign(at,o);at.v++;if(screen==="atelier")render()};
-async function fabriquer(){
+async function fabriquer(sans){
  const phrase=clean(draft.demande,160);if(!phrase)return atelier({err:"Écris d'abord ce que tu veux écouter."});
  if(Object.keys(PERSO).length>=MAXT)return atelier({err:`Tu as déjà ${MAXT} thèmes : supprimes-en un d'abord.`});
- const my=++fab;atelier({mode:"cours",err:"",etape:"Je lis ta demande",part:0,phrase});
- try{const r=await ATELIER.creer(phrase,(etape,part)=>{at.etape=etape;at.part=Math.max(at.part,part);ECRANS.vif.avance(at)},()=>my===fab);
+ const my=++fab;atelier({mode:"cours",err:"",etape:"Je lis ta demande",part:0,phrase});const outil=sans==="sans"||!IA.prete?ATELIER:IA;
+ try{const r=await outil.creer(phrase,(etape,part)=>{at.etape=etape;at.part=Math.max(at.part,part);ECRANS.vif.avance(at)},()=>my===fab);
   if(my!==fab)return;draft.nomt=nomLibre(r.n);atelier({mode:"fini",neuf:r,liste:false})}
  catch(e){if(my===fab)atelier({mode:"liste",err:e instanceof ATELIER.Souci?e.message:"La création a échoué. Réessaie dans un instant."})}}
+async function relier(){
+ if(essaiCle)return;essaiCle=true;atelier({err:""});let e="";
+ try{await IA.relier(draft.cleia);draft.cleia=""}catch(x){e=x instanceof ATELIER.Souci?x.message:"La clé n'a pas pu être enregistrée sur ce navigateur."}
+ essaiCle=false;atelier({err:e});$(IA.prete?"#demande":"#cleia")?.focus()}
 const nomLibre=(n,sauf)=>{const pris=Object.entries(THEMES).filter(([k])=>k!==sauf).map(([,t])=>t.n.toLowerCase());let x=n,i=2;while(pris.includes(x.toLowerCase()))x=n.slice(0,25)+" "+i++;return x};
 
 /* ---------- Session ---------- */
 let role=null; // "host" | "player"
 let G=null,S=null,moi=0,salon=null,run=0,fin=0,debut=0,pend=null,hostUp=true,err="",screen="home",timer,joinT=0,essais=0,muet=false,rangs={};
-const ME=load("bl-me")||{},draft={name:ME.name||"",code:"",demande:"",nomt:""};
+const ME=load("bl-me")||{},draft={name:ME.name||"",code:"",demande:"",nomt:"",cleia:""};
 if(!ME.sec)ME.sec=rid(16);if(!PELUCHES.ok(ME.av))ME.av=PELUCHES.hasard();save("bl-me",ME);
 const vue=new URLSearchParams(location.search).get("vue"); // ?vue=ordi ou ?vue=tel pour forcer l'affichage
 const TEL=window.TEL??(vue?vue==="tel":/^#[A-Za-z0-9]{6}$/.test(location.hash)||matchMedia("(max-width:760px),(pointer:coarse) and (max-width:1100px)").matches);
@@ -99,18 +103,34 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)reveil()})
 const reveil=()=>{salon?.sonde();awake()};for(const e of["online","pageshow","focus"])addEventListener(e,reveil);navigator.connection?.addEventListener?.("change",reveil);
 const secure=()=>{if(crypto.subtle)return true;role=null;screen="home";err="Le jeu a besoin d'une adresse en https://.";render();return false};
 
+/* ---------- Les salons de cet ordi ----------
+   Chaque salon a sa propre sauvegarde : plusieurs peuvent tourner en même temps, un par onglet ou par ordi.
+   Un verrou du navigateur empêche d'ouvrir le même salon dans deux onglets. */
+const CS="bl-s-",GARDE=1728e5; // gardés deux jours
+{const v=load("bl-host");if(v?.code)save(CS+v.code,v);save("bl-host",null)}
+const garderSalle=g=>save(CS+g.code,g);
+function salons(){let l=[];try{l=Object.keys(localStorage).filter(k=>k.startsWith(CS))}catch{}
+ return l.map(k=>{const g=load(k);if(g?.code?.length===6&&Array.isArray(g.players)&&g.set&&Date.now()-g.at<GARDE)return g;if(g)save(k,null)}).filter(Boolean).sort((a,b)=>b.at-a.at)}
+let libere=null,occupes="";
+const verrou=code=>new Promise(ok=>{if(!navigator.locks)return ok(true);navigator.locks.request("bl-"+code,{ifAvailable:true},l=>{ok(!!l);return l?new Promise(r=>{libere=r}):null}).catch(()=>ok(true))});
+const lacher=()=>{libere?.();libere=null};
+async function guetter(){if(role||TEL||screen!=="home"||!navigator.locks)return;const o=(await navigator.locks.query()).held.map(l=>l.name).filter(n=>n.startsWith("bl-")).join();if(o!==occupes){occupes=o;if(!role&&screen==="home")render()}}
+/* Ferme un salon qui n'est plus ouvert : ses joueurs sont prévenus */
+async function eteindre(g){save(CS+g.code,null);if(!crypto.subtle)return;const s=new Salon(g.code[0],await derive(g.code),{subs:["/in"],ondown(){},onmsg(){},onup(){for(const p of g.players)s.tx("/p/"+p.sec,JSON.stringify({non:"L'owner a fermé le salon."}));s.tx("/state","",true);s.q.then(()=>s.clair("/host","",true))}});setTimeout(()=>s.end(),9000)}
+
 /* ---------- Owner ---------- */
 let envoi;
 function push(){clearTimeout(envoi);envoi=0;if(salon?.up)salon.tx("/state",JSON.stringify(pub(G)),true)}
-function commit(doux){G.v++;G.at=Date.now();save("bl-host",G);if(doux)envoi||=setTimeout(push,120);else push();render()}
+function commit(doux){G.v++;G.at=Date.now();garderSalle(G);if(doux)envoi||=setTimeout(push,120);else push();render()}
 const adieu=(sec,m)=>salon.tx("/p/"+sec,JSON.stringify(m));
 
 async function host(resume){
  if(!secure())return;role="host";err="";screen="wait";render();const my=++run;
  const lettres=Object.keys(BROKERS);
- G=resume||newGame(lettres[essais%lettres.length]+rid(5));G.set.themes=G.set.themes.filter(k=>THEMES[k]&&!CACHES.includes(k));tri=false;sur="";
+ G=resume||newGame(lettres[essais%lettres.length]+rid(5));G.set.themes=G.set.themes.filter(k=>THEMES[k]&&!CACHES.includes(k));tri=false;sur="";fin=0;if(G.phase==="podium")G.phase="end";enFond();
+ const libre=await verrou(G.code);if(my!==run){if(libre)lacher();return}if(!libre){role=null;G=null;screen="home";err="Ce salon est déjà ouvert dans un autre onglet.";return render()}
  const d=await derive(G.code);if(my!==run)return;
- if(!resume)timer=setTimeout(()=>{run++;salon?.end();salon=G=null;role=null;if(++essais%lettres.length)host();else{screen="home";err="Impossible de joindre le relais de jeu. Vérifie ta connexion.";bar("");render()}},7000);
+ if(!resume)timer=setTimeout(()=>{run++;salon?.end();lacher();salon=G=null;role=null;if(++essais%lettres.length)host();else{screen="home";err="Impossible de joindre le relais de jeu. Vérifie ta connexion.";bar("");render()}},7000);
  salon=new Salon(G.code[0],d,{subs:["/in","/state"], // il écoute son propre envoi pour savoir si le relais transmet
   will:["/host","0"],ondown:statut,
   onup(){clearTimeout(timer);salon.clair("/host","1",true);statut();if(screen==="wait")screen=resume?"game":"setup";push();render()},
@@ -157,7 +177,7 @@ const FOND="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/
 fond.onerror=async()=>{if(secours)return;secours=true;try{const u=await ATELIER.extrait("d1673333267");if(u){fond.src=u;ambiance()}}catch{}}; // même titre chez Deezer
 const taire=()=>{monte=0;if(!fond.paused)fond.pause()};
 function ambiance(){
- if(role!=="host"||G&&(screen==="game"&&(G.phase==="play"||G.phase==="reveal"&&!son.paused)||G.set.fond===false))return taire();
+ if(role!=="host"||G&&(screen==="game"&&(["play","podium"].includes(G.phase)||G.phase==="reveal"&&!son.paused)||G.set.fond===false))return taire();
  if(!fond.src)fond.src=FOND;if(fond.paused){dose();fond.play().catch(()=>{})}}
 /* Plus basse que les chansons, elle revient en douceur et s'efface au raccord de la boucle */
 function dose(){if(!fond.paused)monte=Math.min(1,monte+.08);const t=fond.currentTime,d=fond.duration||30;fond.volume=son.volume*.25*monte*Math.max(0,Math.min(1,(t+.1)/.6,(d-t)/.8))}
@@ -183,8 +203,33 @@ function reveler(){
  rangs=Object.fromEntries(classe(G.players).map((p,i)=>[p.id,i]));
  for(const p of G.players){const v=G.votes[p.id];if(v&&v[0]===c.ok){v[2]=points(v[1],G.set.dur*1000);p.score+=v[2];p.serie++}else p.serie=0}
  G.phase="reveal";fin=Date.now()+SUITE;commit()}
-function suivante(){if(G.phase!=="reveal")return;son.pause();if(G.round+1>=G.queue.length){G.phase="end";tour++;return commit()}G.round++;lancer()}
-function fermer(){tour++;son.pause();for(const p of G.players)salon.tx("/p/"+p.sec,JSON.stringify({non:"L'owner a fermé le salon."}));salon.tx("/state","",true);const s=salon;s.q.then(()=>s.clair("/host","",true));save("bl-host",null);quit()}
+function suivante(){if(G.phase!=="reveal")return;son.pause();if(G.round+1>=G.queue.length){tour++;return ceremonie()}G.round++;lancer()}
+/* ---------- Le podium : compte à rebours, puis la lumière cherche le 3e, le 2e et le 1er ---------- */
+let scene=[],sceneA=0,sceneI=-1;
+function ceremonie(){
+ const n=Math.min(3,G.players.filter(p=>p.score).length);if(!n){G.phase="end";return commit()}
+ scene=[["compte",5000,n]];for(let k=n;k;k--){if(k<n)scene.push(["cherche",k===1?4600:2800,k]);scene.push(["vu",k===1?5500:3000,k])}
+ sceneA=Date.now();sceneI=-1;G.phase="podium";fin=sceneA+scene.reduce((s,x)=>s+x[1],0);commit()}
+function ouEnEst(){let t=Date.now()-sceneA;for(const[i,[quoi,ms,place]]of scene.entries()){if(t<ms)return{i,quoi,place,sec:Math.ceil((ms-t)/1000),reste:ms-t,ms};t-=ms}return null}
+function finCeremonie(){if(G?.phase!=="podium")return;TAMBOUR.stop();fin=0;G.phase="end";commit()}
+function dansLaCeremonie(){const e=ouEnEst();if(!e)return finCeremonie();
+ if(e.i!==sceneI){sceneI=e.i;e.quoi==="vu"?TAMBOUR.coup(e.place):TAMBOUR.roule(e.ms/1000)}
+ ECRANS.vif.podium(e)}
+/* Roulement de tambour et coup de cymbale, fabriqués par le navigateur */
+const TAMBOUR=(()=>{let c,g,bruit;const pret=()=>{c||=new AudioContext;if(c.state==="suspended")c.resume();
+  if(!bruit){bruit=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=bruit.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}},
+ stop=()=>{if(!g)return;const x=g;g=null;x.gain.cancelScheduledValues(c.currentTime);x.gain.setTargetAtTime(0,c.currentTime,.04);setTimeout(()=>x.disconnect(),400)},
+ souffle=(type,f,ou)=>{const s=c.createBufferSource(),q=c.createBiquadFilter();s.buffer=bruit;s.loop=true;q.type=type;q.frequency.value=f;s.connect(q).connect(ou);s.start();return s};
+ return{stop,
+ roule(dur){try{pret();stop();const t=c.currentTime,v=son.volume,trem=c.createGain(),lfo=c.createOscillator(),prof=c.createGain();g=c.createGain();g.gain.setValueAtTime(.12*v,t);g.gain.linearRampToValueAtTime(.75*v,t+dur);
+  trem.gain.value=.55;prof.gain.value=.45;lfo.type="sawtooth";lfo.frequency.setValueAtTime(15,t);lfo.frequency.linearRampToValueAtTime(23,t+dur);lfo.connect(prof).connect(trem.gain);lfo.start();trem.connect(g).connect(c.destination);
+  const s=[souffle("lowpass",240,trem),souffle("bandpass",1700,trem),lfo];for(const x of s)x.stop(t+dur+1)}catch{}},
+ coup(place){try{pret();stop();const t=c.currentTime,v=son.volume,m=c.createGain();m.connect(c.destination);g=m;const cy=c.createGain();cy.gain.setValueAtTime(.5*v,t);cy.gain.exponentialRampToValueAtTime(.001,t+1.6);cy.connect(m);souffle("highpass",5200,cy).stop(t+1.7);
+  const accord=place===1?[[523,0],[659,.14],[784,.28],[1047,.42],[784,.42],[659,.42]]:[[392,0],[494,0],[587,0]];
+  for(const[f,d]of accord){const o=c.createOscillator(),e=c.createGain(),l=place===1?2.2:1;o.type="triangle";o.frequency.value=f;e.gain.setValueAtTime(0,t+d);e.gain.linearRampToValueAtTime(.2*v,t+d+.02);e.gain.exponentialRampToValueAtTime(.001,t+d+l);o.connect(e).connect(m);o.start(t+d);o.stop(t+d+l+.1)}}catch{}}}})();
+/* Quitter en gardant le salon : il attend sur l'accueil, et les téléphones restent en attente */
+function partir(){tour++;son.pause();TAMBOUR.stop();G.at=Date.now();garderSalle(G);clearTimeout(envoi);envoi=0;const s=salon;s.clair("/host","0",true);quit()}
+function fermer(){TAMBOUR.stop();const code=G.code;tour++;son.pause();for(const p of G.players)salon.tx("/p/"+p.sec,JSON.stringify({non:"L'owner a fermé le salon."}));salon.tx("/state","",true);const s=salon;s.q.then(()=>s.clair("/host","",true));save(CS+code,null);quit()}
 
 /* ---------- Joueur ---------- */
 async function join(code){
@@ -215,7 +260,7 @@ let mon=null,vibre=-1,perso=false,onglet=0;
 function voter(x){if(pend||S.phase!=="play"||S.voted.includes(moi))return;
  const e=Date.now()-debut;mon={r:S.round,x,e};pend={r:S.round,x,m:JSON.stringify({t:"vote",r:S.round,x,e,sec:ME.sec})};navigator.vibrate?.(30);salon.tx("/in",pend.m);render()}
 
-function quit(msg=""){clearInterval(timer);clearTimeout(timer);salon?.end();salon=null;run++;role=null;G=S=pend=null;moi=0;vibre=-1;draft.code=msg?ME.code||"":"";delete ME.code;save("bl-me",ME);
+function quit(msg=""){clearInterval(timer);clearTimeout(timer);salon?.end();salon=null;lacher();quitte=false;run++;role=null;G=S=pend=null;moi=0;vibre=-1;draft.code=msg?ME.code||"":"";delete ME.code;save("bl-me",ME);
  if(location.hash&&!msg)history.replaceState(null,"",location.pathname+location.search);screen="home";err=msg;hostUp=true;bar("");render()}
 
 /* ---------- Ce que chaque écran reçoit ---------- */
@@ -230,17 +275,18 @@ const mien=()=>S.players.find(p=>p.id===moi);
 const telM=()=>({moi:fiche(mien()),manche:S.theme,themes:S.themes,numero:S.round+1,total:S.total});
 const MODELES={
 ordi:{
-home(){const r=load("bl-host"),ok=r&&r.code?.length===6&&Date.now()-r.at<432e5&&r.players;return{erreur:err,reprise:ok?r.code:""}},
+home(){const o=occupes.split(",");return{erreur:err,salons:salons().map(g=>({code:g.code,themes:noms({themes:g.set.themes.filter(k=>THEMES[k])}),joueurs:g.players.length,numero:g.round+1,total:g.queue.length,phase:g.phase,il:Date.now()-g.at,ouvert:o.includes("bl-"+g.code),sur:efface===g.code}))}},
 setup(){const s=G.set;return{...salonM(),n:s.n,dur:s.dur,auto:s.auto,fond:s.fond!==false,dispo:dispo(s),tous:toutes(s),pret:s.themes.length>0,niveaux:NIVEAUX,niveau:niveau(s),
  tri,retirees:CACHES.map(liste),confirme:sur?liste(sur):null,rayons:rayons().map(([nom,l])=>({nom,listes:l.map(k=>({...liste(k),sel:s.themes.includes(k)}))}))}},
 atelier(){const r=at.mode==="fini"?at.neuf:at.mode==="voir"?PERSO[at.k]:null;
- return{mode:at.mode,erreur:at.err,etape:at.etape,part:at.part,phrase:at.phrase,demande:draft.demande,nom:draft.nomt,sur:at.sur,liste:at.liste,min:ATELIER.MIN,note:r?.note,chansons:r?.l.map(s=>({titre:s[1],detail:s[2]})),mes:Object.keys(PERSO).map(liste)}},
+ return{mode:at.mode,erreur:at.err,etape:at.etape,part:at.part,phrase:at.phrase,demande:draft.demande,nom:draft.nomt,sur:at.sur,liste:at.liste,min:ATELIER.MIN,note:r?.note,surs:at.mode==="fini"&&r.surs<r.l.length?r.surs:0,ia:{prete:IA.prete,essai:essaiCle,cle:draft.cleia},chansons:r?.l.map(s=>({titre:s[1],detail:s[2]})),mes:Object.keys(PERSO).map(liste)}},
 lobby(){return{...salonM(),joueurs:G.players.map(fiche),url:url(),local:/^(localhost|127\.|\[::1)/.test(location.hostname),total:total(G.set),dur:G.set.dur,niveau:niveau(G.set)[1]}},
 ready(){return{...mancheM(),bloque}},
 play(){const c=G.queue[G.round];return{...mancheM(),genre:c.k==="classique"?"morceau":c.s[6]||c.k==="comedie"||c.k==="enfants"?"chanson":"oeuvre",choix:c.o.map(([titre,artiste])=>({titre,artiste}))}},
 reveal(){const c=G.queue[G.round],vs=Object.values(G.votes);
  return{...mancheM(),pochette:c.s[5],titre:c.s[1],detail:c.s[2],dernier:G.round+1>=G.queue.length,auto:!!(G.set.auto&&fin),choix:c.o.map(([titre],i)=>({titre,juste:i===c.ok,n:vs.filter(v=>v[0]===i).length})),
  classement:rangee(G.players,(p,i)=>({gain:G.votes[p.id]?.[2]||0,saut:(rangs[p.id]??i)-i}))}},
+podium(){const c=rangee(G.players);return{...mancheM(),classement:c,scene:ouEnEst()||{quoi:"vu",place:1,sec:0}}},
 end(){return{...mancheM(),classement:rangee(G.players)}},
 wait(){return{code:""}}},
 tel:{
@@ -251,10 +297,11 @@ lobby(){return{...telM(),joueurs:S.players.length}},
 ready(){return telM()},
 play(){const m=mon?.r===S.round?mon:null;return{...telM(),choix:S.o.length,repondu:!!pend||S.voted.includes(moi),reponse:m?m.x:null,vitesse:m?m.e/S.dur:1}},
 reveal(){const v=S.votes[moi],p=mien(),dev=classe(S.players).filter(q=>q.score>p.score).pop();
- return{...telM(),vote:!!v,gain:v?.[2]||0,temps:v?.[1]||0,titre:S.o[S.ok][0],detail:S.detail,rang:pos(S.players,p),joueurs:S.players.length,devant:dev?{nom:dev.name,ecart:dev.score-p.score}:null}},
+ return{...telM(),dernier:!!S.der,vote:!!v,gain:v?.[2]||0,temps:v?.[1]||0,titre:S.o[S.ok][0],detail:S.detail,rang:pos(S.players,p),joueurs:S.players.length,devant:dev?{nom:dev.name,ecart:dev.score-p.score}:null}},
+podium(){return telM()},
 end(){return{...telM(),rang:pos(S.players,mien()),classement:rangee(S.players,p=>({moi:p.id===moi})).slice(0,5)}},
 wait(){return{code:role==="player"?ME.code:""}}}};
-let quitte=false;
+let quitte=false,efface="";
 
 /* Installation en appli */
 let invite=null,aide=false;const pose=matchMedia("(display-mode:standalone)").matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent);
@@ -268,7 +315,7 @@ function render(){
  const nom=perso?"perso":screen==="game"?ph:screen;document.body.className=(hote?"ordi ":"tel ")+"e-"+nom;
  document.body.dataset.cat=screen!=="game"||perso?"":hote?categorie(G):String(S.cat||"").replace(/[^a-z]/g,"");
  /* Pendant l'écoute, on ne redessine pas tout à chaque vote : le vinyle tourne sans à-coup */
- const k=screen==="game"&&["play","ready"].includes(ph)?[hote,ph,hote?G.round:S.round,bloque,quitte,hote||!!pend||S.voted?.includes(moi),hote?G.queue[G.round].s[0]:0].join():screen==="atelier"?"atelier"+at.v:"";
+ const k=screen==="game"&&["play","ready","podium"].includes(ph)?[hote,ph,hote?G.round:S.round,bloque,quitte,hote||!!pend||S.voted?.includes(moi),hote?G.queue[G.round]?.s[0]:0].join():screen==="atelier"?"atelier"+at.v:"";
  if(!k||k!==cle){const a=document.activeElement,f=a?.id?"#"+a.id:a?.dataset?.a?`[data-a="${a.dataset.a}"][data-x="${a.dataset.x}"]`:"",y=scrollY;
   /* Un écran identique n'est pas redessiné : moins de travail pour les téléphones, et aucun toucher perdu */
   const h=ECRANS[cote][nom](MODELES[cote][nom]());
@@ -280,6 +327,7 @@ function render(){
 let vuAvant="";
 function tic(){
  const ph=role==="host"?G?.phase:S?.phase;if(screen!=="game"||!ph)return;
+ if(role==="host"&&ph==="podium")return dansLaCeremonie();
  const r=Math.max(0,fin-Date.now()),s=Math.ceil(r/1000);
  ECRANS.vif.temps({phase:ph,sec:ph==="ready"?Math.min(3,Math.max(1,s)):s,part:r/(role==="host"?G.set.dur*1000:S.dur)});
  if(role==="host"){
@@ -287,21 +335,26 @@ function tic(){
   else if(ph==="reveal"&&G.set.auto&&fin&&!r)suivante()}}
 setInterval(tic,100);
 setInterval(()=>{if(role==="host"&&G&&screen!=="wait")push()},3000);
-setInterval(()=>salon?.surveille(),1000);
+setInterval(()=>salon?.surveille(),1000);setInterval(guetter,2000);
+/* Un onglet caché est ralenti par le navigateur : une horloge à part garde la partie à l'heure quand plusieurs salons tournent sur le même ordi */
+let horloge;function enFond(){if(horloge)return;try{horloge=new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),100)"],{type:"text/javascript"})));let n=0;
+ horloge.onmessage=()=>{if(!document.hidden||role!=="host"||!G)return;n++;tic();if(n%10===0)salon?.surveille();if(n%30===0&&screen!=="wait")push();if(n%40===0)salon?.nets.forEach(x=>x.battre())}}catch{}}
 
 /* ---------- Actions ---------- */
 const regle=f=>{f(G.set);save("bl-set",G.set);commit(true)};
 const A={
-create(){essais=0;host()},rhost(){host(load("bl-host"))},
+create(){essais=0;host()},rhost(c){const g=load(CS+c);if(g)host(g);else render()},
+effacer(c){if(efface!==c){efface=c;render();return setTimeout(()=>{if(efface===c){efface="";if(screen==="home")render()}},4000)}efface="";const g=load(CS+c);if(g)eteindre(g);render()},
 atelier(){at.v++;if(at.mode!=="fini")at={v:at.v,mode:"liste"}; // un thème prêt mais pas encore ajouté reste là
  screen="atelier";render()},retour(){fab++;screen="setup";render()},stopper(){fab++;atelier({mode:"liste",err:""})},
-idee(x){draft.demande=x;atelier({err:""});$("#demande").focus()},fabriquer,refaire(){atelier({mode:"liste",err:""});$("#demande").focus()},
+idee(x){draft.demande=x;atelier({err:""});$("#demande").focus()},fabriquer,relier,delier(){IA.delier();atelier({err:""})},refaire(){atelier({mode:"liste",err:""});$("#demande").focus()},
 liste(){atelier({liste:!at.liste})},voir(k){draft.nomt=PERSO[k].n;atelier({mode:"voir",k,liste:false,sur:false,err:""})},
-retirer(i){const r=at.mode==="fini"?at.neuf:PERSO[at.k];if(r.l.length<=ATELIER.MIN)return;r.l.splice(+i,1);if(at.mode==="voir")garderThemes();atelier({})},
+retirer(i){const r=at.mode==="fini"?at.neuf:PERSO[at.k];if(r.l.length<=ATELIER.MIN)return;r.l.splice(+i,1);if(+i<r.surs)r.surs--;if(at.mode==="voir")garderThemes();atelier({})},
+surs(){const r=at.neuf;r.l.length=r.surs;r.surs=0;r.note="";atelier({})},
 ajouter(){const neuf=at.mode==="fini",k=neuf?"p"+rid(8):at.k,n=nomLibre(clean(draft.nomt,28)||(neuf?at.neuf.n:PERSO[k].n),k);
  if(!neuf){PERSO[k].n=n;garderThemes();return atelier({mode:"liste",err:""})}
  PERSO[k]={n,l:at.neuf.l,note:at.neuf.note};if(!garderThemes()){delete PERSO[k];garderThemes();return atelier({err:"Il n'y a plus de place sur ce navigateur : supprime un ancien thème, puis réessaie."})}
- THEMES[k]=PERSO[k];draft.demande="";screen="setup";regle(s=>s.themes=[k])},
+ THEMES[k]=PERSO[k];draft.demande="";at={v:at.v+1,mode:"liste"};screen="setup";regle(s=>s.themes=[k])},
 oter(){if(!at.sur){atelier({sur:true});return}const k=at.k;CACHES=CACHES.filter(x=>x!==k);save("bl-caches",CACHES);delete PERSO[k];delete THEMES[k];garderThemes();G.queue=[];regle(s=>s.themes=s.themes.filter(x=>x!==k));atelier({mode:"liste",err:""})},
 theme(x){regle(s=>s.themes=s.themes.includes(x)?s.themes.filter(k=>k!==x):[...s.themes,x])},
 tous(){regle(s=>s.themes=toutes(s)?[]:visibles())},
@@ -313,14 +366,14 @@ dur(x){regle(s=>s.dur=+x)},niv(x){regle(s=>s.niv=+x)},auto(x){regle(s=>s.auto=x=
 ouvrir(){err="";G.phase="lobby";screen="game";commit()},regler(){err="";G.phase="lobby";screen="setup";commit()},
 kick(x){sortir(+x)},start(){if(G.players.length&&G.set.themes.length){err="";demarrer()}},
 son(){taire();son.play().then(jouer).catch(()=>{})},reveal:reveler,next:suivante,pause(){fin=0;ECRANS.vif.pause()},
-fermer(){if(quitte){quitte=false;return fermer()}quitte=true;render();setTimeout(()=>{if(quitte){quitte=false;if(role)render()}},4000)},
+fermer(){quitte=true;render();$('[data-a="rester"]')?.focus()},rester(){quitte=false;render()},garderSalon:partir,fermerSalon:fermer,passer:finCeremonie,
 perso(){perso=true;onglet=0;render();scrollTo(0,0)},onglet(x){onglet=+x;render()},piece(x){ME.av[onglet]=+x;save("bl-me",ME);render()},hasard(){ME.av=PELUCHES.hasard();save("bl-me",ME);render()},
 fini(){perso=false;if(role)salon.tx("/in",JSON.stringify({t:"av",av:ME.av,sec:ME.sec}));render()},join(){join(draft.code)},vote(x){voter(+x)},
 leave(){salon.tx("/in",JSON.stringify({t:"leave",sec:ME.sec}));quit()},annuler(){quit()},
 install(){if(invite){invite.prompt();invite=null}else aide=true;render()},scan(){scanner()}};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.x)});
 app.addEventListener("input",e=>{const t=e.target;if(t.id==="vol"){son.volume=t.value/100;save("bl-vol",+t.value)}else if(t.id in draft)draft[t.id]=t.value});
-app.addEventListener("keydown",e=>{if(e.key==="Escape"&&sur)return A.garder();if(e.key==="Enter"&&e.target.matches("#name,#code")){e.target.blur();if(e.target.id==="code"||draft.code)A.join()}});
+app.addEventListener("keydown",e=>{if(e.key==="Escape"&&sur)return A.garder();if(e.key==="Escape"&&quitte)return A.rester();if(e.key==="Enter"&&e.target.id==="cleia")return A.relier();if(e.key==="Enter"&&e.target.matches("#name,#code")){e.target.blur();if(e.target.id==="code"||draft.code)A.join()}});
 
 /* Scanner : caméra arrière, lecteur du téléphone s'il existe, sinon jsQR (iPhone) */
 const boite=$("#scan"),oeil=boite.querySelector("video"),dit=t=>{boite.querySelector("p").textContent=t};let flux=null,vise=0;
@@ -348,6 +401,6 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&boite.open
 
 addEventListener("hashchange",()=>{if(!role)location.reload()});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
-render();
+render();guetter();
 if(ME.code&&TEL&&(!location.hash||location.hash.slice(1).toUpperCase()===ME.code))join(ME.code); // page rechargée en pleine partie
 }

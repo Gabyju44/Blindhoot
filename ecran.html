@@ -11,5 +11,6 @@
 document.body.className=cote+" e-"+nom;document.body.dataset.cat=q.get("cat")||"";document.getElementById("app").innerHTML=ECRANS[cote][nom](d);
 const ph=nom==="play"||nom==="ready"||nom==="reveal"?nom:"";if(ph)ECRANS.vif.temps({phase:ph,sec:ph==="play"?13:ph==="ready"?2:7,part:.65});
 if(cote==="ordi"&&nom==="play")ECRANS.vif.votes({joueurs:6,ont:EXEMPLE.joueurs.slice(0,4)});
+if(cote==="ordi"&&nom==="podium"){const s=q.get("scene")||"cherche2",f=()=>ECRANS.vif.podium({quoi:s.slice(0,-1),place:+s.slice(-1),sec:3,reste:2000});f();setInterval(f,100)}
 if(e==="attente")ECRANS.vif.attente({n:4,joueurs:6})}
 </script></body></html>
