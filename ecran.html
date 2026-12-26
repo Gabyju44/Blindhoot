@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Un écran de Blindhoot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="design/structure.css">
+<style>html{scrollbar-width:none}</style><script src="design/da.js"></script>
+</head><body><main id="app"></main>
+<script src="qrcode.js"></script><script src="design/peluches.js"></script><script src="design/ecrans.js"></script><script src="design/exemples.js"></script>
+<script>
+/* Montre un seul écran avec des données d'exemple : ecran.html?da=petrole&cote=ordi&e=play */
+{const q=new URLSearchParams(location.search),cote=q.get("cote")==="tel"?"tel":"ordi",e=q.get("e")||"home",nom={attente:"play",rate:"reveal"}[e]||e,d=EXEMPLE.pour(q.get("cat"),cote,e);
+document.body.className=cote+" e-"+nom;document.body.dataset.cat=q.get("cat")||"";document.getElementById("app").innerHTML=ECRANS[cote][nom](d);
+const ph=nom==="play"||nom==="ready"||nom==="reveal"?nom:"";if(ph)ECRANS.vif.temps({phase:ph,sec:ph==="play"?13:ph==="ready"?2:7,part:.65});
+if(cote==="ordi"&&nom==="play")ECRANS.vif.votes({joueurs:6,ont:EXEMPLE.joueurs.slice(0,4)});
+if(e==="attente")ECRANS.vif.attente({n:4,joueurs:6})}
+</script></body></html>

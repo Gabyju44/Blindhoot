@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Styles Blindhoot</title>
+<meta name="claude:search" content="Planche de comparaison des directions artistiques de Blindhoot, un blind test entre amis. Six styles appliqués aux vrais écrans du jeu : Pétrole, Peluche, Fanzine, Music-hall, Seventies et Walkman. On compare un même écran dans tous les styles, ou tous les écrans d'un style, sur ordi et téléphone. Maquette, charte graphique, thèmes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Shrikhand&family=Anton&family=Limelight&family=Permanent+Marker&family=Sniglet:wght@800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1d22;color:#f4f4f2;font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font:700 26px/1.1 Outfit,sans-serif;margin:0}h2{font-size:38px;line-height:1.15;font-weight:400;margin:0}h3{font-size:19px;margin:0;font-weight:600}p{margin:0;max-width:66ch}
+nav{position:sticky;top:0;z-index:5;background:#1b1d22;padding:14px max(3vw,16px);display:grid;gap:12px;border-bottom:1px solid #ffffff2b}
+.rang{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 16px/1.2 Outfit,sans-serif;color:inherit;background:#33363e;border:0;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;display:flex;gap:9px;align-items:center}
+button[aria-pressed=true]{background:#f4f4f2;color:#1b1d22}button i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{padding:24px max(3vw,16px) 48px;display:grid;gap:28px;max-width:1700px;margin:auto}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:30px 26px}
+article{display:grid;gap:10px;align-content:start}.tete{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 25.500%;gap:12px;align-items:center}
+.vue{position:relative;overflow:hidden;border-radius:10px;background:#000;box-shadow:0 0 0 1px #ffffff30}.vue.t{border-radius:16px}
+.vue iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.tels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:22px}
+@media(max-width:700px){nav{position:static}.duo{grid-template-columns:minmax(0,1fr) 27%}}
+figure{margin:0;display:grid;gap:8px;align-content:start}figcaption{font-weight:600}
+</style></head><body>
+<nav><h1>Blindhoot, six styles possibles</h1><div class="rang" id="styles" role="group" aria-label="Style"></div><div class="rang" id="ecrans" role="group" aria-label="Écran à comparer"></div></nav>
+<main id="page"></main>
+<script>
+{
+/* À tenir à jour avec design/da.js */
+const DA=[
+["petrole","Pétrole","Lilita One","#0a6a6c","Le style actuel : bleu pétrole, jaune vif et vinyle qui tourne."],
+["peluche","Peluche","Sniglet","#ffb7cf","Tout est en feutrine cousue, comme les avatars : pièces de tissu, coutures apparentes, coussin rond à la place du disque. Doux et familial."],
+["fanzine","Fanzine","Anton","#ff4a86","Une affiche de concert photocopiée : trame de points, encres décalées, gros titres noirs et papiers posés de travers. Le plus rebelle."],
+["musichall","Music-hall","Limelight","#8c1022","Un soir de spectacle : rideau rouge, dorures et cadres à ampoules. Le plus proche d'un jeu télévisé."],
+["seventies","Seventies","Shrikhand","#f5a623","Une pochette de disque de 1974 : arcs bruns et orange, lettres rebondies, formes arrondies. Le plus chaud."],
+["walkman","Walkman","Permanent Marker","#2558c9","Le vinyle devient une cassette dont la bande défile pendant l'écoute. Touches en plastique et étiquettes au feutre."]];
+const PC=[["play","Écoute"],["reveal","Résultat"],["lobby","Salon"],["home","Accueil"],["setup","Réglages"],["end","Podium"]];
+const TEL=[["play","Réponse"],["attente","Attente"],["reveal","Bonne réponse"],["rate","Mauvaise réponse"],["home","Accueil"],["perso","Peluche"],["lobby","Salon"],["end","Podium"]];
+const $=i=>document.getElementById(i);let da="",ec="play";
+const vue=(n,cote,e,t)=>`<div class="vue ${cote==="tel"?"t":""}" data-w="${cote==="tel"?390:1280}" style="aspect-ratio:${cote==="tel"?"390/800":"1280/760"}"><iframe src="ecran.html?da=${n}&cote=${cote}&e=${e}" title="${t}" tabindex="-1" width="${cote==="tel"?390:1280}" height="${cote==="tel"?800:760}"></iframe></div>`;
+const taille=v=>{v.firstChild.style.transform=`scale(${v.clientWidth/v.dataset.w})`};
+const ro=new ResizeObserver(l=>l.forEach(x=>taille(x.target)));
+function dessine(){
+ $("styles").innerHTML=`<button data-da="" aria-pressed="${!da}">Tout comparer</button>`+DA.map(([k,n,,c])=>`<button data-da="${k}" aria-pressed="${da===k}"><i style="background:${c}"></i>${n}</button>`).join("");
+ $("ecrans").hidden=!!da;$("ecrans").style.display=da?"none":"";$("ecrans").innerHTML=PC.map(([k,n])=>`<button data-ec="${k}" aria-pressed="${ec===k}">${n}</button>`).join("");
+ const tel=ec==="setup"?"perso":ec;
+ $("page").innerHTML=da?(([k,n,p,,t])=>`<header><h2 style="font-family:'${p}'">${n}</h2><p>${t}</p></header><h3>Sur l'ordi</h3><section class="pcs">${PC.map(([e,l])=>`<figure>${vue(k,"ordi",e,n+", "+l)}<figcaption>${l}</figcaption></figure>`).join("")}</section><h3>Sur le téléphone</h3><section class="tels">${TEL.map(([e,l])=>`<figure>${vue(k,"tel",e,n+", "+l)}<figcaption>${l}</figcaption></figure>`).join("")}</section>`)(DA.find(x=>x[0]===da))
+ :`<section class="styles">${DA.map(([k,n,p,,t])=>`<article><div class="tete"><h2 style="font-family:'${p}'">${n}</h2><button data-da="${k}">Tous les écrans</button></div><div class="duo">${vue(k,"ordi",ec,n+" sur l'ordi")}${vue(k,"tel",tel,n+" sur le téléphone")}</div><p>${t}</p></article>`).join("")}</section>`;
+ ro.disconnect();document.querySelectorAll(".vue").forEach(v=>{taille(v);ro.observe(v)})}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if("da"in b.dataset){da=b.dataset.da;scrollTo(0,0)}else ec=b.dataset.ec;dessine()});
+dessine()}
+</script></body></html>

@@ -41,9 +41,10 @@ Celles des films et séries par décennie, ainsi que des dessins animés, animes
 
 ## Fichiers
 
-- `jeu.js` : règles, écrans de l'ordi et du téléphone
-- `peluches.js` : avatars peluche (animaux, couleurs, regards, accessoires)
+- `moteur.js` : règles, connexion, son et données de chaque écran (aucun dessin)
+- `design/` : toute l'apparence ; mode d'emploi dans `design/LISEZMOI.md`
+- `apercu.html`, `ecran.html` : tous les écrans dans tous les styles, avec des exemples
 - `reseau.js` : relais MQTT chiffrés, deux à la fois : si l'un tombe ou devient muet, l'autre continue
 - `chansons.js` : catalogue généré
 - `atelier.js` : thèmes créés depuis le jeu, à partir d'une phrase
-- `style.css`, `index.html`, `manifest.webmanifest`, `sw.js` : page et appli installable
+- `index.html`, `manifest.webmanifest`, `sw.js` : page et appli installable
