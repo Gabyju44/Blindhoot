@@ -9,6 +9,7 @@ Tout ce qui se voit est dans ce dossier. Les règles, la connexion et le son son
 | `structure.css` | La mise en page commune : placement et tailles |
 | `ecrans.js` | Le contenu des écrans : textes, boutons, dessins |
 | `peluches.js` | Les avatars |
+| `rideau.js` | L'ouverture du rideau au début de chaque chanson (Music-hall). Vitesse et forme dans `REGLE`, tout en haut |
 | `exemples.js` | Les joueurs et chansons inventés de l'aperçu |
 
 ## Voir le résultat
@@ -39,6 +40,7 @@ Dans `da.js`, remplacer le nom : `const DA_ACTIVE="peluche";`
 
 `body` porte `ordi` ou `tel`, et l'écran en cours : `e-home`, `e-setup`, `e-atelier`, `e-lobby`, `e-ready`, `e-play`, `e-reveal`, `e-podium`, `e-end`, `e-perso`, `e-wait`.
 `body` porte aussi `data-cat`, la catégorie de la chanson en cours : `epoques`, `france`, `films`, `series`, `dessins`, `styles`, `ambiances`, ou rien si les thèmes sont mélangés ou créés par toi. Music-hall s'en sert pour changer de décor : remplacer un fichier de `da/musichall/` change ce décor.
+Le vinyle de l'icône est aussi dans `da/musichall/` : `disque-note.webp`, `disque.webp` (étiquette nue, sous un chiffre ou une pochette) et `casque.webp`.
 Pendant l'écoute, `--reste` va de 1 à 0 sur `.vinyle` : c'est la part de temps restante.
 
 ## Modifier un écran

@@ -67,6 +67,8 @@ label{font-weight:600;display:grid;gap:6px}
 .confetti{position:absolute;top:-24px;width:11px;height:18px;border-radius:2px;animation:tombe 3s linear infinite}@keyframes tombe{to{transform:translate(40px,108vh) rotate(720deg)}}
 @media(max-height:820px){.cere .pod .av{width:104px;height:104px}.cere .p1 i{height:118px}.cere .p2 i{height:80px}.cere .p3 i{height:56px}.cere .pod i{font-size:36px;padding-top:10px}.foule .av{width:66px;height:66px}.foule{min-height:72px}}
 @media(prefers-reduced-motion:reduce){.faisceau,.halo,.cere *{transition:none!important}.confetti{display:none}}
+/* Le petit vinyle à côté du titre sur téléphone : un style peut l'afficher */
+.enseigne{display:flex;align-items:center;justify-content:center;gap:12px}.enseigne .vinyle{display:none;--t:68px}
 /* Les salons gardés, sur l'accueil */
 .anciens h2{font-size:26px}.anciens ul{display:grid;gap:8px;max-height:38vh;overflow-y:auto}.anciens li{display:flex;align-items:center;gap:10px;background:var(--fonce);color:var(--sur-fonce);border-radius:16px;padding:10px 12px 10px 18px}.anciens li>div{flex:1;display:grid;line-height:1.25}.anciens b{font-size:20px;letter-spacing:.06em}.anciens span{overflow-wrap:anywhere}.anciens small{font-size:15px}.anciens em{font-style:normal;font-weight:600;text-align:right;font-size:15px}.anciens button{flex:none}
 .egal li:first-child{background:var(--papier)!important;color:var(--encre)!important}.egal li:first-child em{color:var(--gain)!important}

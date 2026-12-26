@@ -43,7 +43,7 @@ const ancien=s=>`<li><div><b>${esc(s.code)}</b><span>${esc(liste(s.themes)||"Auc
 
 /* ---------- Écrans de l'ordi ---------- */
 const ordi={
-home:d=>`<div class="accueil"><div>${vinyle("avatars/couronne.webp","","tourne")}</div><div class="col"><h1>Blindhoot</h1><p class="gros">Lance les chansons ici, tes amis répondent sur leur téléphone. Le plus rapide prend la couronne.</p>${alerte(d.erreur)}
+home:d=>`<div class="accueil"><div>${vinyle("","","tourne casque")}</div><div class="col"><h1>Blindhoot</h1><p class="gros">Lance les chansons ici, tes amis répondent sur leur téléphone. Le plus rapide prend la couronne.</p>${alerte(d.erreur)}
  ${btn("create",d.salons.length?"Créer un nouveau salon":"Créer un salon","go")}${d.salons.length?`<section class="col anciens"><h2>${d.salons.length>1?"Reprendre un salon":"Reprendre ton salon"}</h2><ul>${d.salons.map(ancien).join("")}</ul></section>`:""}
  <p>Pour jouer, scanne le QR code du salon avec ton téléphone.</p></div></div>`,
 
@@ -58,7 +58,7 @@ setup:d=>`${tete(d,"Nouveau salon")}<div class="reglage"><section class="col"><d
  ${btn("ouvrir",d.pret?"Ouvrir le salon":"Choisis un thème","go","",d.pret?"":"disabled")}</section></div>${d.confirme?`<div class="voile"><div class="avis" role="alertdialog" aria-modal="true" aria-labelledby="avist"><h2 id="avist">Retirer « ${esc(d.confirme.nom)} » ?</h2><p>Cette liste de ${d.confirme.n} chansons ne sera plus proposée sur cet ordi. Rien n'est effacé : tu pourras la remettre.</p><div class="ligne">${btn("garder","Non, la garder","go")}${btn("oui","Oui, la retirer","rouge")}</div></div></div>`:""}`,
 
 atelier(d){const haut=`<header><span class="marque">Blindhoot</span><span class="ou">Mes thèmes</span><div>${btn("retour","Retour aux réglages","mini")}</div></header>`;
- if(d.mode==="cours")return `${haut}<div class="centre">${vinyle("","","tourne")}<h2 id="etape" role="status">${esc(d.etape)}</h2><div class="avance"><i id="avance" style="transform:scaleX(${d.part})"></i></div><p>« ${esc(d.phrase)} »</p>${btn("stopper","Annuler","txt")}</div>`;
+ if(d.mode==="cours")return `${haut}<div class="centre">${vinyle("","","tourne casque")}<h2 id="etape" role="status">${esc(d.etape)}</h2><div class="avance"><i id="avance" style="transform:scaleX(${d.part})"></i></div><p>« ${esc(d.phrase)} »</p>${btn("stopper","Annuler","txt")}</div>`;
  if(d.mode==="fini"||d.mode==="voir"){const neuf=d.mode==="fini",l=d.chansons;
   return `${haut}<div class="atelier"><section class="col"><h1>${neuf?"Ton thème est prêt":"Ton thème"}</h1><p class="gros">${l.length} chansons, chacune avec ses réponses pièges.</p>${d.note?`<p>${esc(d.note)}</p>`:""}${d.surs?btn("surs",`Garder seulement les ${d.surs} titres sûrs`):""}${alerte(d.erreur)}
   <label>Nom du thème<input id="nomt" value="${esc(d.nom)}" maxlength="28" autocomplete="off"></label>
@@ -75,7 +75,7 @@ lobby(d){const n=d.joueurs.length;
  <section class="col"><h2>${n?pl(n,"joueur")+(n>1?" prêts":" prêt"):"On attend les joueurs…"}</h2><div class="gens ${n>9?"serre":""}">${d.joueurs.map(p=>btn("kick",`${av(p)}<b>${esc(p.nom)}</b>`,"qui",p.id,`title="Retirer ${esc(p.nom)}" aria-label="Retirer ${esc(p.nom)}"`)).join("")}</div>
  <div class="bas"><p>Niveau ${d.niveau.toLowerCase()}, ${pl(d.total,"chanson")}, ${d.dur} s pour répondre${n?". Clique sur un joueur pour le retirer.":""}</p><div class="ligne">${btn("regler","Changer les réglages")}${btn("start","Lancer la partie","go","",n?"":"disabled")}</div></div></section></div>`},
 
-ready:d=>`${tete(d,chanson(d))}<div class="centre">${vinyle("",d.bloque?"":`<div class="chiffre" id="sec"></div>`)}${annonce(d.manche)}<h2>${d.bloque?"Le navigateur a bloqué le son":"Prêts à écouter ?"}</h2>${d.bloque?btn("son","Lancer la chanson","go"):""}</div>`,
+ready:d=>`${tete(d,chanson(d))}<div class="centre">${vinyle("",d.bloque?"":`<div class="chiffre" id="sec"></div>`,"casque")}${annonce(d.manche)}<h2>${d.bloque?"Le navigateur a bloqué le son":"Prêts à écouter ?"}</h2>${d.bloque?btn("son","Lancer la chanson","go"):""}</div>`,
 
 play:d=>`${tete(d,chanson(d))}<div class="ecoute">${vinyle("",anneau+'<div class="chiffre" id="sec"></div>',"tourne")}<div class="ont"><h2>${QUESTIONS[d.genre]}</h2><div class="petits" id="qui"></div>${btn("reveal","Révéler maintenant","mini")}</div><div class="votes" role="status"><p><b id="nb"></b><span id="nbt"></span></p><div class="tube"><i id="plein"></i></div><p><b id="reste"></b><span id="restet"></span></p></div></div>
  <div class="reps">${d.choix.map((o,i)=>`<div class="rep r${i}">${forme(i)}<span><b>${esc(o.titre)}</b>${o.artiste?`<small>${esc(o.artiste)}</small>`:""}</span></div>`).join("")}</div>`,
@@ -96,7 +96,7 @@ end(d){const ps=d.classement;return `${tete(d,"Fin de la partie")}<div class="fi
 
 /* ---------- Écrans du téléphone ---------- */
 const tel={
-home:d=>`<div class="hero"><h1>Blindhoot</h1><p>Écoute la chanson sur l'ordi, réponds ici le plus vite possible.</p>${btn("perso",av(d,"geant")+"<span>Personnaliser ma peluche</span>","mapeluche")}</div>${alerte(d.erreur)}
+home:d=>`<div class="hero"><div class="enseigne">${vinyle("","","tourne casque")}<h1>Blindhoot</h1></div><p>Écoute la chanson sur l'ordi, réponds ici le plus vite possible.</p>${btn("perso",av(d,"geant")+"<span>Personnaliser ma peluche</span>","mapeluche")}</div>${alerte(d.erreur)}
  <label>Ton prénom<input id="name" value="${esc(d.nom)}" maxlength="16" autocomplete="off" enterkeyhint="done"></label>
  ${btn("scan",VISEUR+"Scanner le QR code","scanner")}
  <label>Code du salon<input id="code" class="gcode" value="${esc(d.code)}" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label>
@@ -124,7 +124,7 @@ podium:d=>`${haut(d)}<div class="milieu">${av(d.moi,"geant danse")}<h1>Roulement
 
 end:d=>`${haut(d)}<div class="milieu">${d.rang<4?`<img class="medaille" src="avatars/medaille-${d.rang}.webp" alt="">`:av(d.moi,"geant")}<h1>${d.rang===1&&d.moi.score?"Tu gagnes !":"Tu finis "+rang(d.rang)}</h1><p class="gros">${nb(d.moi.score)} points</p><ol class="table">${d.classement.map(q=>`<li class="${q.moi?"moi":""}"><b>${q.rang}</b>${av(q)}<span>${esc(q.nom)}</span><strong>${nb(q.score)}</strong></li>`).join("")}</ol><p>L'owner peut relancer une partie.</p></div>${btn("leave","Quitter le salon","txt")}`};
 
-const wait=d=>`<div class="milieu centre">${vinyle("","","tourne")}<h2>Connexion…</h2><p>${d.code?"On cherche le salon "+esc(d.code)+".":"On prépare ton salon."}</p>${btn("annuler","Annuler","txt")}</div>`;
+const wait=d=>`<div class="milieu centre">${vinyle("","","tourne casque")}<h2>Connexion…</h2><p>${d.code?"On cherche le salon "+esc(d.code)+".":"On prépare ton salon."}</p>${btn("annuler","Annuler","txt")}</div>`;
 ordi.wait=tel.wait=wait;
 
 /* ---------- Ce qui bouge sans redessiner l'écran ---------- */
