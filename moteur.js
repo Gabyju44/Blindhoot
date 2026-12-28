@@ -76,11 +76,14 @@ const rayons=()=>{const v=visibles(),r=RAYONS.map(([n,l])=>[n,l.filter(k=>v.incl
 let at={v:0,mode:"liste"},fab=0,essaiCle=false;
 const garderThemes=()=>{save("bl-themes",PERSO);return Object.keys(load("bl-themes")||{}).join()===Object.keys(PERSO).join()};
 const atelier=o=>{Object.assign(at,o);at.v++;if(screen==="atelier")render()};
-async function fabriquer(sans){
+async function fabriquer(){
  const phrase=clean(draft.demande,160);if(!phrase)return atelier({err:"Écris d'abord ce que tu veux écouter."});
  if(Object.keys(PERSO).length>=MAXT)return atelier({err:`Tu as déjà ${MAXT} thèmes : supprimes-en un d'abord.`});
- const my=++fab;atelier({mode:"cours",err:"",etape:"Je lis ta demande",part:0,phrase});const outil=sans==="sans"||!IA.prete?ATELIER:IA;
- try{const r=await outil.creer(phrase,(etape,part)=>{at.etape=etape;at.part=Math.max(at.part,part);ECRANS.vif.avance(at)},()=>my===fab);
+ const my=++fab;atelier({mode:"cours",err:"",etape:"Je lis ta demande",part:0,phrase});const outil=IA.prete?IA:ATELIER;
+ const suivi=[(etape,part)=>{at.etape=etape;at.part=Math.max(at.part,part);ECRANS.vif.avance(at)},()=>my===fab];
+ try{let r;try{r=await outil.creer(phrase,...suivi)}catch(e){
+   /* L'IA de Google ne veut pas : on fait sans elle */
+   if(outil===ATELIER||my!==fab)throw e;at.part=0;r=await ATELIER.creer(phrase,...suivi);r.note=["L'IA de Google n'a pas pu répondre : le thème a été fait sans elle.",r.note].filter(Boolean).join(" ")}
   if(my!==fab)return;draft.nomt=nomLibre(r.n);atelier({mode:"fini",neuf:r,liste:false})}
  catch(e){if(my===fab)atelier({mode:"liste",err:e instanceof ATELIER.Souci?e.message:"La création a échoué. Réessaie dans un instant."})}}
 async function relier(){
@@ -174,7 +177,7 @@ async function prepare(s){
 /* La musique de fond, en boucle partout sauf pendant qu'une chanson passe (écoute et réponse). En pause, elle garde sa place.
    Pour en ajouter une : [clé, nom, morceau, extrait Apple, même titre chez Deezer si Apple ne répond pas]. Que des instrumentaux qui ne sont pas des réponses du jeu. */
 const FONDS=[
-["top50","Top 50","Le générique du Top 50.","AudioPreview126/v4/43/a3/55/43a35593-c8ca-1731-ed65-66af75fb9448/mzaf_13624185946191925591.plus.aac.p.m4a","1673333267"],
+["top50","Top 50","Dream, de P. Lion : la vraie musique du Top 50, en version instrumentale.","AudioPreview124/v4/1f/a9/ee/1fa9ee8d-9660-9f78-55cc-5107d6b8d9d8/mzaf_15624999945256728434.plus.aac.p.m4a","1084589212"],
 ["tele","Jeu télé","Le générique de Questions pour un champion.","AudioPreview62/v4/a1/56/9e/a1569e2d-f5b0-d1ac-69db-aca90736130c/mzaf_822902261257212668.plus.aac.p.m4a","71380369"],
 ["cabaret","Cabaret","The Entertainer, de Scott Joplin, au piano.","AudioPreview211/v4/13/1a/b5/131ab55c-aaa8-4af5-d96c-85a0512f689a/mzaf_15054894448054028062.plus.aac.p.m4a","143889612"],
 ["funk","Funk","Cissy Strut, de The Meters.","AudioPreview211/v4/7e/f6/26/7ef626be-79a4-fc68-928a-3da249ed062e/mzaf_16705754565630302660.plus.aac.p.m4a","735862"],

@@ -25,7 +25,7 @@ async function chacun(liste,f,fait=()=>{}){const out=[];let i=0,n=0;
 /* ---------- Titres ---------- */
 const nu=s=>{const x=String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/œ/g,"oe").replace(/&/g,"et");return x.replace(/[^\p{L}\p{N}]/gu,"")||x};
 const mots=s=>String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const REJET=/karaok|\blive\b|en concert|remix|\bmix(ed)?\b|sped up|slowed|nightcore|8.?bit|workout|music box|instrumental|playback|a cap+ell?a|tribute|hommage|made famous|in the style|originally performed|\bcovers?\b|reprise|berceuse|lullab|medley|megamix|interlude|colors (show|series)|\bsession\b|\bintro\b|\bskit\b|commentary|acoustic|acoustique|unplugged|\bdemo\b/i;
+const REJET=/karaok|\blive\b|en concert|remix|\bmix(ed)?\b|sped up|slowed|nightcore|8.?bit|workout|music box|instrumental|playback|a cap+ell?a|tribute|hommage|made famous|in the style|originally performed|\bcovers?\b|reprise|berceuse|lullab|medley|megamix|interlude|colors (show|series)|\bsession\b|\bintro\b|\bskit\b|commentary|acoustic|acoustique|unplugged|\bdemo\b|^chapitre \d|\b\d+ minutes\b/i;
 const CRU=/\b(rape|nigga\w*|bitch\w*|fuck\w*|pute\w*|suce\w*|baise\w*|dick|pussy)\b|\w\*+\w/i;
 const EXTRA=/feat|\bft\b|remaster|version|edit|mono|stereo|radio|single|bande originale|extrait|g[ée]n[ée]rique|soundtrack|from |tir[ée]|bonus|explicit|deezer|pilule|^d[eu]s? "|with |avec |\b(19|20)\d\d\b/i;
 const titre=t=>{let s=String(t).replace(/\|/g," ").replace(/\s*[(\[](?:feat|ft|avec|with)\b[^)\]]*[)\]]/gi,"").trim();
@@ -45,7 +45,7 @@ const annee=c=>{const m=/^[A-Z]{2}[A-Z0-9]{3}(\d\d)\d{5}$/.exec(c||"");return m?
 const net=t=>{
  if(!t?.id||!t.title||!t.artist?.name)return null;
  if(REJET.test(t.title+" "+(t.title_version||""))||REJET.test(t.artist.name)||/karaok|tribute|made famous|in the style/i.test(t.album?.title||""))return null;
- const n=titre(t.title);if(!n||n.length>60||/^(various|multi.?interpr|artistes? divers)/i.test(t.artist.name))return null;
+ const n=titre(t.title);if(!n||n.length>60||/^(various|multi.?interpr|artistes? divers|deezer$)/i.test(t.artist.name))return null;
  return{id:t.id,t:n,a:t.artist.name.replace(/\|/g," ").trim(),aid:t.artist.id,r:t.rank||0,y:annee(t.isrc),p:!!t.preview,im:t.album?.cover_big||t.album?.cover_medium||""}};
 
 /* ---------- Comprendre la demande ---------- */
@@ -64,11 +64,11 @@ function comprendre(phrase){
  /* L'époque : « années 90 », « 1998 », « de 2005 à 2012 » */
  const an=x=>{x=+x;return x>99?x:x>=30?1900+x:2000+x},dates=[...p.matchAll(/(?:^|\D)((?:19|20)\d\d|[3-9]0)(?!\d)/g)].map(m=>[an(m[1]),/0$/.test(m[1])&&!/\b(?:en|de|depuis|entre)\s*$/i.test(p.slice(0,m.index+1))?9:0]);
  const epoque=dates.length?[Math.min(...dates.map(x=>x[0])),Math.max(...dates.map(x=>x[0]+x[1]))]:null;
- return{n,p,sauf,garde,noms,epoque}}
+ return{n,p,sauf,garde,noms,epoque,sens:/\bparl(?:e|ent|ant)\b|\bévoqu|\bau sujet\b|\bà propos\b|\bdans le titre\b/i.test(p)}}
 /* Le nom du thème : la demande sans ses mots de politesse, coupée entre deux mots */
 const nommer=(d,arts)=>{let s=d.p.trim(),o;
  do{o=s;s=s.replace(/^(?:je|j'|tu|on|nous|veux|voudrais|aimerais|peux|fais|faire|crée|cree|créer|creer|ajoute|mets|donne|trouve|cherche|génère|moi|me|nous|s'il te plait|stp|un|une|des?|du|les?|la|l'|d'|theme|thème|quiz|blind test|playlist|sur|avec|pour)(?=[\s']|$)[\s']*/i,"").replace(/^'/,"")}while(s!==o);
- s=s.replace(/\s+(?:stp|svp|s'il te pla[iî]t|merci)$/i,"");if(arts?.length===1)s=arts[0].name;if(s.length<2)s=d.garde.join(" ");
+ s=s.replace(/\s+(?:stp|svp|s'il te pla[iî]t|merci)$/i,"").replace(/^\S+\s+qui\s+parl(?:e|ent)\s+(?:des?\s+(?:la\s+|l')?|du\s+|d')/i,"");if(arts?.length===1)s=arts[0].name;if(s.length<2)s=d.garde.join(" ");
  while(s.length>28&&s.includes(" "))s=s.replace(/[\s,]+\S*$/,"").replace(/\s+(?:des?|du|et|la|les?|avec|sur|années)$/i,"");return s[0].toUpperCase()+s.slice(1,28)};
 
 /* L'artiste demandé, si la phrase en désigne un */
@@ -104,23 +104,36 @@ async function playlists(demande){
    return{...x,s:n/veut.length,plus:mots(x.title).length}})
   .filter(x=>x.s>=(veut.length>2?.6:1)).sort((a,b)=>b.s-a.s||a.plus-b.plus||Math.abs(a.nb_tracks-70)-Math.abs(b.nb_tracks-70))}
 
+/* ---------- « Des chansons qui parlent de… » ----------
+   On cherche le sujet dans les titres, en français et en anglais. Un sujet absent d'ici est cherché tel quel. */
+const SUJETS=["voiture bagnole car cars cadillac taxi drive driver corvette mercedes ferrari","route autoroute road highway","moto harley motorcycle motorbike","train gare metro railroad","avion voler fly flying airplane plane","bateau navire marin boat ship sailing","voyage voyager travel journey","mer ocean plage sea beach","soleil sun sunshine","pluie orage rain storm","neige hiver snow winter","ete summer","nuit night midnight minuit","lune moon","etoile star stars","ciel sky heaven paradis","feu fire flamme burning","eau water riviere river","argent fric money cash dollar","travail boulot travailler work job","ecole school lycee teacher","telephone phone telephone call allo","alcool boire whisky vin wine drink beer biere","cafe coffee","chien dog dogs","chat cat cats","cheval horse horses","oiseau bird birds","animal animaux animals","fleur rose roses flower flowers","maman mere mama mother","papa pere father daddy","frere soeur brother sister","ami amis copain friend friends","mariage marier wedding marry","rupture separation goodbye adieu","amour aimer love","danse danser dance dancing","guerre soldat war soldier","paix peace","liberte libre freedom free","mort mourir death die","reve rever dream dreams","larme pleurer cry crying tears","ville city town","paris","new york","couleur bleu blue rouge red noir black","anniversaire birthday","prison jail","diable devil","ange angel angels","coeur heart","samedi dimanche lundi sunday monday friday saturday","temps time","football foot champion champions","cuisine manger food chocolat sucre sugar"].map(x=>x.split(" "));
+const motsDuSujet=d=>{const m0=d.garde.map(m=>racine(nu(m))).filter(Boolean);return[...new Set(d.garde.map(nu).concat(...SUJETS.filter(s=>s.some(x=>m0.includes(racine(x))))))].slice(0,14)};
+/* Les chansons connues dont le titre contient un mot du sujet */
+const parTitres=async l=>(await chacun(l.flatMap(m=>[0,100].map(i=>[m,i])),async([m,i])=>((await dz(`search?limit=100&index=${i}&q=${encodeURIComponent(m)}`)).data||[]).map(net).filter(s=>s&&s.r>35e4&&mots(s.t).map(racine).includes(racine(m))))).flat().map(s=>({...s,c:3}));
+
 async function parPlaylists(d,avance){
  let pl=await playlists(d.garde);
- if(pl.length<6&&d.garde.length>1){const deja=new Set(pl.map(p=>p.id)),autres=[];
+ /* « qui parlent de voiture » : une playlist nommée « voiture » est faite pour rouler, pas sur le sujet */
+ /* « qui parlent de voiture » : une playlist nommée « voiture » est faite pour rouler, elle ne sert qu'à compléter */
+ const sujet=d.sens?motsDuSujet(d):[],dits=await parTitres(sujet),deja=new Set(pl.map(p=>p.id));
+ if(d.sens)pl=pl.slice(0,6).map(p=>({...p,s:p.s*.02}));
+ const voisines=d.sens?[...sujet.slice(0,8).map(m=>"songs about "+m),"chansons sur "+sujet[0]]:d.garde.some(m=>/^mangas?$/i.test(m))?["anime openings","opening anime","générique manga français"]:[];
+ pl=[...(await chacun(voisines,async x=>(await playlists([x])).slice(0,5))).flat().filter(p=>!deja.has(p.id)&&deja.add(p.id)),...pl];
+ if(!d.sens&&pl.length<6&&d.garde.length>1){const dejaVues=new Set(pl.map(p=>p.id)),autres=[];
   /* Demande trop précise : on retire un mot à la fois */
   if(d.garde.length>2)for(let i=0;i<d.garde.length&&autres.length<12;i++)autres.push(...await playlists(d.garde.filter((_,j)=>j!==i)));
-  pl.push(...autres.filter(p=>!deja.has(p.id)&&deja.add(p.id)).map(p=>({...p,s:p.s*.6})))}
- pl=pl.slice(0,25);if(!pl.length)return[];
+  pl.push(...autres.filter(p=>!dejaVues.has(p.id)&&dejaVues.add(p.id)).map(p=>({...p,s:p.s*.6})))}
+ pl=pl.slice(0,d.sens?36:25);if(!pl.length&&!dits.length)return[];
  const lots=await chacun(pl,async p=>{const l=((await dz(`playlist/${p.id}/tracks?limit=200`)).data||[]).map(net).filter(Boolean),vu=new Set;
   /* Une chanson répétée dans la même playlist ne compte qu'une fois */
   return l.filter(s=>{const k=coeur(s.t)+s.aid;return!vu.has(k)&&vu.add(k)}).map(s=>({...s,c:p.s}))},avance);
  /* Une playlist qui n'a presque rien en commun avec les autres est hors sujet (« Noël » est aussi un prénom) */
  const ou=new Map;lots.forEach((l,i)=>l.forEach(s=>{const k=coeur(s.t);ou.has(k)?ou.get(k).add(i):ou.set(k,new Set([i]))}));
  if(lots.length>5){const part=lots.map(l=>l.length?l.filter(s=>ou.get(coeur(s.t)).size>1).length/l.length:0),milieu=[...part].sort((a,b)=>a-b)[part.length>>1];lots.forEach((l,i)=>{if(part[i]<Math.min(.25,milieu*.5))l.forEach(s=>s.c*=.15)})}
- const l=tasser(lots.flat(),d.sauf);
+ const l=tasser([...lots.flat(),...dits],d.sauf);
  /* Souvent citée dans les playlists du sujet, puis souvent écoutée */
  const hors=s=>!d.epoque||!s.y?0:s.y<d.epoque[0]-1?5:s.y>d.epoque[1]+1?3:0; // plus tard peut être une réédition
- for(const s of l)s.note=Math.min(s.c,8)*1.2+s.r/5e5-hors(s)-(s.c<1.1?1.5:0);
+ for(const s of l)s.note=Math.min(s.c,8)*1.2+s.r/(d.sens?15e4:5e5)-hors(s)-(s.c<1.1?1.5:0);
  return l.sort((a,b)=>b.note-a.note)}
 
 function choisir(l,n,parA){ // les mieux notées, sans qu'un artiste prenne toute la place
@@ -187,6 +200,7 @@ async function creer(phrase,dire=()=>{},vit=()=>true){
  const tous=[...parA.values(),...voisins.values()].flat().filter((s,i,l)=>s.t.length<46&&(s.r>15e4||choix.includes(s)));
  const l=choix.map(s=>["d"+s.id,s.t,s.a,"x","",s.im,1,pieger(s,parA,voisins,tous,entreEux)]).filter(s=>s[7].length);
  if(l.length<MIN)throw new Souci(`Je n'ai pu préparer que ${l.length} chansons complètes, il en faut ${MIN}. Essaie une demande plus large.`);
+  if(d.sens&&!arts)note=["Les premières chansons ont le mot dans leur titre ou viennent de listes sur ce sujet. Les dernières peuvent s'en éloigner : tu peux les retirer.",note].filter(Boolean).join(" ");
  trois.clear();return{n:nommer(d,arts),l,note}}
 
 /* L'adresse du moment pour écouter un extrait */
